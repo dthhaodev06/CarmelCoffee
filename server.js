@@ -179,6 +179,8 @@ app.post('/api/save-data', requireAuth, (req, res) => {
     if (attemptedManagerWrite) return res.status(403).json({ success: false, message: 'Chỉ Quản lý mới được cập nhật dữ liệu này!' });
   }
   Object.assign(data, incomingData);
+  if (incomingData.carmel_pos_qr_config !== undefined) data.carmel_pos_qr_config = incomingData.carmel_pos_qr_config;
+  if (incomingData.carmel_pos_orders !== undefined) data.carmel_pos_orders = incomingData.carmel_pos_orders;
 
   if (incomingData.carmel_master_roster) data.masterRoster = incomingData.carmel_master_roster;
   if (incomingData.all_staff_registrations) data.registrations = incomingData.all_staff_registrations;
