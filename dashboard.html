@@ -2621,23 +2621,23 @@
       }
     }
 
-    /* --- DECOR THANH CÔNG CỤ BẢNG CHẤM CÔNG GỌN ĐẸP --- */
-    #tab-salary .data-card-header>div {
+/* --- DECOR THANH CÔNG CỤ BẢNG CHẤM CÔNG CHUẨN MOBILE & DESKTOP --- */
+    #tab-salary .data-card-header > div {
       display: flex !important;
       flex-wrap: wrap !important;
       align-items: center !important;
       gap: 10px !important;
     }
 
-    #tab-salary .data-card-header>div>div {
-      display: inline-flex !important;
+    #tab-salary .data-card-header > div > div {
+      display: flex !important;
+      flex-wrap: wrap !important;
       align-items: center !important;
-      gap: 8px !important;
+      gap: 8px 10px !important;
       background: #f8fafc !important;
       border: 1.5px solid #cbd5e1 !important;
-      padding: 6px 12px !important;
-      border-radius: 11px !important;
-      min-height: 42px !important;
+      padding: 8px 14px !important;
+      border-radius: 12px !important;
       box-sizing: border-box !important;
     }
 
@@ -2653,32 +2653,47 @@
       font-size: 13.5px !important;
       font-weight: 700 !important;
       color: #0f172a !important;
-      padding: 2px 4px !important;
+      padding: 4px 2px !important;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
     }
 
     #tab-salary #filterSalaryMonth {
       width: auto !important;
-      min-width: 135px !important;
-      max-width: 165px !important;
-      height: 32px !important;
-      min-height: 32px !important;
-      max-height: 32px !important;
-      padding: 0 10px !important;
+      min-width: 155px !important;
+      max-width: none !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      max-height: 36px !important;
+      line-height: 36px !important;
+      padding: 0 12px !important;
       font-size: 13px !important;
       font-weight: 700 !important;
-      color: #0284c7 !important;
+      color: #0369a1 !important;
       background: #e0f2fe !important;
-      border: 1px solid #bae6fd !important;
-      border-radius: 8px !important;
+      border: 1.5px solid #7dd3fc !important;
+      border-radius: 9px !important;
+      white-space: nowrap !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    #tab-salary #filterSalaryMonth::-webkit-date-and-time-value {
+      text-align: center !important;
+      white-space: nowrap !important;
+      margin: 0 !important;
     }
 
     #tab-salary .data-card-header button.btn-success {
-      height: 42px !important;
-      padding: 0 18px !important;
-      border-radius: 11px !important;
-      font-size: 13.5px !important;
+      height: 44px !important;
+      padding: 0 20px !important;
+      border-radius: 12px !important;
+      font-size: 14px !important;
       font-weight: 700 !important;
-      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.2) !important;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22) !important;
       white-space: nowrap !important;
     }
 
@@ -2689,13 +2704,33 @@
         gap: 12px !important;
       }
 
-      #tab-salary .data-card-header>div {
-        width: 100% !important;
+      #tab-salary .data-card-header h3 {
+        text-align: center !important;
+        font-size: 18px !important;
+        color: #1e293b !important;
       }
 
-      #tab-salary .data-card-header>div>div {
+      #tab-salary .data-card-header > div {
+        width: 100% !important;
+        flex-direction: column !important;
+      }
+
+      #tab-salary .data-card-header > div > div {
         width: 100% !important;
         justify-content: space-between !important;
+        padding: 10px 14px !important;
+      }
+
+      /* Khi chọn Cả Tháng trên điện thoại: ô chọn tháng tự động xuống hàng 2 full chiều ngang, không bao giờ gãy chữ */
+      #tab-salary #filterSalaryMonth[style*="inline-block"] {
+        display: flex !important;
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        margin-top: 4px !important;
+        font-size: 14px !important;
       }
 
       #tab-salary .data-card-header button.btn-success {
@@ -2703,7 +2738,6 @@
         height: 44px !important;
       }
     }
-
     /* --- LÀM ĐẸP CỘT CHI TIẾT CA ĐĂNG KÝ --- */
     #managerRegStatusCard .custom-table td:nth-child(5) {
       font-size: 12.5px !important;
@@ -2749,7 +2783,7 @@
       font-weight: 600 !important;
       margin-right: 5px !important;
     }s
-    
+
   </style>
   <script>
     (function () {
