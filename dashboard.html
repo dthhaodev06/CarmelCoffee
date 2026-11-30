@@ -3580,6 +3580,8 @@
               Tại Quán</button>
           </div>
           <div class="pos-top-actions">
+            <button type="button" class="btn-action" id="btnPosQrSettings" style="background: #0284c7; display: none;"
+              onclick="openPosQrSettingsModal()">Cài Đặt QR</button>
             <button type="button" class="btn-action" style="background: #0f766e;"
               onclick="openPosShiftReportModal()">Tổng Kết Ca</button>
             <button type="button" class="btn-action btn-reset" onclick="clearPosCart()">Làm Mới</button>
@@ -3653,6 +3655,85 @@
               tiết</button>
             <button type="button" onclick="checkoutPosOrder()"
               style="background: #16a34a; color: #ffffff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 3px 10px rgba(22,163,74,0.35);">Lưu</button>
+          </div>
+        </div>
+        <!-- MODAL POPUP HIỂN THỊ MÃ VIETQR THANH TOÁN ĐỘNG -->
+        <div class="custom-modal" id="posQrPaymentModal">
+          <div class="modal-box" style="max-width: 400px; text-align: center; padding: 20px 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <span
+                style="background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 12px; font-size: 11.5px; font-weight: 800;">QUÉT
+                MÃ CHUYỂN KHOẢN</span>
+              <button type="button" onclick="closePosQrPaymentModal()"
+                style="background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; cursor: pointer; color: #475569;">✕</button>
+            </div>
+
+            <div style="font-size: 24px; font-weight: 800; color: #16a34a; margin: 4px 0 8px;" id="posQrAmountText">0 đ
+            </div>
+
+            <div
+              style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; align-items: center;">
+              <img id="posQrImage" src="" alt="Mã VietQR Thanh Toán"
+                style="width: 225px; height: 225px; object-fit: contain; border-radius: 10px; background: #ffffff;">
+              <div style="margin-top: 8px; font-size: 12.5px; color: #334155; font-weight: 700;" id="posQrBankInfoText">
+                --</div>
+              <div
+                style="margin-top: 3px; font-size: 12px; color: #0284c7; font-weight: 700; background: #e0f2fe; padding: 3px 10px; border-radius: 8px;"
+                id="posQrMemoText">ND: --</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <button type="button" class="btn-action btn-success"
+                style="height: 48px; font-size: 15px; border-radius: 12px; font-weight: 800;"
+                onclick="confirmQrPaymentAndSave()">Khách Đã Chuyển Khoản (Lưu Đơn)</button>
+              <button type="button" class="btn-action"
+                style="height: 42px; font-size: 13.5px; border-radius: 11px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;"
+                onclick="switchQrToCashAndSave()">Đổi Sang Tiền Mặt & Lưu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL CÀI ĐẶT TÀI KHOẢN VIETQR CỦA QUÁN (CHỈ QUẢN LÝ) -->
+        <div class="custom-modal" id="posQrSettingsModal">
+          <div class="modal-box" style="max-width: 400px;">
+            <h3 style="font-size: 16.5px; color: #0f172a; margin-bottom: 6px;">Cài Đặt Tài Khoản Nhận VietQR</h3>
+            <p style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">Mã QR sẽ tự động tạo theo đúng số tiền
+              của từng hóa đơn.</p>
+
+            <div class="filter-group" style="margin-bottom: 10px;">
+              <label>Ngân hàng:</label>
+              <select id="posQrBankSelect">
+                <option value="MB">MB Bank (Quân Đội)</option>
+                <option value="VCB">Vietcombank</option>
+                <option value="TCB">Techcombank</option>
+                <option value="ACB">ACB (Á Châu)</option>
+                <option value="BIDV">BIDV</option>
+                <option value="ICB">VietinBank</option>
+                <option value="VPB">VPBank</option>
+                <option value="TPB">TPBank</option>
+                <option value="STB">Sacombank</option>
+                <option value="VIB">VIB</option>
+                <option value="MSB">MSB</option>
+                <option value="OCB">OCB</option>
+                <option value="SHB">SHB</option>
+              </select>
+            </div>
+
+            <div class="filter-group" style="margin-bottom: 10px;">
+              <label>Số tài khoản nhận tiền:</label>
+              <input type="text" id="posQrAccNumberInput" placeholder="Nhập số tài khoản của quán...">
+            </div>
+
+            <div class="filter-group" style="margin-bottom: 16px;">
+              <label>Tên chủ tài khoản (Không dấu):</label>
+              <input type="text" id="posQrAccNameInput" placeholder="VD: CARMEL COFFEE"
+                style="text-transform: uppercase;">
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+              <button type="button" class="btn-action btn-reset" onclick="closePosQrSettingsModal()">Hủy</button>
+              <button type="button" class="btn-action btn-success" onclick="savePosQrSettings()">Lưu Cấu Hình</button>
+            </div>
           </div>
         </div>
         <!-- MODAL TỔNG KẾT CA / DOANH THU BUỔI -->
@@ -4883,6 +4964,7 @@
         if (data.carmel_custom_shift_codes) localStorage.setItem('carmel_custom_shift_codes', JSON.stringify(data.carmel_custom_shift_codes));
         if (data.carmel_audit_logs) localStorage.setItem('carmel_audit_logs', JSON.stringify(data.carmel_audit_logs));
         if (data.carmel_pos_orders) localStorage.setItem('carmel_pos_orders', JSON.stringify(data.carmel_pos_orders));
+        if (data.carmel_pos_qr_config) localStorage.setItem('carmel_pos_qr_config', JSON.stringify(data.carmel_pos_qr_config));
         const serverInv = data.inventory && data.inventory.length > 0 ? data.inventory : null;
         if (serverInv) {
           inventory = normalizeInventoryItems(serverInv);
@@ -5005,13 +5087,13 @@
         if (el) el.style.display = isManager ? 'block' : 'none';
       });
 
-      ['btnResetInventory', 'btnClearSchedule', 'btnAutoBalance', 'btnPublishRoster'].forEach(id => {
+      ['btnResetInventory', 'btnClearSchedule', 'btnAutoBalance', 'btnPublishRoster', 'btnPosQrSettings'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = isManager ? 'inline-block' : 'none';
       });
       // Bên trong hàm updateUserInfoUI(), ngay chỗ kiểm tra role === 'manager'
       if (currentUser && currentUser.role === 'manager') {
-        ['btnResetInventory', 'btnClearSchedule', 'btnAutoBalance', 'btnPublishRoster'].forEach(id => {
+        ['btnResetInventory', 'btnClearSchedule', 'btnAutoBalance', 'btnPublishRoster', 'btnPosQrSettings'].forEach(id => {
           const el = document.getElementById(id);
           if (el) el.style.display = 'inline-block';
         });
@@ -7510,6 +7592,69 @@
       renderPosMenu();
     }
 
+    function let pendingQrOrderRecord = null;
+
+    function getPosQrConfig() {
+      return JSON.parse(localStorage.getItem('carmel_pos_qr_config')) || {
+        bankId: '',
+        accountNo: '',
+        accountName: 'CARMEL COFFEE'
+      };
+    }
+
+    function openPosQrSettingsModal() {
+      if (!currentUser || currentUser.role !== 'manager') return;
+      const cfg = getPosQrConfig();
+      document.getElementById('posQrBankSelect').value = cfg.bankId || 'MB';
+      document.getElementById('posQrAccNumberInput').value = cfg.accountNo || '';
+      document.getElementById('posQrAccNameInput').value = cfg.accountName || '';
+      document.getElementById('posQrSettingsModal').classList.add('active');
+    }
+
+    function closePosQrSettingsModal() {
+      document.getElementById('posQrSettingsModal').classList.remove('active');
+    }
+
+    function savePosQrSettings() {
+      if (!currentUser || currentUser.role !== 'manager') return;
+      const bankId = document.getElementById('posQrBankSelect').value;
+      const accountNo = document.getElementById('posQrAccNumberInput').value.trim();
+      const accountName = document.getElementById('posQrAccNameInput').value.trim().toUpperCase();
+
+      if (!accountNo) {
+        alert('Vui lòng nhập số tài khoản nhận tiền!');
+        return;
+      }
+
+      const cfg = { bankId, accountNo, accountName: accountName || 'CARMEL COFFEE' };
+      localStorage.setItem('carmel_pos_qr_config', JSON.stringify(cfg));
+      if (typeof pushDataToServer === 'function') {
+        pushDataToServer({ carmel_pos_qr_config: cfg });
+      }
+      if (typeof addAuditLog === 'function') {
+        addAuditLog('Cập nhật QR bán hàng', `${bankId} - ${accountNo}`);
+      }
+      closePosQrSettingsModal();
+      alert('Đã lưu thông tin tài khoản VietQR thành công!');
+    }
+
+    function finalizeSavePosOrder(orderRecord) {
+      const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+      orders.push(orderRecord);
+      localStorage.setItem('carmel_pos_orders', JSON.stringify(orders));
+
+      if (typeof pushDataToServer === 'function') {
+        pushDataToServer({ carmel_pos_orders: orders });
+      }
+      if (typeof addAuditLog === 'function') {
+        addAuditLog('Bấm bill bán hàng', `${orderRecord.orderType} • ${orderRecord.totalAmount.toLocaleString('vi-VN')}đ (${orderRecord.paymentMethod})`);
+      }
+
+      clearPosCart();
+      toggleMobilePosCart(false);
+      alert(`Đã chốt bill ${orderRecord.totalAmount.toLocaleString('vi-VN')}đ (${orderRecord.paymentMethod})!`);
+    }
+
     function checkoutPosOrder() {
       if (posCart.length === 0) {
         alert('Bill đang trống, vui lòng chọn món trước khi chốt!');
@@ -7532,10 +7677,11 @@
       });
 
       const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const orderRecord = {
         id: Date.now(),
         date: getLocalDateString(now),
-        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        time: timeStr,
         staff: currentUser ? currentUser.name : 'Nhân viên',
         orderType: posOrderType,
         paymentMethod: posPaymentMethod,
@@ -7543,22 +7689,49 @@
         items: itemsSnapshot
       };
 
-      const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
-      orders.push(orderRecord);
-      localStorage.setItem('carmel_pos_orders', JSON.stringify(orders));
-
-      if (typeof pushDataToServer === 'function') {
-        pushDataToServer({ carmel_pos_orders: orders });
-      }
-      if (typeof addAuditLog === 'function') {
-        addAuditLog('Bấm bill bán hàng', `${posOrderType} • ${totalAmount.toLocaleString('vi-VN')}đ (${posPaymentMethod})`);
+      if (posPaymentMethod !== 'Chuyển Khoản') {
+        finalizeSavePosOrder(orderRecord);
+        return;
       }
 
-      clearPosCart();
+      const cfg = getPosQrConfig();
+      if (!cfg.bankId || !cfg.accountNo) {
+        alert('Quản lý chưa cài đặt số tài khoản nhận VietQR! Vui lòng bấm nút "Cài Đặt QR" để thiết lập trước.');
+        return;
+      }
+
+      pendingQrOrderRecord = orderRecord;
+      const shortType = posOrderType === 'Mang Đi' ? 'MD' : 'TQ';
+      const addInfo = `CARMEL ${timeStr.replace(':', '')} ${shortType}`;
+      const qrUrl = `https://img.vietqr.io/image/${encodeURIComponent(cfg.bankId)}-${encodeURIComponent(cfg.accountNo)}-compact2.png?amount=${totalAmount}&addInfo=${encodeURIComponent(addInfo)}&accountName=${encodeURIComponent(cfg.accountName)}`;
+
+      document.getElementById('posQrAmountText').textContent = totalAmount.toLocaleString('vi-VN') + ' đ';
+      document.getElementById('posQrImage').src = qrUrl;
+      document.getElementById('posQrBankInfoText').textContent = `${cfg.bankId} • ${cfg.accountNo} (${cfg.accountName})`;
+      document.getElementById('posQrMemoText').textContent = `Nội dung: ${addInfo}`;
+
       toggleMobilePosCart(false);
-      alert(`Đã chốt bill ${totalAmount.toLocaleString('vi-VN')}đ (${posPaymentMethod})!`);
+      document.getElementById('posQrPaymentModal').classList.add('active');
     }
 
+    function closePosQrPaymentModal() {
+      document.getElementById('posQrPaymentModal').classList.remove('active');
+      pendingQrOrderRecord = null;
+    }
+
+    function confirmQrPaymentAndSave() {
+      if (!pendingQrOrderRecord) return;
+      const record = { ...pendingQrOrderRecord, paymentMethod: 'Chuyển Khoản' };
+      closePosQrPaymentModal();
+      finalizeSavePosOrder(record);
+    }
+
+    function switchQrToCashAndSave() {
+      if (!pendingQrOrderRecord) return;
+      const record = { ...pendingQrOrderRecord, paymentMethod: 'Tiền Mặt' };
+      closePosQrPaymentModal();
+      finalizeSavePosOrder(record);
+    }
     function openPosShiftReportModal() {
       const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
       let totalRev = 0, cashRev = 0, bankRev = 0, takeawayRev = 0, dineInRev = 0, totalCups = 0;
