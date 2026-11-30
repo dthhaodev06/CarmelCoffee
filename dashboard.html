@@ -2795,39 +2795,39 @@
       margin-right: 5px !important;
     }
 
-    /* --- DECOR GIAO DIỆN BẤM BILL (QUẢN LÝ BÁN HÀNG) --- */
+    /* --- DECOR GIAO DIỆN BẤM BILL TỐC ĐỘ CAO (MOBILE & DESKTOP) --- */
     .pos-topbar-card {
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
       border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .pos-order-type-switch {
       display: inline-flex;
       background: #f1f5f9;
-      padding: 4px;
-      border-radius: 11px;
+      padding: 3px;
+      border-radius: 10px;
       border: 1px solid #cbd5e1;
-      gap: 4px;
+      gap: 3px;
     }
 
     .pos-type-btn {
       border: none;
       background: transparent;
-      padding: 8px 16px;
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #475569;
       cursor: pointer;
-      transition: 0.2s;
+      white-space: nowrap;
+      transition: 0.15s;
     }
 
     .pos-type-btn.active {
@@ -2836,10 +2836,24 @@
       box-shadow: 0 2px 6px rgba(36, 24, 17, 0.22);
     }
 
+    .pos-top-actions {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pos-top-actions button {
+      height: 34px !important;
+      padding: 0 11px !important;
+      font-size: 12px !important;
+      border-radius: 9px !important;
+      white-space: nowrap !important;
+    }
+
     .pos-main-layout {
       display: grid;
       grid-template-columns: 1.75fr 1fr;
-      gap: 16px;
+      gap: 14px;
       align-items: start;
     }
 
@@ -2848,32 +2862,32 @@
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
       border-radius: 16px;
-      padding: 16px;
+      padding: 12px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
     .pos-cart-panel {
       position: sticky;
-      top: 78px;
+      top: 76px;
       display: flex;
       flex-direction: column;
-      max-height: calc(100vh - 105px);
+      max-height: calc(100vh - 96px);
     }
 
     .pos-search-filter-bar {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     #posSearchInput {
       width: 100%;
-      height: 42px;
-      padding: 0 14px;
+      height: 38px;
+      padding: 0 12px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 11px;
-      font-size: 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
       background: #f8fafc;
       outline: none;
     }
@@ -2887,18 +2901,24 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+
+    .pos-category-pills::-webkit-scrollbar {
+      display: none;
     }
 
     .pos-cat-btn {
-      padding: 6px 13px;
-      border-radius: 20px;
+      padding: 6px 12px;
+      border-radius: 18px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #475569;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
     }
 
@@ -2910,39 +2930,70 @@
 
     .pos-menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
     }
 
     .pos-item-card {
-      background: #f8fafc;
+      position: relative;
+      background: #ffffff;
       border: 1.5px solid #e2e8f0;
-      border-radius: 13px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 11px 10px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      transition: 0.15s;
+      min-height: 76px;
+      transition: transform 0.1s ease, border-color 0.15s ease;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .pos-item-card:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
       border-color: #f59e0b;
       background: #fffbeb;
     }
 
+    .pos-item-card.has-qty {
+      border-color: #f59e0b;
+      background: #fffdf5;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
+    }
+
+    .pos-item-qty-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+    }
+
     .pos-item-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.3;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .pos-item-price {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       color: #b45309;
     }
@@ -2958,11 +3009,12 @@
 
     .pos-mode-badge {
       display: inline-block;
-      margin-top: 4px;
-      padding: 2px 9px;
-      border-radius: 12px;
-      font-size: 11px;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10.5px;
       font-weight: 800;
+      vertical-align: middle;
     }
 
     .pos-mode-badge.takeaway {
@@ -2979,10 +3031,11 @@
       display: none;
       background: #f1f5f9;
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      font-weight: 700;
+      font-weight: 800;
+      color: #475569;
       cursor: pointer;
     }
 
@@ -2991,19 +3044,18 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-right: 2px;
-      min-height: 160px;
+      gap: 8px;
+      min-height: 140px;
     }
 
     .pos-cart-row {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 11px;
-      padding: 10px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .pos-qty-controls {
@@ -3017,24 +3069,25 @@
     }
 
     .pos-qty-btn {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border: none;
       background: #f1f5f9;
       border-radius: 6px;
       font-weight: 800;
+      font-size: 14px;
       cursor: pointer;
     }
 
     .pos-quick-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 5px;
     }
 
     .pos-tag-chip {
       font-size: 11px;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
@@ -3051,11 +3104,11 @@
 
     .pos-cart-footer {
       border-top: 1.5px solid #f1f5f9;
-      padding-top: 12px;
-      margin-top: 10px;
+      padding-top: 10px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .pos-total-row {
@@ -3092,58 +3145,109 @@
       height: 44px;
       border-radius: 12px;
       font-size: 14.5px;
+      font-weight: 800;
       width: 100%;
     }
 
-    .pos-mobile-sticky-bar {
+    .pos-mobile-sticky-bar,
+    #posCartBackdrop {
       display: none;
     }
 
+    /* --- TỐI ƯU RIÊNG CHO ĐIỆN THOẠI: GỌN 1 HÀNG TRÊN, LƯỚI MÓN RỘNG, CHỐT ĐƠN 1 CHẠM --- */
     @media (max-width: 768px) {
+      #tab-pos {
+        padding-bottom: 76px !important;
+      }
+
+      /* Ép thanh trên cùng nằm gọn 1 hàng ngang duy nhất, không rớt 2 dòng */
+      .pos-topbar-card {
+        padding: 7px 9px !important;
+        margin-bottom: 10px !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+      }
+
+      .pos-topbar-card::-webkit-scrollbar {
+        display: none !important;
+      }
+
+      .pos-type-btn {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+      }
+
+      .pos-top-actions button {
+        height: 31px !important;
+        padding: 0 9px !important;
+        font-size: 11.5px !important;
+      }
+
       .pos-main-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
+      }
+
+      .pos-menu-panel {
+        padding: 10px !important;
+        border-radius: 14px !important;
       }
 
       .pos-menu-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
       }
 
+      /* Ngăn kéo Phiếu Tạm Tính: mặc định ẩn hoàn toàn để không che màn hình chọn món */
       .pos-cart-panel {
-        display: none;
-        position: fixed;
-        inset: auto 0 0 0;
-        top: auto;
-        max-height: 82vh;
-        z-index: 9995;
-        border-radius: 20px 20px 0 0;
-        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+        display: none !important;
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        max-height: 82vh !important;
+        z-index: 10002 !important;
+        border-radius: 20px 20px 0 0 !important;
+        padding: 14px 14px 20px !important;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28) !important;
       }
 
       .pos-cart-panel.mobile-drawer-open {
-        display: flex;
+        display: flex !important;
+      }
+
+      #posCartBackdrop.active {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(15, 23, 42, 0.45) !important;
+        z-index: 10001 !important;
       }
 
       .pos-close-drawer-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
       }
 
+      /* Thanh chốt đơn nổi dưới đáy màn hình: có nút Xem chi tiết bên trái + nút Chốt nhanh bên phải */
       .pos-mobile-sticky-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: fixed;
-        bottom: 12px;
-        left: 12px;
-        right: 12px;
-        background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-        color: #ffffff;
-        padding: 12px 16px;
-        border-radius: 16px;
-        box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
-        z-index: 9990;
-        cursor: pointer;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 10px !important;
+        position: fixed !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        right: 10px !important;
+        background: #241811 !important;
+        color: #ffffff !important;
+        padding: 9px 12px !important;
+        border-radius: 15px !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+        border: 1px solid rgba(253, 230, 138, 0.3) !important;
+        z-index: 9990 !important;
       }
     }
   </style>
@@ -3246,6 +3350,11 @@
       <!-- TAB 0: BẤM BILL (QUẢN LÝ BÁN HÀNG) -->
       <section id="tab-pos" style="display: none;">
         <div class="pos-topbar-card">
+          <div class="pos-top-actions">
+            <button type="button" class="btn-action" style="background: #0f766e;"
+              onclick="openPosShiftReportModal()">Tổng Kết Ca</button>
+            <button type="button" class="btn-action btn-reset" onclick="clearPosCart()">Làm Mới</button>
+          </div>
           <div class="pos-order-type-switch">
             <button type="button" id="btnPosTakeaway" class="pos-type-btn active"
               onclick="setPosOrderType('Mang Đi')">Mang Đi</button>
@@ -3310,884 +3419,898 @@
           </div>
         </div>
 
+        <!-- NỀN MỜ KHI MỞ NGĂN KÉO BILL TRÊN ĐIỆN THOẠI -->
+        <div id="posCartBackdrop" onclick="toggleMobilePosCart(false)"></div>
+
         <!-- THANH NỔI DƯỚI ĐÁY MÀN HÌNH CHO ĐIỆN THOẠI -->
-        <div class="pos-mobile-sticky-bar" id="posMobileStickyBar" onclick="toggleMobilePosCart(true)">
-          <div>
-            <div style="font-size: 12px; opacity: 0.9;"><span id="posMobileQty">0</span> món • <span
-                id="posMobileType">Mang Đi</span></div>
-            <div style="font-size: 16px; font-weight: 800;" id="posMobileTotal">0 đ</div>
+        <div class="pos-mobile-sticky-bar" id="posMobileStickyBar">
+          <div onclick="toggleMobilePosCart(true)" style="flex: 1; cursor: pointer;">
+            <div style="font-size: 11.5px; color: #fde68a; font-weight: 600;">
+              <span id="posMobileQty">0</span> món • <span id="posMobileType">Mang Đi</span> ▴
+            </div>
+            <div style="font-size: 16.5px; font-weight: 800; color: #ffffff;" id="posMobileTotal">0 đ</div>
           </div>
-          <span
-            style="background: #ffffff; color: #15803d; padding: 7px 14px; border-radius: 10px; font-weight: 800; font-size: 13px;">Xem
-            Bill ➔</span>
-        </div>
-      </section>
-
-      <!-- MODAL TỔNG KẾT CA / DOANH THU BUỔI -->
-      <div class="custom-modal" id="posShiftReportModal">
-        <div class="modal-box" style="max-width: 520px; max-height: 88vh; overflow-y: auto;">
-          <div
-            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 10px;">
-            <h3 style="font-size: 17px; color: #0f172a; margin: 0;">Tổng Kết Doanh Thu Buổi / Ca</h3>
-            <button type="button" onclick="closePosShiftReportModal()"
-              style="background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b;">✕</button>
-          </div>
-
-          <div id="posReportSummaryCards"
-            style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;"></div>
-
-          <h4 style="font-size: 13.5px; color: #334155; margin-bottom: 8px;">Chi Tiết Số Lượng Món Đã Bán</h4>
-          <div style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px;">
-            <table class="custom-table" style="min-width: 100% !important;">
-              <thead>
-                <tr>
-                  <th>Tên Món</th>
-                  <th style="text-align: center;">SL</th>
-                  <th style="text-align: right;">Thành Tiền</th>
-                </tr>
-              </thead>
-              <tbody id="posReportItemsBody"></tbody>
-            </table>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
-            <button type="button" class="btn-action btn-reset" style="background: #dc2626;"
-              onclick="resetCurrentPosSession()">Chốt & Xóa Ca Mới</button>
-            <button type="button" class="btn-action btn-success" id="btnPushPosToRevenue"
-              onclick="pushPosReportToDailyRevenue()">Đẩy Vào Doanh Thu Ngày</button>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <button type="button" onclick="toggleMobilePosCart(true)"
+              style="background: rgba(255,255,255,0.14); color: #fde68a; border: 1px solid rgba(253,230,138,0.35); padding: 8px 11px; border-radius: 10px; font-weight: 700; font-size: 12.5px; cursor: pointer;">Chi
+              tiết</button>
+            <button type="button" onclick="checkoutPosOrder()"
+              style="background: #16a34a; color: #ffffff; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 3px 10px rgba(22,163,74,0.35);">Chốt
+              Bill</button>
           </div>
         </div>
-      </div>
+        <!-- MODAL TỔNG KẾT CA / DOANH THU BUỔI -->
+        <div class="custom-modal" id="posShiftReportModal">
+          <div class="modal-box" style="max-width: 520px; max-height: 88vh; overflow-y: auto;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 10px;">
+              <h3 style="font-size: 17px; color: #0f172a; margin: 0;">Tổng Kết Doanh Thu Buổi / Ca</h3>
+              <button type="button" onclick="closePosShiftReportModal()"
+                style="background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b;">✕</button>
+            </div>
 
-      <!-- TAB 1: NVL -->
-      <section id="tab-nvl">
-        <div class="filter-card">
-          <div class="filter-group">
-            <label>Chi nhánh:</label>
-            <select>
-              <option>Carmel Coffee - Cơ sở chính</option>
-              <option>Carmel Coffee - Cơ sở 2</option>
-            </select>
-          </div>
-          <div class="filter-group" style="flex: 1; min-width: 220px;">
-            <label for="searchInput">Tìm kiếm NVL:</label>
-            <input type="text" id="searchInput" placeholder="Nhập tên NVL..." oninput="handleSearch(this.value)">
-          </div>
-          <button class="btn-action btn-reset" id="btnResetInventory" style="display: none;"
-            onclick="resetDefaultData()">Đặt Lại Mặc Định</button>
-        </div>
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Bảng Nhập - Xuất - Tồn Kho</h3>
-            <span style="font-size: 13px; color: #16a34a; font-weight: 500;">Tự động lưu dữ liệu</span>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th>STT</th>
-                  <th>Tên Nguyên Vật Liệu</th>
-                  <th>Đơn Vị Tính</th>
-                  <th>Số Lượng Nhập Vào (+)</th>
-                  <th>Số Lượng Lấy Ra (-)</th>
-                  <th>Tồn Kho</th>
-                  <th>Tình Trạng</th>
-                </tr>
-              </thead>
-              <tbody id="inventoryTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+            <div id="posReportSummaryCards"
+              style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;"></div>
 
-      <!-- TAB 2: ĐĂNG KÝ CA -->
-      <section id="tab-shift" style="display: none;">
-        <div class="shift-legend">
-          <div class="shift-legend-row1">
-            <strong>Quy định:</strong>
-            <div><span class="shift-tag shift-tag-a">Ca A</span> 06h-12h</div>
-            <div><span class="shift-tag shift-tag-b">Ca B</span> 11h-17h</div>
-            <div><span class="shift-tag shift-tag-c">Ca C</span> 16h-22h</div>
-          </div>
-          <div class="shift-legend-row2">
-            <span style="font-weight: 700; color: #b45309;">Đăng ký cho tuần:</span>
-            <div class="week-nav-box">
-              <button class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
-              <span id="shiftWeekDisplayLabel" style="font-weight: 700; font-size: 13px; color: #0f766e;">Tuần
-                này</span>
-              <button class="week-nav-btn" onclick="changeWeek(1)">▶</button>
+            <h4 style="font-size: 13.5px; color: #334155; margin-bottom: 8px;">Chi Tiết Số Lượng Món Đã Bán</h4>
+            <div style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px;">
+              <table class="custom-table" style="min-width: 100% !important;">
+                <thead>
+                  <tr>
+                    <th>Tên Món</th>
+                    <th style="text-align: center;">SL</th>
+                    <th style="text-align: right;">Thành Tiền</th>
+                  </tr>
+                </thead>
+                <tbody id="posReportItemsBody"></tbody>
+              </table>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
+              <button type="button" class="btn-action btn-reset" style="background: #dc2626;"
+                onclick="resetCurrentPosSession()">Chốt & Xóa Ca Mới</button>
+              <button type="button" class="btn-action btn-success" id="btnPushPosToRevenue"
+                onclick="pushPosReportToDailyRevenue()">Đẩy Vào Doanh Thu Ngày</button>
             </div>
           </div>
         </div>
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Phiếu Đăng Ký: <span style="color: #2563eb;" id="currentStaffNameDisplay">...</span></h3>
-            <span id="submissionStatusBadge" style="font-size: 13px; font-weight: 600;"></span>
-          </div>
-          <div class="schedule-grid" id="scheduleGrid"></div>
-          <div
-            style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
-            <button class="btn-action btn-reset" onclick="resetShiftForm()">Xóa</button>
-            <button class="btn-action btn-success" id="btnSubmitShift" onclick="saveShiftSchedule()">Gửi Đăng
-              Ký</button>
-          </div>
-        </div>
-        <!-- KHUNG LỊCH SỬ ĐĂNG KÝ CA CỦA TÀI KHOẢN ĐANG ĐĂNG NHẬP -->
-        <div class="data-card" style="margin-top: 18px;">
-          <div class="data-card-header">
-            <div>
-              <h3 style="margin-bottom: 4px;">Lịch Sử Phiếu Đăng Ký Ca Đã Gửi</h3>
-              <span style="font-size: 12.5px; color: #64748b;"></span>
-            </div>
-            <span id="myRegHistoryCountBadge"
-              style="padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: #e0f2fe; color: #0369a1;">0
-              tuần đã gửi</span>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th style="width: 50px; text-align: center;">STT</th>
-                  <th>Tuần Làm Việc</th>
-                  <th style="text-align: center;">Trạng Thái</th>
-                  <th style="text-align: center;">Thời Gian Gửi</th>
-                  <th>Chi Tiết Ca Đã Đăng Ký</th>
-                </tr>
-              </thead>
-              <tbody id="myShiftRegHistoryBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
 
-      <!-- TAB CON 1: PASS CA -->
-      <section id="tab-pass-shift" style="display: none;">
-        <div style="display: grid; grid-template-columns: 380px 1fr; gap: 20px;">
-          <div class="data-card">
-            <h3>Yêu Cầu Pass Ca</h3>
-            <p style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">Chuyển 1 ca làm của bạn cho bạn khác nhận
-              giúp.</p>
-            <div class="filter-group" style="margin-bottom: 10px;">
-              <label>Ngày cần pass:</label>
-              <select id="passDaySelect"></select>
-            </div>
-            <div class="filter-group" style="margin-bottom: 10px;">
-              <label>Ca muốn pass:</label>
-              <select id="passShiftSelect">
-                <option value="A">Ca A (06h - 12h)</option>
-                <option value="B">Ca B (11h - 17h)</option>
-                <option value="C">Ca C (16h - 22h)</option>
+        <!-- TAB 1: NVL -->
+        <section id="tab-nvl">
+          <div class="filter-card">
+            <div class="filter-group">
+              <label>Chi nhánh:</label>
+              <select>
+                <option>Carmel Coffee - Cơ sở chính</option>
+                <option>Carmel Coffee - Cơ sở 2</option>
               </select>
             </div>
-            <div class="filter-group" style="margin-bottom: 16px;">
-              <label>Nhân viên nhận ca:</label>
-              <select id="passTargetStaff"></select>
+            <div class="filter-group" style="flex: 1; min-width: 220px;">
+              <label for="searchInput">Tìm kiếm NVL:</label>
+              <input type="text" id="searchInput" placeholder="Nhập tên NVL..." oninput="handleSearch(this.value)">
             </div>
-            <button class="btn-action btn-success" id="btnSubmitPass" style="width: 100%;"
-              onclick="submitPassShift()">Gửi Yêu Cầu Pass Ca</button>
+            <button class="btn-action btn-reset" id="btnResetInventory" style="display: none;"
+              onclick="resetDefaultData()">Đặt Lại Mặc Định</button>
           </div>
           <div class="data-card">
-            <h3>Danh Sách Yêu Cầu Pass Ca</h3>
-            <div style="overflow-x: auto; margin-top: 12px;">
-              <table class="custom-table" style="font-size: 13px;">
+            <div class="data-card-header">
+              <h3>Bảng Nhập - Xuất - Tồn Kho</h3>
+              <span style="font-size: 13px; color: #16a34a; font-weight: 500;">Tự động lưu dữ liệu</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
                 <thead>
                   <tr>
-                    <th>Loại</th>
-                    <th>Người gửi</th>
-                    <th>Chi tiết</th>
-                    <th>Người nhận</th>
-                    <th>Trạng thái</th>
-                    <th style="text-align:center;">Hành động</th>
+                    <th>STT</th>
+                    <th>Tên Nguyên Vật Liệu</th>
+                    <th>Đơn Vị Tính</th>
+                    <th>Số Lượng Nhập Vào (+)</th>
+                    <th>Số Lượng Lấy Ra (-)</th>
+                    <th>Tồn Kho</th>
+                    <th>Tình Trạng</th>
                   </tr>
                 </thead>
-                <tbody id="passRequestsTableBody"></tbody>
+                <tbody id="inventoryTableBody"></tbody>
               </table>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- TAB CON 2: ĐỔI CA -->
-      <section id="tab-swap-shift" style="display: none;">
-        <div style="display: grid; grid-template-columns: 380px 1fr; gap: 20px;">
-          <div class="data-card">
-            <h3>Yêu Cầu Đổi Ca</h3>
-            <p style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">Hoán đổi ca làm việc của bạn với bạn
-              khác.</p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
-              <div class="filter-group"><label>Ngày của bạn:</label><select id="swapMyDay">
-                  <option value="t2">Thứ 2</option>
-                  <option value="t3">Thứ 3</option>
-                  <option value="t4">Thứ 4</option>
-                  <option value="t5">Thứ 5</option>
-                  <option value="t6">Thứ 6</option>
-                  <option value="t7">Thứ 7</option>
-                  <option value="cn">Chủ Nhật</option>
-                </select></div>
-              <div class="filter-group"><label>Ca của bạn:</label><select id="swapMyShift">
-                  <option value="A">Ca A</option>
-                  <option value="B">Ca B</option>
-                  <option value="C">Ca C</option>
-                </select></div>
+        <!-- TAB 2: ĐĂNG KÝ CA -->
+        <section id="tab-shift" style="display: none;">
+          <div class="shift-legend">
+            <div class="shift-legend-row1">
+              <strong>Quy định:</strong>
+              <div><span class="shift-tag shift-tag-a">Ca A</span> 06h-12h</div>
+              <div><span class="shift-tag shift-tag-b">Ca B</span> 11h-17h</div>
+              <div><span class="shift-tag shift-tag-c">Ca C</span> 16h-22h</div>
             </div>
-            <div class="filter-group" style="margin-bottom: 10px;"><label>Đổi với bạn:</label><select
-                id="swapTargetStaff"></select></div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
-              <div class="filter-group"><label>Ngày của bạn đó:</label><select id="swapTargetDay">
-                  <option value="t2">Thứ 2</option>
-                  <option value="t3">Thứ 3</option>
-                  <option value="t4">Thứ 4</option>
-                  <option value="t5">Thứ 5</option>
-                  <option value="t6">Thứ 6</option>
-                  <option value="t7">Thứ 7</option>
-                  <option value="cn">Chủ Nhật</option>
-                </select></div>
-              <div class="filter-group"><label>Ca của bạn đó:</label><select id="swapTargetShift">
-                  <option value="Off">Nghỉ (Off)</option>
-                  <option value="A">Ca A</option>
-                  <option value="B">Ca B</option>
-                  <option value="C">Ca C</option>
-                </select></div>
-            </div>
-            <button class="btn-action" id="btnSubmitSwap" style="width: 100%;" onclick="submitSwapShift()">Gửi Yêu Cầu
-              Đổi Ca</button>
-          </div>
-          <div class="data-card">
-            <h3>Danh Sách Yêu Cầu Đổi Ca</h3>
-            <div style="overflow-x: auto; margin-top: 12px;">
-              <table class="custom-table" style="font-size: 13px;">
-                <thead>
-                  <tr>
-                    <th>Loại</th>
-                    <th>Người gửi</th>
-                    <th>Chi tiết</th>
-                    <th>Người đổi</th>
-                    <th>Trạng thái</th>
-                    <th style="text-align:center;">Hành động</th>
-                  </tr>
-                </thead>
-                <tbody id="swapRequestsTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: LỊCH LÀM -->
-      <section id="tab-schedule" style="display: none;">
-        <div class="data-card">
-          <div class="excel-header-box">
-            <div>
-              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
-                <h3 style="margin-bottom: 0;">BẢNG LỊCH LÀM CARMEL COFFEE</h3>
-                <div class="week-nav-box">
-                  <button class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
-                  <span id="currentWeekDisplayLabel"
-                    style="font-weight: 700; font-size: 13px; color: #0f766e; min-width: 150px; text-align: center;">Tuần
-                    Hiện Tại</span>
-                  <button class="week-nav-btn" onclick="changeWeek(1)">▶</button>
-                  <button class="week-nav-btn" onclick="changeWeek(0, true)"
-                    style="background: #e0f2fe; color: #0369a1;">Về tuần sau</button>
-                </div>
-              </div>
-              <table class="excel-legend-table">
-                <tr>
-                  <th colspan="2">Ghi chú ca làm</th>
-                </tr>
-                <tr>
-                  <td style="font-weight: 700; background: #dcfce7; color: #15803d;">CA A</td>
-                  <td>6h - 12h</td>
-                </tr>
-                <tr>
-                  <td style="font-weight: 700; background: #fef3c7; color: #b45309;">CA B</td>
-                  <td>11h - 17h</td>
-                </tr>
-                <tr>
-                  <td style="font-weight: 700; background: #f1f5f9; color: #475569;">CA C</td>
-                  <td>16h - 22h</td>
-                </tr>
-              </table>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button class="btn-action btn-success" id="btnAutoBalance" onclick="rebalanceMasterRoster()">Chia Lịch Tự
-                Động</button>
-              <button class="btn-action btn-reset" id="btnClearSchedule" style="background:#dc2626;"
-                onclick="clearAllSchedules()">Xóa Lịch</button>
-              <button class="btn-action" id="btnPublishRoster" style="background:#0284c7; display: none;"
-                onclick="publishRosterToStaff()">Thông báo lịch làm</button>
-            </div>
-          </div>
-          <!-- KHUNG TỪ ĐIỂN MÃ CA CỐ ĐỊNH (NẰM GIỮA TIÊU ĐỀ VÀ BẢNG LỊCH) -->
-          <div id="customShiftCodesPanel"
-            style="display: none; flex-direction: column; gap: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-left: 4px solid #0284c7; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;">
-            <div
-              style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <strong style="color: #0f172a; font-size: 13.5px;">Điển Mã Ca + Giờ Công</strong>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <input type="text" id="newShiftCodeInput" placeholder="Mã ca (vd: A2)"
-                  style="width: 115px; height: 36px; padding: 0 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; background: #fff;">
-                <input type="number" id="newShiftHoursInput" step="0.5" min="0.5" max="24"
-                  placeholder="Số tiếng (vd: 2)"
-                  style="width: 130px; height: 36px; padding: 0 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; background: #fff;">
-                <button class="btn-action" style="height: 36px; padding: 0 14px; font-size: 12.5px; border-radius: 8px;"
-                  onclick="addCustomShiftCode()">+ Thêm Mã</button>
-              </div>
-            </div>
-            <div id="customShiftCodesList" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="roster-grid-table">
-              <thead>
-                <tr class="th-green-header">
-                  <th style="width: 50px;">STT</th>
-                  <th style="width: 160px;">Họ và tên</th>
-                  <th>
-                    <div>Thứ 2</div><span class="th-date-sub" id="date-t2">--/--</span>
-                  </th>
-                  <th>
-                    <div>Thứ 3</div><span class="th-date-sub" id="date-t3">--/--</span>
-                  </th>
-                  <th>
-                    <div>Thứ 4</div><span class="th-date-sub" id="date-t4">--/--</span>
-                  </th>
-                  <th>
-                    <div>Thứ 5</div><span class="th-date-sub" id="date-t5">--/--</span>
-                  </th>
-                  <th>
-                    <div>Thứ 6</div><span class="th-date-sub" id="date-t6">--/--</span>
-                  </th>
-                  <th>
-                    <div>Thứ 7</div><span class="th-date-sub" id="date-t7">--/--</span>
-                  </th>
-                  <th style="background-color: #047857;">
-                    <div>Chủ Nhật</div><span class="th-date-sub" id="date-cn">--/--</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody id="rosterGridBody"></tbody>
-            </table>
-          </div>
-        </div>
-        <!-- KHUNG THEO DÕI TIẾN ĐỘ NỘP PHIẾU ĐĂNG KÝ CA (CHỈ HIỆN VỚI QUẢN LÝ) -->
-        <div class="data-card" id="managerRegStatusCard" style="display: none; margin-top: 16px;">
-          <div class="data-card-header">
-            <div>
-              <h3 style="margin-bottom: 4px;">Tình Trạng Gửi Đăng Ký Ca (<span id="regStatusWeekLabel"
-                  style="color: #0f766e;">Tuần này</span>)</h3>
-            </div>
-            <span id="regProgressBadge"
-              style="padding: 5px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700; background: #e0f2fe; color: #0369a1;">
-              0/0 đã gửi
-            </span>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th style="width: 50px; text-align: center;">STT</th>
-                  <th>Nhân Viên</th>
-                  <th style="text-align: center;">Trạng Thái</th>
-                  <th style="text-align: center;">Thời Gian Gửi</th>
-                  <th>Chi Tiết Ca Đăng Ký</th>
-                </tr>
-              </thead>
-              <tbody id="managerRegStatusBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-      <!-- TAB RIÊNG CỦA NHÂN VIÊN: THỐNG KÊ CÔNG LÀM -->
-      <section id="tab-my-stats" style="display: none;">
-        <div class="data-card" style="margin-bottom: 16px;">
-          <div class="data-card-header" style="margin-bottom: 0;">
-            <div>
-              <h3 style="margin-bottom: 4px;">Thống Kê Công Làm: <span id="myStatsStaffName"
-                  style="color: #2563eb;">...</span></h3>
-              <span style="font-size: 12.5px; color: #64748b;">Dữ liệu được tính tự động từ Bảng Lịch Làm chính thức của
-                quán</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div class="shift-legend-row2">
+              <span style="font-weight: 700; color: #b45309;">Đăng ký cho tuần:</span>
               <div class="week-nav-box">
                 <button class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
-                <span id="myStatsWeekLabel"
-                  style="font-weight: 700; font-size: 13px; color: #0f766e; min-width: 110px; text-align: center;">Tuần
+                <span id="shiftWeekDisplayLabel" style="font-weight: 700; font-size: 13px; color: #0f766e;">Tuần
                   này</span>
                 <button class="week-nav-btn" onclick="changeWeek(1)">▶</button>
               </div>
+            </div>
+          </div>
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Phiếu Đăng Ký: <span style="color: #2563eb;" id="currentStaffNameDisplay">...</span></h3>
+              <span id="submissionStatusBadge" style="font-size: 13px; font-weight: 600;"></span>
+            </div>
+            <div class="schedule-grid" id="scheduleGrid"></div>
+            <div
+              style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; border-top: 1px solid #f1f5f9; padding-top: 16px;">
+              <button class="btn-action btn-reset" onclick="resetShiftForm()">Xóa</button>
+              <button class="btn-action btn-success" id="btnSubmitShift" onclick="saveShiftSchedule()">Gửi Đăng
+                Ký</button>
+            </div>
+          </div>
+          <!-- KHUNG LỊCH SỬ ĐĂNG KÝ CA CỦA TÀI KHOẢN ĐANG ĐĂNG NHẬP -->
+          <div class="data-card" style="margin-top: 18px;">
+            <div class="data-card-header">
+              <div>
+                <h3 style="margin-bottom: 4px;">Lịch Sử Phiếu Đăng Ký Ca Đã Gửi</h3>
+                <span style="font-size: 12.5px; color: #64748b;"></span>
+              </div>
+              <span id="myRegHistoryCountBadge"
+                style="padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: #e0f2fe; color: #0369a1;">0
+                tuần đã gửi</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px; text-align: center;">STT</th>
+                    <th>Tuần Làm Việc</th>
+                    <th style="text-align: center;">Trạng Thái</th>
+                    <th style="text-align: center;">Thời Gian Gửi</th>
+                    <th>Chi Tiết Ca Đã Đăng Ký</th>
+                  </tr>
+                </thead>
+                <tbody id="myShiftRegHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB CON 1: PASS CA -->
+        <section id="tab-pass-shift" style="display: none;">
+          <div style="display: grid; grid-template-columns: 380px 1fr; gap: 20px;">
+            <div class="data-card">
+              <h3>Yêu Cầu Pass Ca</h3>
+              <p style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">Chuyển 1 ca làm của bạn cho bạn khác
+                nhận
+                giúp.</p>
+              <div class="filter-group" style="margin-bottom: 10px;">
+                <label>Ngày cần pass:</label>
+                <select id="passDaySelect"></select>
+              </div>
+              <div class="filter-group" style="margin-bottom: 10px;">
+                <label>Ca muốn pass:</label>
+                <select id="passShiftSelect">
+                  <option value="A">Ca A (06h - 12h)</option>
+                  <option value="B">Ca B (11h - 17h)</option>
+                  <option value="C">Ca C (16h - 22h)</option>
+                </select>
+              </div>
+              <div class="filter-group" style="margin-bottom: 16px;">
+                <label>Nhân viên nhận ca:</label>
+                <select id="passTargetStaff"></select>
+              </div>
+              <button class="btn-action btn-success" id="btnSubmitPass" style="width: 100%;"
+                onclick="submitPassShift()">Gửi Yêu Cầu Pass Ca</button>
+            </div>
+            <div class="data-card">
+              <h3>Danh Sách Yêu Cầu Pass Ca</h3>
+              <div style="overflow-x: auto; margin-top: 12px;">
+                <table class="custom-table" style="font-size: 13px;">
+                  <thead>
+                    <tr>
+                      <th>Loại</th>
+                      <th>Người gửi</th>
+                      <th>Chi tiết</th>
+                      <th>Người nhận</th>
+                      <th>Trạng thái</th>
+                      <th style="text-align:center;">Hành động</th>
+                    </tr>
+                  </thead>
+                  <tbody id="passRequestsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB CON 2: ĐỔI CA -->
+        <section id="tab-swap-shift" style="display: none;">
+          <div style="display: grid; grid-template-columns: 380px 1fr; gap: 20px;">
+            <div class="data-card">
+              <h3>Yêu Cầu Đổi Ca</h3>
+              <p style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">Hoán đổi ca làm việc của bạn với bạn
+                khác.</p>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                <div class="filter-group"><label>Ngày của bạn:</label><select id="swapMyDay">
+                    <option value="t2">Thứ 2</option>
+                    <option value="t3">Thứ 3</option>
+                    <option value="t4">Thứ 4</option>
+                    <option value="t5">Thứ 5</option>
+                    <option value="t6">Thứ 6</option>
+                    <option value="t7">Thứ 7</option>
+                    <option value="cn">Chủ Nhật</option>
+                  </select></div>
+                <div class="filter-group"><label>Ca của bạn:</label><select id="swapMyShift">
+                    <option value="A">Ca A</option>
+                    <option value="B">Ca B</option>
+                    <option value="C">Ca C</option>
+                  </select></div>
+              </div>
+              <div class="filter-group" style="margin-bottom: 10px;"><label>Đổi với bạn:</label><select
+                  id="swapTargetStaff"></select></div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+                <div class="filter-group"><label>Ngày của bạn đó:</label><select id="swapTargetDay">
+                    <option value="t2">Thứ 2</option>
+                    <option value="t3">Thứ 3</option>
+                    <option value="t4">Thứ 4</option>
+                    <option value="t5">Thứ 5</option>
+                    <option value="t6">Thứ 6</option>
+                    <option value="t7">Thứ 7</option>
+                    <option value="cn">Chủ Nhật</option>
+                  </select></div>
+                <div class="filter-group"><label>Ca của bạn đó:</label><select id="swapTargetShift">
+                    <option value="Off">Nghỉ (Off)</option>
+                    <option value="A">Ca A</option>
+                    <option value="B">Ca B</option>
+                    <option value="C">Ca C</option>
+                  </select></div>
+              </div>
+              <button class="btn-action" id="btnSubmitSwap" style="width: 100%;" onclick="submitSwapShift()">Gửi Yêu Cầu
+                Đổi Ca</button>
+            </div>
+            <div class="data-card">
+              <h3>Danh Sách Yêu Cầu Đổi Ca</h3>
+              <div style="overflow-x: auto; margin-top: 12px;">
+                <table class="custom-table" style="font-size: 13px;">
+                  <thead>
+                    <tr>
+                      <th>Loại</th>
+                      <th>Người gửi</th>
+                      <th>Chi tiết</th>
+                      <th>Người đổi</th>
+                      <th>Trạng thái</th>
+                      <th style="text-align:center;">Hành động</th>
+                    </tr>
+                  </thead>
+                  <tbody id="swapRequestsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LỊCH LÀM -->
+        <section id="tab-schedule" style="display: none;">
+          <div class="data-card">
+            <div class="excel-header-box">
+              <div>
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
+                  <h3 style="margin-bottom: 0;">BẢNG LỊCH LÀM CARMEL COFFEE</h3>
+                  <div class="week-nav-box">
+                    <button class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
+                    <span id="currentWeekDisplayLabel"
+                      style="font-weight: 700; font-size: 13px; color: #0f766e; min-width: 150px; text-align: center;">Tuần
+                      Hiện Tại</span>
+                    <button class="week-nav-btn" onclick="changeWeek(1)">▶</button>
+                    <button class="week-nav-btn" onclick="changeWeek(0, true)"
+                      style="background: #e0f2fe; color: #0369a1;">Về tuần sau</button>
+                  </div>
+                </div>
+                <table class="excel-legend-table">
+                  <tr>
+                    <th colspan="2">Ghi chú ca làm</th>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700; background: #dcfce7; color: #15803d;">CA A</td>
+                    <td>6h - 12h</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700; background: #fef3c7; color: #b45309;">CA B</td>
+                    <td>11h - 17h</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight: 700; background: #f1f5f9; color: #475569;">CA C</td>
+                    <td>16h - 22h</td>
+                  </tr>
+                </table>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn-action btn-success" id="btnAutoBalance" onclick="rebalanceMasterRoster()">Chia Lịch
+                  Tự
+                  Động</button>
+                <button class="btn-action btn-reset" id="btnClearSchedule" style="background:#dc2626;"
+                  onclick="clearAllSchedules()">Xóa Lịch</button>
+                <button class="btn-action" id="btnPublishRoster" style="background:#0284c7; display: none;"
+                  onclick="publishRosterToStaff()">Thông báo lịch làm</button>
+              </div>
+            </div>
+            <!-- KHUNG TỪ ĐIỂN MÃ CA CỐ ĐỊNH (NẰM GIỮA TIÊU ĐỀ VÀ BẢNG LỊCH) -->
+            <div id="customShiftCodesPanel"
+              style="display: none; flex-direction: column; gap: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-left: 4px solid #0284c7; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;">
               <div
-                style="display: flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 8px;">
-                <label style="font-size: 12.5px; font-weight: 600; color: #475569;">Tháng:</label>
-                <input type="month" id="myStatsMonthInput" onchange="renderMyWorkStats()"
-                  style="border: none; background: transparent; font-weight: 700; font-size: 12.5px; color: #0f172a; outline: none; cursor: pointer;">
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <strong style="color: #0f172a; font-size: 13.5px;">Điển Mã Ca + Giờ Công</strong>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                  <input type="text" id="newShiftCodeInput" placeholder="Mã ca (vd: A2)"
+                    style="width: 115px; height: 36px; padding: 0 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 700; background: #fff;">
+                  <input type="number" id="newShiftHoursInput" step="0.5" min="0.5" max="24"
+                    placeholder="Số tiếng (vd: 2)"
+                    style="width: 130px; height: 36px; padding: 0 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; background: #fff;">
+                  <button class="btn-action"
+                    style="height: 36px; padding: 0 14px; font-size: 12.5px; border-radius: 8px;"
+                    onclick="addCustomShiftCode()">+ Thêm Mã</button>
+                </div>
+              </div>
+              <div id="customShiftCodesList" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="roster-grid-table">
+                <thead>
+                  <tr class="th-green-header">
+                    <th style="width: 50px;">STT</th>
+                    <th style="width: 160px;">Họ và tên</th>
+                    <th>
+                      <div>Thứ 2</div><span class="th-date-sub" id="date-t2">--/--</span>
+                    </th>
+                    <th>
+                      <div>Thứ 3</div><span class="th-date-sub" id="date-t3">--/--</span>
+                    </th>
+                    <th>
+                      <div>Thứ 4</div><span class="th-date-sub" id="date-t4">--/--</span>
+                    </th>
+                    <th>
+                      <div>Thứ 5</div><span class="th-date-sub" id="date-t5">--/--</span>
+                    </th>
+                    <th>
+                      <div>Thứ 6</div><span class="th-date-sub" id="date-t6">--/--</span>
+                    </th>
+                    <th>
+                      <div>Thứ 7</div><span class="th-date-sub" id="date-t7">--/--</span>
+                    </th>
+                    <th style="background-color: #047857;">
+                      <div>Chủ Nhật</div><span class="th-date-sub" id="date-cn">--/--</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="rosterGridBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- KHUNG THEO DÕI TIẾN ĐỘ NỘP PHIẾU ĐĂNG KÝ CA (CHỈ HIỆN VỚI QUẢN LÝ) -->
+          <div class="data-card" id="managerRegStatusCard" style="display: none; margin-top: 16px;">
+            <div class="data-card-header">
+              <div>
+                <h3 style="margin-bottom: 4px;">Tình Trạng Gửi Đăng Ký Ca (<span id="regStatusWeekLabel"
+                    style="color: #0f766e;">Tuần này</span>)</h3>
+              </div>
+              <span id="regProgressBadge"
+                style="padding: 5px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 700; background: #e0f2fe; color: #0369a1;">
+                0/0 đã gửi
+              </span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px; text-align: center;">STT</th>
+                    <th>Nhân Viên</th>
+                    <th style="text-align: center;">Trạng Thái</th>
+                    <th style="text-align: center;">Thời Gian Gửi</th>
+                    <th>Chi Tiết Ca Đăng Ký</th>
+                  </tr>
+                </thead>
+                <tbody id="managerRegStatusBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <!-- TAB RIÊNG CỦA NHÂN VIÊN: THỐNG KÊ CÔNG LÀM -->
+        <section id="tab-my-stats" style="display: none;">
+          <div class="data-card" style="margin-bottom: 16px;">
+            <div class="data-card-header" style="margin-bottom: 0;">
+              <div>
+                <h3 style="margin-bottom: 4px;">Thống Kê Công Làm: <span id="myStatsStaffName"
+                    style="color: #2563eb;">...</span></h3>
+                <span style="font-size: 12.5px; color: #64748b;">Dữ liệu được tính tự động từ Bảng Lịch Làm chính thức
+                  của
+                  quán</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div class="week-nav-box">
+                  <button class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
+                  <span id="myStatsWeekLabel"
+                    style="font-weight: 700; font-size: 13px; color: #0f766e; min-width: 110px; text-align: center;">Tuần
+                    này</span>
+                  <button class="week-nav-btn" onclick="changeWeek(1)">▶</button>
+                </div>
+                <div
+                  style="display: flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 8px;">
+                  <label style="font-size: 12.5px; font-weight: 600; color: #475569;">Tháng:</label>
+                  <input type="month" id="myStatsMonthInput" onchange="renderMyWorkStats()"
+                    style="border: none; background: transparent; font-weight: 700; font-size: 12.5px; color: #0f172a; outline: none; cursor: pointer;">
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="my-stats-grid">
-          <div class="my-stat-card highlight-blue">
-            <div class="my-stat-label">Ngày làm trong tuần</div>
-            <div class="my-stat-value" id="statWeekDaysCount">0 ngày</div>
-          </div>
-          <div class="my-stat-card highlight-emerald">
-            <div class="my-stat-label">Tổng ca làm tuần</div>
-            <div class="my-stat-value" style="color: #16a34a;" id="statWeekShiftsCount">0 ca</div>
-          </div>
-          <div class="my-stat-card highlight-amber">
-            <div class="my-stat-label">Tổng ca làm tháng</div>
-            <div class="my-stat-value" style="color: #d97706;" id="statMonthShiftsCount">0 ca</div>
-          </div>
-          <div class="my-stat-card highlight-sky">
-            <div class="my-stat-label">Tổng tiếng làm tháng</div>
-            <div class="my-stat-value" style="color: #0284c7;" id="statMonthHoursCount">0 giờ</div>
-          </div>
-        </div>
-
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Lịch Sử Công Làm</h3>
-            <span id="myStatsDateRange"
-              style="font-size: 12.5px; font-weight: 600; color: #0f766e; background: #f0fdfa; padding: 4px 10px; border-radius: 8px; border: 1px solid #ccfbf1;">--/--
-              - --/--</span>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th style="width: 55px; text-align: center;">STT</th>
-                  <th>Thứ</th>
-                  <th>Ngày</th>
-                  <th style="text-align: center;">Ca Làm</th>
-                  <th style="text-align: center;">Số Tiếng</th>
-                  <th style="text-align: center;">Trạng Thái</th>
-                </tr>
-              </thead>
-              <tbody id="myWeekDaysBreakdown"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: CHẤM CÔNG -->
-      <section id="tab-salary" style="display: none;">
-        <div class="data-card">
-          <div class="data-card-header salary-header-wrap">
-            <div class="salary-title-row">
-              <h3>BẢNG CHẤM CÔNG</h3>
-              <button class="btn-action btn-success btn-export-salary" onclick="exportAllSalaryToExcel()">Xuất Bảng
-                Excel</button>
+          <div class="my-stats-grid">
+            <div class="my-stat-card highlight-blue">
+              <div class="my-stat-label">Ngày làm trong tuần</div>
+              <div class="my-stat-value" id="statWeekDaysCount">0 ngày</div>
             </div>
+            <div class="my-stat-card highlight-emerald">
+              <div class="my-stat-label">Tổng ca làm tuần</div>
+              <div class="my-stat-value" style="color: #16a34a;" id="statWeekShiftsCount">0 ca</div>
+            </div>
+            <div class="my-stat-card highlight-amber">
+              <div class="my-stat-label">Tổng ca làm tháng</div>
+              <div class="my-stat-value" style="color: #d97706;" id="statMonthShiftsCount">0 ca</div>
+            </div>
+            <div class="my-stat-card highlight-sky">
+              <div class="my-stat-label">Tổng tiếng làm tháng</div>
+              <div class="my-stat-value" style="color: #0284c7;" id="statMonthHoursCount">0 giờ</div>
+            </div>
+          </div>
 
-            <div class="salary-toolbar">
-              <!-- Thanh gạt 2 chế độ: Theo Tuần / Cả Tháng -->
-              <div class="salary-mode-switch">
-                <button type="button" id="btnModeWeek" class="salary-mode-btn active"
-                  onclick="setSalaryMode('week')">Theo Tuần</button>
-                <button type="button" id="btnModeMonth" class="salary-mode-btn" onclick="setSalaryMode('month')">Cả
-                  Tháng</button>
-              </div>
-              <input type="hidden" id="salaryViewMode" value="week">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Lịch Sử Công Làm</h3>
+              <span id="myStatsDateRange"
+                style="font-size: 12.5px; font-weight: 600; color: #0f766e; background: #f0fdfa; padding: 4px 10px; border-radius: 8px; border: 1px solid #ccfbf1;">--/--
+                - --/--</span>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 55px; text-align: center;">STT</th>
+                    <th>Thứ</th>
+                    <th>Ngày</th>
+                    <th style="text-align: center;">Ca Làm</th>
+                    <th style="text-align: center;">Số Tiếng</th>
+                    <th style="text-align: center;">Trạng Thái</th>
+                  </tr>
+                </thead>
+                <tbody id="myWeekDaysBreakdown"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-              <!-- Thanh chuyển tuần (hiện khi chọn Theo Tuần) -->
-              <div id="salaryWeekNavigator" class="week-nav-box salary-period-box">
-                <button type="button" class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
-                <span id="salaryWeekDisplayLabel"
-                  style="font-weight: 700; font-size: 13px; color: #0f766e; min-width: 115px; text-align: center;">--/--
-                  - --/--</span>
-                <button type="button" class="week-nav-btn" onclick="changeWeek(1)">▶</button>
+        <!-- TAB 4: CHẤM CÔNG -->
+        <section id="tab-salary" style="display: none;">
+          <div class="data-card">
+            <div class="data-card-header salary-header-wrap">
+              <div class="salary-title-row">
+                <h3>BẢNG CHẤM CÔNG</h3>
+                <button class="btn-action btn-success btn-export-salary" onclick="exportAllSalaryToExcel()">Xuất Bảng
+                  Excel</button>
               </div>
 
-              <!-- Ô chọn tháng (chỉ hiện khi chọn Cả Tháng) -->
-              <div id="salaryMonthNavigator" class="salary-period-box" style="display: none;">
-                <span style="font-size: 12.5px; font-weight: 600; color: #64748b;">Tháng:</span>
-                <input type="month" id="filterSalaryMonth" onchange="renderSalaryTable()">
+              <div class="salary-toolbar">
+                <!-- Thanh gạt 2 chế độ: Theo Tuần / Cả Tháng -->
+                <div class="salary-mode-switch">
+                  <button type="button" id="btnModeWeek" class="salary-mode-btn active"
+                    onclick="setSalaryMode('week')">Theo Tuần</button>
+                  <button type="button" id="btnModeMonth" class="salary-mode-btn" onclick="setSalaryMode('month')">Cả
+                    Tháng</button>
+                </div>
+                <input type="hidden" id="salaryViewMode" value="week">
+
+                <!-- Thanh chuyển tuần (hiện khi chọn Theo Tuần) -->
+                <div id="salaryWeekNavigator" class="week-nav-box salary-period-box">
+                  <button type="button" class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
+                  <span id="salaryWeekDisplayLabel"
+                    style="font-weight: 700; font-size: 13px; color: #0f766e; min-width: 115px; text-align: center;">--/--
+                    - --/--</span>
+                  <button type="button" class="week-nav-btn" onclick="changeWeek(1)">▶</button>
+                </div>
+
+                <!-- Ô chọn tháng (chỉ hiện khi chọn Cả Tháng) -->
+                <div id="salaryMonthNavigator" class="salary-period-box" style="display: none;">
+                  <span style="font-size: 12.5px; font-weight: 600; color: #64748b;">Tháng:</span>
+                  <input type="month" id="filterSalaryMonth" onchange="renderSalaryTable()">
+                </div>
               </div>
             </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table" id="salaryTable">
+                <thead>
+                  <tr style="background-color: #f8fafc;">
+                    <th style="width: 40px; text-align: center;">STT</th>
+                    <th>Họ và tên</th>
+                    <th style="text-align: center;">Số Ca Làm</th>
+                    <th style="text-align: center;">Tổng Giờ</th>
+                    <th style="text-align: center;">Mức Lương/h</th>
+                    <th style="text-align: right;">Tổng Lương</th>
+                    <th style="text-align: center;">Trạng Thái</th>
+                    <th style="text-align: center;">Xuất Excel</th>
+                  </tr>
+                </thead>
+                <tbody id="salaryTableBody"></tbody>
+              </table>
+            </div>
           </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table" id="salaryTable">
-              <thead>
-                <tr style="background-color: #f8fafc;">
-                  <th style="width: 40px; text-align: center;">STT</th>
-                  <th>Họ và tên</th>
-                  <th style="text-align: center;">Số Ca Làm</th>
-                  <th style="text-align: center;">Tổng Giờ</th>
-                  <th style="text-align: center;">Mức Lương/h</th>
-                  <th style="text-align: right;">Tổng Lương</th>
-                  <th style="text-align: center;">Trạng Thái</th>
-                  <th style="text-align: center;">Xuất Excel</th>
-                </tr>
-              </thead>
-              <tbody id="salaryTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- TAB 5: DOANH THU -->
-      <section id="tab-revenue" style="display: none;">
-        <div
-          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
-          <div class="data-card" style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;">
-            <div style="font-size: 13px; opacity: 0.9;">TỔNG DOANH THU THÁNG</div>
-            <div id="statMonthlyTotal" style="font-size: 24px; font-weight: 700; margin-top: 6px;">0 đ</div>
-          </div>
-          <div class="data-card" style="border-left: 4px solid #16a34a;">
-            <div style="font-size: 13px; color: #64748b;">Tổng Tiền Mặt Tháng</div>
-            <div id="statMonthlyCash" style="font-size: 20px; font-weight: 700; color: #16a34a; margin-top: 6px;">0 đ
-            </div>
-          </div>
-          <div class="data-card" style="border-left: 4px solid #0284c7;">
-            <div style="font-size: 13px; color: #64748b;">Tổng Chuyển Khoản Tháng</div>
-            <div id="statMonthlyBank" style="font-size: 20px; font-weight: 700; color: #0284c7; margin-top: 6px;">0 đ
-            </div>
-          </div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Nhập Số Liệu Doanh Thu Hàng Ngày</h3>
-          </div>
+        <!-- TAB 5: DOANH THU -->
+        <section id="tab-revenue" style="display: none;">
           <div
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: flex-end;">
-            <div class="filter-group"><label>Ngày ghi nhận:</label><input type="date" id="revenueDateInput"
-                onchange="autoLoadExistingDateData(this.value)"></div>
-            <div class="filter-group"><label>Tiền mặt (VNĐ):</label><input type="number" id="cashInput" min="0"
-                placeholder="0" oninput="calculateDailyTotalPreview()"></div>
-            <div class="filter-group"><label>Tiền chuyển khoản (VNĐ):</label><input type="number" id="bankInput" min="0"
-                placeholder="0" oninput="calculateDailyTotalPreview()"></div>
-            <div class="filter-group"><label>Tổng ngày:</label>
-              <div id="dailyTotalPreview"
-                style="padding: 9px 12px; background: #f1f5f9; border-radius: 6px; font-weight: 700; color: #16a34a;">0
-                đ</div>
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div class="data-card" style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;">
+              <div style="font-size: 13px; opacity: 0.9;">TỔNG DOANH THU THÁNG</div>
+              <div id="statMonthlyTotal" style="font-size: 24px; font-weight: 700; margin-top: 6px;">0 đ</div>
             </div>
-            <div><button class="btn-action btn-success" style="width: 100%; height: 38px;"
-                onclick="saveDailyRevenue()">Lưu Doanh Thu</button></div>
-          </div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Lịch Sử Doanh Thu</h3>
-            <div style="display: flex; align-items: center; gap: 6px;"><label
-                style="font-size: 13px; font-weight: 600;">Tháng:</label><input type="month" id="filterRevenueMonth"
-                onchange="renderRevenueTable()"
-                style="padding: 4px 8px; font-size: 12.5px; border: 1px solid #cbd5e1; border-radius: 6px;"></div>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th>STT</th>
-                  <th>Ngày</th>
-                  <th style="text-align:right;">Tiền mặt</th>
-                  <th style="text-align:right;">Chuyển khoản</th>
-                  <th style="text-align:right; color:#16a34a;">Tổng cộng</th>
-                  <th style="text-align:center;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="revenueTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 6: CHI PHÍ -->
-      <section id="tab-expense" style="display: none;">
-        <div
-          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
-          <div class="data-card" style="background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;">
-            <div style="font-size: 13px; opacity: 0.9;">TỔNG CHI PHÍ THÁNG NÀY</div>
-            <div id="statMonthlyExpense" style="font-size: 24px; font-weight: 700; margin-top: 6px;">0 đ</div>
-          </div>
-          <div class="data-card" style="border-left: 4px solid #f97316;">
-            <div style="font-size: 13px; color: #64748b;">Tổng Chi Hôm Nay</div>
-            <div id="statTodayExpense" style="font-size: 20px; font-weight: 700; color: #ea580c; margin-top: 6px;">0 đ
+            <div class="data-card" style="border-left: 4px solid #16a34a;">
+              <div style="font-size: 13px; color: #64748b;">Tổng Tiền Mặt Tháng</div>
+              <div id="statMonthlyCash" style="font-size: 20px; font-weight: 700; color: #16a34a; margin-top: 6px;">0 đ
+              </div>
+            </div>
+            <div class="data-card" style="border-left: 4px solid #0284c7;">
+              <div style="font-size: 13px; color: #64748b;">Tổng Chuyển Khoản Tháng</div>
+              <div id="statMonthlyBank" style="font-size: 20px; font-weight: 700; color: #0284c7; margin-top: 6px;">0 đ
+              </div>
             </div>
           </div>
-          <div class="data-card" style="border-left: 4px solid #64748b;">
-            <div style="font-size: 13px; color: #64748b;">Số Khoản Chi Tháng</div>
-            <div id="statCountExpense" style="font-size: 20px; font-weight: 700; color: #334155; margin-top: 6px;">0
-              khoản</div>
-          </div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Nhập Khoản Chi Phí</h3>
-          </div>
-          <div
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: flex-end;">
-            <div class="filter-group"><label>Ngày chi:</label><input type="date" id="expenseDateInput"></div>
-            <div class="filter-group" style="flex: 1.5;"><label>Tên vật liệu / Nội dung:</label><input type="text"
-                id="expenseItemInput" placeholder="Vd: Đá viên, Túi bóng..."></div>
-            <div class="filter-group" style="max-width: 130px;"><label>Số lượng:</label><input type="text"
-                id="expenseQtyInput" placeholder="2 bao..."></div>
-            <div class="filter-group"><label>Số tiền (VNĐ):</label><input type="number" id="expenseCostInput" min="0"
-                placeholder="0"></div>
-            <div><button class="btn-action btn-success" style="width: 100%; height: 38px; background: #dc2626;"
-                onclick="saveExpenseItem()">Thêm Khoản Chi</button></div>
-          </div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Lịch Sử Khoản Chi</h3>
-            <div style="display: flex; align-items: center; gap: 6px;"><label
-                style="font-size: 13px; font-weight: 600;">Tháng:</label><input type="month" id="filterExpenseMonth"
-                onchange="renderExpenseTable()"
-                style="padding: 4px 8px; font-size: 12.5px; border: 1px solid #cbd5e1; border-radius: 6px;"></div>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th>STT</th>
-                  <th>Ngày</th>
-                  <th>Tên vật liệu</th>
-                  <th style="text-align:center;">Số lượng</th>
-                  <th style="text-align:right;">Chi phí</th>
-                  <th style="text-align:right; color:#b91c1c;">Tổng ngày</th>
-                  <th style="text-align:center;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="expenseTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: TÀI KHOẢN -->
-      <section id="tab-accounts" style="display: none;">
-        <div class="data-card create-account-card">
-          <div class="data-card-header">
-            <h3>Cấp Tài Khoản Nhân Viên Mới</h3>
-          </div>
-          <div class="create-account-grid">
-            <div class="filter-group">
-              <label for="newStaffNameInput">Tên nhân viên</label>
-              <input type="text" id="newStaffNameInput" placeholder="Vd: Tuấn, Mai...">
-            </div>
-            <div class="filter-group">
-              <label for="newStaffPassInput">Mật khẩu cấp</label>
-              <input type="text" id="newStaffPassInput" placeholder="Nhập mật khẩu...">
-            </div>
-            <div class="filter-group">
-              <label for="newStaffRateInput">Lương/giờ (VNĐ)</label>
-              <input type="number" id="newStaffRateInput" value="25000" step="1000">
-            </div>
-            <div class="filter-group">
-              <label for="newStaffRoleSelect">Vai trò</label>
-              <select id="newStaffRoleSelect">
-                <option value="employee">Nhân viên</option>
-                <option value="manager">Quản lý</option>
-              </select>
-            </div>
-            <div class="create-account-action">
-              <button class="btn-action btn-success" onclick="createNewAccountByAdmin()">Tạo Tài Khoản</button>
-            </div>
-          </div>
-        </div>
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Danh Sách Tài Khoản</h3>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th>STT</th>
-                  <th>Tên tài khoản</th>
-                  <th style="text-align:center;">Vai trò</th>
-                  <th style="text-align:center;">Mức Lương</th>
-                  <th style="text-align:center;">Mật khẩu</th>
-                  <th style="text-align:center;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="accountsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB: NHẬT KÝ -->
-      <section id="tab-logs" style="display: none;">
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Nhật Ký Hoạt Động Hệ Thống</h3>
-            <button class="btn-action btn-reset" onclick="loadAuditLogs()">Tải Lại</button>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th>STT</th>
-                  <th>Thời gian</th>
-                  <th>Người thực hiện</th>
-                  <th>Hành động</th>
-                  <th>Chi tiết</th>
-                </tr>
-              </thead>
-              <tbody id="logsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-      <!-- TAB 7: LỢI NHUẬN (CHỈ QUẢN LÝ) -->
-      <section id="tab-profit" style="display: none;">
-        <div class="data-card" style="margin-bottom: 16px;">
-          <div class="data-card-header" style="margin-bottom: 0;">
-            <div>
-              <h3 style="margin-bottom: 4px;">Báo Cáo Lợi Nhuận Tháng</h3>
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Nhập Số Liệu Doanh Thu Hàng Ngày</h3>
             </div>
             <div
-              style="display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px;">
-              <label style="font-size: 13px; font-weight: 600; color: #475569;">Chọn tháng:</label>
-              <input type="month" id="filterProfitMonth" onchange="renderProfitReport()"
-                style="border: none; background: transparent; font-weight: 700; font-size: 13px; color: #0f172a; outline: none; cursor: pointer;">
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: flex-end;">
+              <div class="filter-group"><label>Ngày ghi nhận:</label><input type="date" id="revenueDateInput"
+                  onchange="autoLoadExistingDateData(this.value)"></div>
+              <div class="filter-group"><label>Tiền mặt (VNĐ):</label><input type="number" id="cashInput" min="0"
+                  placeholder="0" oninput="calculateDailyTotalPreview()"></div>
+              <div class="filter-group"><label>Tiền chuyển khoản (VNĐ):</label><input type="number" id="bankInput"
+                  min="0" placeholder="0" oninput="calculateDailyTotalPreview()"></div>
+              <div class="filter-group"><label>Tổng ngày:</label>
+                <div id="dailyTotalPreview"
+                  style="padding: 9px 12px; background: #f1f5f9; border-radius: 6px; font-weight: 700; color: #16a34a;">
+                  0
+                  đ</div>
+              </div>
+              <div><button class="btn-action btn-success" style="width: 100%; height: 38px;"
+                  onclick="saveDailyRevenue()">Lưu Doanh Thu</button></div>
             </div>
           </div>
-        </div>
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Lịch Sử Doanh Thu</h3>
+              <div style="display: flex; align-items: center; gap: 6px;"><label
+                  style="font-size: 13px; font-weight: 600;">Tháng:</label><input type="month" id="filterRevenueMonth"
+                  onchange="renderRevenueTable()"
+                  style="padding: 4px 8px; font-size: 12.5px; border: 1px solid #cbd5e1; border-radius: 6px;"></div>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Ngày</th>
+                    <th style="text-align:right;">Tiền mặt</th>
+                    <th style="text-align:right;">Chuyển khoản</th>
+                    <th style="text-align:right; color:#16a34a;">Tổng cộng</th>
+                    <th style="text-align:center;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="revenueTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-        <div
-          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
-          <div class="data-card" style="border-left: 4px solid #16a34a;">
-            <div style="font-size: 13px; color: #64748b; font-weight: 600;">TỔNG DOANH THU THÁNG</div>
-            <div id="profitMonthRevenue" style="font-size: 22px; font-weight: 700; color: #16a34a; margin-top: 6px;">0 đ
+        <!-- TAB 6: CHI PHÍ -->
+        <section id="tab-expense" style="display: none;">
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div class="data-card" style="background: linear-gradient(135deg, #b91c1c, #ef4444); color: #fff;">
+              <div style="font-size: 13px; opacity: 0.9;">TỔNG CHI PHÍ THÁNG NÀY</div>
+              <div id="statMonthlyExpense" style="font-size: 24px; font-weight: 700; margin-top: 6px;">0 đ</div>
+            </div>
+            <div class="data-card" style="border-left: 4px solid #f97316;">
+              <div style="font-size: 13px; color: #64748b;">Tổng Chi Hôm Nay</div>
+              <div id="statTodayExpense" style="font-size: 20px; font-weight: 700; color: #ea580c; margin-top: 6px;">0 đ
+              </div>
+            </div>
+            <div class="data-card" style="border-left: 4px solid #64748b;">
+              <div style="font-size: 13px; color: #64748b;">Số Khoản Chi Tháng</div>
+              <div id="statCountExpense" style="font-size: 20px; font-weight: 700; color: #334155; margin-top: 6px;">0
+                khoản</div>
             </div>
           </div>
-          <div class="data-card" style="border-left: 4px solid #dc2626;">
-            <div style="font-size: 13px; color: #64748b; font-weight: 600;">TỔNG CHI PHÍ THÁNG</div>
-            <div id="profitMonthExpense" style="font-size: 22px; font-weight: 700; color: #dc2626; margin-top: 6px;">0 đ
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Nhập Khoản Chi Phí</h3>
+            </div>
+            <div
+              style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: flex-end;">
+              <div class="filter-group"><label>Ngày chi:</label><input type="date" id="expenseDateInput"></div>
+              <div class="filter-group" style="flex: 1.5;"><label>Tên vật liệu / Nội dung:</label><input type="text"
+                  id="expenseItemInput" placeholder="Vd: Đá viên, Túi bóng..."></div>
+              <div class="filter-group" style="max-width: 130px;"><label>Số lượng:</label><input type="text"
+                  id="expenseQtyInput" placeholder="2 bao..."></div>
+              <div class="filter-group"><label>Số tiền (VNĐ):</label><input type="number" id="expenseCostInput" min="0"
+                  placeholder="0"></div>
+              <div><button class="btn-action btn-success" style="width: 100%; height: 38px; background: #dc2626;"
+                  onclick="saveExpenseItem()">Thêm Khoản Chi</button></div>
             </div>
           </div>
-          <div class="data-card" id="profitNetCard"
-            style="background: linear-gradient(135deg, #065f46, #059669); color: #fff;">
-            <div style="font-size: 13px; opacity: 0.92; font-weight: 600;">LỢI NHUẬN RÒNG (THU - CHI)</div>
-            <div id="profitMonthNet" style="font-size: 24px; font-weight: 700; margin-top: 6px;">0 đ</div>
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Lịch Sử Khoản Chi</h3>
+              <div style="display: flex; align-items: center; gap: 6px;"><label
+                  style="font-size: 13px; font-weight: 600;">Tháng:</label><input type="month" id="filterExpenseMonth"
+                  onchange="renderExpenseTable()"
+                  style="padding: 4px 8px; font-size: 12.5px; border: 1px solid #cbd5e1; border-radius: 6px;"></div>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Ngày</th>
+                    <th>Tên vật liệu</th>
+                    <th style="text-align:center;">Số lượng</th>
+                    <th style="text-align:right;">Chi phí</th>
+                    <th style="text-align:right; color:#b91c1c;">Tổng ngày</th>
+                    <th style="text-align:center;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseTableBody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="data-card">
-          <div class="data-card-header">
-            <h3>Chi Tiết Thu - Chi Từng Ngày Trong Tháng</h3>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="custom-table">
-              <thead>
-                <tr>
-                  <th style="width: 50px; text-align: center;">STT</th>
-                  <th>Ngày</th>
-                  <th style="text-align: right; color: #16a34a;">Doanh Thu</th>
-                  <th style="text-align: right; color: #dc2626;">Chi Phí</th>
-                  <th style="text-align: right; color: #0f172a;">Lợi Nhuận Ngày</th>
-                </tr>
-              </thead>
-              <tbody id="profitDailyTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-      <!-- TAB: THÔNG TIN CÁ NHÂN (GỘP CHUNG 1 KHUNG + 1 NÚT LƯU) -->
-      <section id="tab-profile" style="display: none;">
-        <div class="profile-hero-card">
-          <div class="profile-hero-left">
-            <div class="profile-avatar" id="profileAvatarChar">C</div>
-            <div class="profile-hero-info">
-              <h2 id="profileHeroName">...</h2>
-              <div class="profile-hero-meta">
-                <span id="profileHeroRole">Nhân viên Carmel Coffee</span>
-                <span>•</span>
-                <span>Cơ sở chính</span>
+        <!-- TAB: TÀI KHOẢN -->
+        <section id="tab-accounts" style="display: none;">
+          <div class="data-card create-account-card">
+            <div class="data-card-header">
+              <h3>Cấp Tài Khoản Nhân Viên Mới</h3>
+            </div>
+            <div class="create-account-grid">
+              <div class="filter-group">
+                <label for="newStaffNameInput">Tên nhân viên</label>
+                <input type="text" id="newStaffNameInput" placeholder="Vd: Tuấn, Mai...">
+              </div>
+              <div class="filter-group">
+                <label for="newStaffPassInput">Mật khẩu cấp</label>
+                <input type="text" id="newStaffPassInput" placeholder="Nhập mật khẩu...">
+              </div>
+              <div class="filter-group">
+                <label for="newStaffRateInput">Lương/giờ (VNĐ)</label>
+                <input type="number" id="newStaffRateInput" value="25000" step="1000">
+              </div>
+              <div class="filter-group">
+                <label for="newStaffRoleSelect">Vai trò</label>
+                <select id="newStaffRoleSelect">
+                  <option value="employee">Nhân viên</option>
+                  <option value="manager">Quản lý</option>
+                </select>
+              </div>
+              <div class="create-account-action">
+                <button class="btn-action btn-success" onclick="createNewAccountByAdmin()">Tạo Tài Khoản</button>
               </div>
             </div>
           </div>
-          <button class="btn-action"
-            style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); border-radius: 12px;"
-            onclick="enablePushNotifications()">Bật Thông Báo Đẩy</button>
-        </div>
-
-        <div class="profile-readonly-grid">
-          <div class="profile-readonly-box">
-            <div class="profile-readonly-label">Tên tài khoản</div>
-            <div class="profile-readonly-val" id="profileReadName">...</div>
-          </div>
-          <div class="profile-readonly-box">
-            <div class="profile-readonly-label">Ngày bắt đầu làm việc</div>
-            <div class="profile-readonly-val" id="profileReadStartDate" style="color: #0369a1;">Chưa cập nhật</div>
-          </div>
-          <div class="profile-readonly-box">
-            <div class="profile-readonly-label">Mức lương hiện tại</div>
-            <div class="profile-readonly-val" id="profileReadHourlyRate" style="color: #16a34a;">25.000 đ/giờ</div>
-          </div>
-        </div>
-
-        <!-- KHUNG GỘP CHUNG TOÀN BỘ THÔNG TIN CÁ NHÂN & NGÂN HÀNG -->
-        <div class="profile-section-card">
-          <div class="profile-section-header">
-            <h3>Hồ Sơ Cá Nhân</h3>
-            <span
-              style="font-size: 12px; color: #64748b; background: #f1f5f9; padding: 4px 10px; border-radius: 20px; font-weight: 600;"></span>
-          </div>
-
-          <div class="profile-form-grid">
-            <div class="filter-group">
-              <label for="profPhoneInput">Số điện thoại</label>
-              <input type="tel" id="profPhoneInput" placeholder="Vd: 0909 123 456">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Danh Sách Tài Khoản</h3>
             </div>
-            <div class="filter-group">
-              <label for="profBirthdayInput">Ngày sinh</label>
-              <input type="date" id="profBirthdayInput">
-            </div>
-            <div class="filter-group">
-              <label for="profEmergencyInput">Người liên hệ khẩn cấp</label>
-              <input type="text" id="profEmergencyInput" placeholder="Vd: Mẹ - 0912 345 678">
-            </div>
-
-            <div class="filter-group">
-              <label for="profBankNameInput">Tên ngân hàng</label>
-              <input type="text" id="profBankNameInput" placeholder="Vd: MB Bank, Vietcombank...">
-            </div>
-            <div class="filter-group">
-              <label for="profBankAccInput">Số tài khoản ngân hàng</label>
-              <input type="text" id="profBankAccInput" placeholder="Nhập số tài khoản...">
-            </div>
-            <div class="filter-group">
-              <label for="profBankOwnerInput">Tên chủ tài khoản</label>
-              <input type="text" id="profBankOwnerInput" placeholder="VD: NGUYEN VAN A"
-                style="text-transform: uppercase;">
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Tên tài khoản</th>
+                    <th style="text-align:center;">Vai trò</th>
+                    <th style="text-align:center;">Mức Lương</th>
+                    <th style="text-align:center;">Mật khẩu</th>
+                    <th style="text-align:center;">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsTableBody"></tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div class="profile-actions-bar"
-            style="margin-top: 20px; padding-top: 16px; border-top: 1.5px solid #f1f5f9;">
-            <button class="btn-action btn-success" id="btnSaveMyProfile" onclick="saveMyPersonalProfile()">Lưu Toàn Bộ
-              Thông Tin</button>
+        <!-- TAB: NHẬT KÝ -->
+        <section id="tab-logs" style="display: none;">
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Nhật Ký Hoạt Động Hệ Thống</h3>
+              <button class="btn-action btn-reset" onclick="loadAuditLogs()">Tải Lại</button>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>STT</th>
+                    <th>Thời gian</th>
+                    <th>Người thực hiện</th>
+                    <th>Hành động</th>
+                    <th>Chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        </section>
+        <!-- TAB 7: LỢI NHUẬN (CHỈ QUẢN LÝ) -->
+        <section id="tab-profit" style="display: none;">
+          <div class="data-card" style="margin-bottom: 16px;">
+            <div class="data-card-header" style="margin-bottom: 0;">
+              <div>
+                <h3 style="margin-bottom: 4px;">Báo Cáo Lợi Nhuận Tháng</h3>
+              </div>
+              <div
+                style="display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px;">
+                <label style="font-size: 13px; font-weight: 600; color: #475569;">Chọn tháng:</label>
+                <input type="month" id="filterProfitMonth" onchange="renderProfitReport()"
+                  style="border: none; background: transparent; font-weight: 700; font-size: 13px; color: #0f172a; outline: none; cursor: pointer;">
+              </div>
+            </div>
+          </div>
 
-        <!-- KHUNG BẢO MẬT & TÀI KHOẢN -->
-        <div class="profile-section-card">
-          <div class="profile-section-header">
-            <h3>Bảo Mật & Tài Khoản</h3>
+          <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div class="data-card" style="border-left: 4px solid #16a34a;">
+              <div style="font-size: 13px; color: #64748b; font-weight: 600;">TỔNG DOANH THU THÁNG</div>
+              <div id="profitMonthRevenue" style="font-size: 22px; font-weight: 700; color: #16a34a; margin-top: 6px;">0
+                đ
+              </div>
+            </div>
+            <div class="data-card" style="border-left: 4px solid #dc2626;">
+              <div style="font-size: 13px; color: #64748b; font-weight: 600;">TỔNG CHI PHÍ THÁNG</div>
+              <div id="profitMonthExpense" style="font-size: 22px; font-weight: 700; color: #dc2626; margin-top: 6px;">0
+                đ
+              </div>
+            </div>
+            <div class="data-card" id="profitNetCard"
+              style="background: linear-gradient(135deg, #065f46, #059669); color: #fff;">
+              <div style="font-size: 13px; opacity: 0.92; font-weight: 600;">LỢI NHUẬN RÒNG (THU - CHI)</div>
+              <div id="profitMonthNet" style="font-size: 24px; font-weight: 700; margin-top: 6px;">0 đ</div>
+            </div>
           </div>
-          <div class="profile-security-grid">
-            <button class="btn-profile-pass" onclick="openChangePasswordModal()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-              <span>Đổi Mật Khẩu</span>
-            </button>
-            <button class="btn-profile-logout" onclick="handleLogout()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                <polyline points="16 17 21 12 16 7"></polyline>
-                <line x1="21" y1="12" x2="9" y2="12"></line>
-              </svg>
-              <span>Đăng Xuất Tài Khoản</span>
-            </button>
+
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Chi Tiết Thu - Chi Từng Ngày Trong Tháng</h3>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px; text-align: center;">STT</th>
+                    <th>Ngày</th>
+                    <th style="text-align: right; color: #16a34a;">Doanh Thu</th>
+                    <th style="text-align: right; color: #dc2626;">Chi Phí</th>
+                    <th style="text-align: right; color: #0f172a;">Lợi Nhuận Ngày</th>
+                  </tr>
+                </thead>
+                <tbody id="profitDailyTableBody"></tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <!-- TAB: THÔNG TIN CÁ NHÂN (GỘP CHUNG 1 KHUNG + 1 NÚT LƯU) -->
+        <section id="tab-profile" style="display: none;">
+          <div class="profile-hero-card">
+            <div class="profile-hero-left">
+              <div class="profile-avatar" id="profileAvatarChar">C</div>
+              <div class="profile-hero-info">
+                <h2 id="profileHeroName">...</h2>
+                <div class="profile-hero-meta">
+                  <span id="profileHeroRole">Nhân viên Carmel Coffee</span>
+                  <span>•</span>
+                  <span>Cơ sở chính</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn-action"
+              style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); border-radius: 12px;"
+              onclick="enablePushNotifications()">Bật Thông Báo Đẩy</button>
+          </div>
+
+          <div class="profile-readonly-grid">
+            <div class="profile-readonly-box">
+              <div class="profile-readonly-label">Tên tài khoản</div>
+              <div class="profile-readonly-val" id="profileReadName">...</div>
+            </div>
+            <div class="profile-readonly-box">
+              <div class="profile-readonly-label">Ngày bắt đầu làm việc</div>
+              <div class="profile-readonly-val" id="profileReadStartDate" style="color: #0369a1;">Chưa cập nhật</div>
+            </div>
+            <div class="profile-readonly-box">
+              <div class="profile-readonly-label">Mức lương hiện tại</div>
+              <div class="profile-readonly-val" id="profileReadHourlyRate" style="color: #16a34a;">25.000 đ/giờ</div>
+            </div>
+          </div>
+
+          <!-- KHUNG GỘP CHUNG TOÀN BỘ THÔNG TIN CÁ NHÂN & NGÂN HÀNG -->
+          <div class="profile-section-card">
+            <div class="profile-section-header">
+              <h3>Hồ Sơ Cá Nhân</h3>
+              <span
+                style="font-size: 12px; color: #64748b; background: #f1f5f9; padding: 4px 10px; border-radius: 20px; font-weight: 600;"></span>
+            </div>
+
+            <div class="profile-form-grid">
+              <div class="filter-group">
+                <label for="profPhoneInput">Số điện thoại</label>
+                <input type="tel" id="profPhoneInput" placeholder="Vd: 0909 123 456">
+              </div>
+              <div class="filter-group">
+                <label for="profBirthdayInput">Ngày sinh</label>
+                <input type="date" id="profBirthdayInput">
+              </div>
+              <div class="filter-group">
+                <label for="profEmergencyInput">Người liên hệ khẩn cấp</label>
+                <input type="text" id="profEmergencyInput" placeholder="Vd: Mẹ - 0912 345 678">
+              </div>
+
+              <div class="filter-group">
+                <label for="profBankNameInput">Tên ngân hàng</label>
+                <input type="text" id="profBankNameInput" placeholder="Vd: MB Bank, Vietcombank...">
+              </div>
+              <div class="filter-group">
+                <label for="profBankAccInput">Số tài khoản ngân hàng</label>
+                <input type="text" id="profBankAccInput" placeholder="Nhập số tài khoản...">
+              </div>
+              <div class="filter-group">
+                <label for="profBankOwnerInput">Tên chủ tài khoản</label>
+                <input type="text" id="profBankOwnerInput" placeholder="VD: NGUYEN VAN A"
+                  style="text-transform: uppercase;">
+              </div>
+            </div>
+
+            <div class="profile-actions-bar"
+              style="margin-top: 20px; padding-top: 16px; border-top: 1.5px solid #f1f5f9;">
+              <button class="btn-action btn-success" id="btnSaveMyProfile" onclick="saveMyPersonalProfile()">Lưu Toàn Bộ
+                Thông Tin</button>
+            </div>
+          </div>
+
+          <!-- KHUNG BẢO MẬT & TÀI KHOẢN -->
+          <div class="profile-section-card">
+            <div class="profile-section-header">
+              <h3>Bảo Mật & Tài Khoản</h3>
+            </div>
+            <div class="profile-security-grid">
+              <button class="btn-profile-pass" onclick="openChangePasswordModal()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Đổi Mật Khẩu</span>
+              </button>
+              <button class="btn-profile-logout" onclick="handleLogout()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16 17 21 12 16 7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                <span>Đăng Xuất Tài Khoản</span>
+              </button>
+            </div>
+          </div>
+        </section>
     </div>
   </main>
 
@@ -7023,9 +7146,10 @@
 
     function toggleMobilePosCart(open) {
       const panel = document.getElementById('posCartPanel');
+      const backdrop = document.getElementById('posCartBackdrop');
       if (panel) panel.classList.toggle('mobile-drawer-open', open);
+      if (backdrop) backdrop.classList.toggle('active', open);
     }
-
     function getItemPriceByMode(item) {
       return posOrderType === 'Mang Đi' ? item.takeawayPrice : item.dineInPrice;
     }
@@ -7048,15 +7172,17 @@
 
       grid.innerHTML = filtered.map(item => {
         const price = getItemPriceByMode(item);
+        const inCartQty = posCart.filter(c => c.id === item.id).reduce((sum, c) => sum + c.qty, 0);
         return `
-          <div class="pos-item-card" onclick="addToPosCart('${item.id}')">
-            <div class="pos-item-name">${escapeHtml(item.name)}</div>
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="pos-item-price">${price.toLocaleString('vi-VN')}đ</span>
-              <span style="background: #fef3c7; color: #b45309; font-weight: 800; padding: 2px 8px; border-radius: 8px; font-size: 12px;">+1</span>
-            </div>
-          </div>
-        `;
+       <div class="pos-item-card ${inCartQty > 0 ? 'has-qty' : ''}" onclick="addToPosCart('${item.id}')">
+         ${inCartQty > 0 ? `<span class="pos-item-qty-badge">${inCartQty}</span>` : ''}
+         <div class="pos-item-name">${escapeHtml(item.name)}</div>
+         <div style="display: flex; justify-content: space-between; align-items: center;">
+           <span class="pos-item-price">${price.toLocaleString('vi-VN')}đ</span>
+           <span style="background: #fef3c7; color: #b45309; font-weight: 800; padding: 2px 7px; border-radius: 7px; font-size: 11.5px;">+1</span>
+         </div>
+       </div>
+     `;
       }).join('');
     }
 
@@ -7142,6 +7268,7 @@
       document.getElementById('posMobileQty').textContent = totalQty;
       document.getElementById('posMobileType').textContent = posOrderType;
       document.getElementById('posMobileTotal').textContent = totalAmount.toLocaleString('vi-VN') + ' đ';
+      renderPosMenu();
     }
 
     function checkoutPosOrder() {
