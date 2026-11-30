@@ -2795,7 +2795,357 @@
       margin-right: 5px !important;
     }
 
-    s
+    /* --- DECOR GIAO DIỆN BẤM BILL (QUẢN LÝ BÁN HÀNG) --- */
+    .pos-topbar-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pos-order-type-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      gap: 4px;
+    }
+
+    .pos-type-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pos-type-btn.active {
+      background: #241811;
+      color: #fde68a;
+      box-shadow: 0 2px 6px rgba(36, 24, 17, 0.22);
+    }
+
+    .pos-main-layout {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .pos-menu-panel,
+    .pos-cart-panel {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .pos-cart-panel {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 105px);
+    }
+
+    .pos-search-filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    #posSearchInput {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      font-size: 14px;
+      background: #f8fafc;
+      outline: none;
+    }
+
+    #posSearchInput:focus {
+      border-color: #b45309;
+      background: #ffffff;
+    }
+
+    .pos-category-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .pos-cat-btn {
+      padding: 6px 13px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pos-cat-btn.active {
+      background: #b45309;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    .pos-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .pos-item-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: 0.15s;
+      user-select: none;
+    }
+
+    .pos-item-card:active {
+      transform: scale(0.96);
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .pos-item-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .pos-item-price {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .pos-cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #f1f5f9;
+      margin-bottom: 10px;
+    }
+
+    .pos-mode-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .pos-mode-badge.takeaway {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .pos-mode-badge.dinein {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .pos-close-drawer-btn {
+      display: none;
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pos-cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+      min-height: 160px;
+    }
+
+    .pos-cart-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pos-qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+
+    .pos-qty-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: #f1f5f9;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pos-quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pos-tag-chip {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .pos-tag-chip.active {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+      font-weight: 700;
+    }
+
+    .pos-cart-footer {
+      border-top: 1.5px solid #f1f5f9;
+      padding-top: 12px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pos-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .pos-payment-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pos-pay-btn {
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .pos-pay-btn.active {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
+
+    .pos-checkout-btn {
+      height: 44px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      width: 100%;
+    }
+
+    .pos-mobile-sticky-bar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .pos-main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .pos-menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pos-cart-panel {
+        display: none;
+        position: fixed;
+        inset: auto 0 0 0;
+        top: auto;
+        max-height: 82vh;
+        z-index: 9995;
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      .pos-cart-panel.mobile-drawer-open {
+        display: flex;
+      }
+
+      .pos-close-drawer-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pos-mobile-sticky-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        color: #ffffff;
+        padding: 12px 16px;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
+        z-index: 9990;
+        cursor: pointer;
+      }
+    }
   </style>
   <script>
     (function () {
@@ -2821,6 +3171,12 @@
       </div>
       <span class="brand-title">CARMEL COFFEE</span>
     </div>
+    <div class="menu-group-title">QUẢN LÝ BÁN HÀNG</div>
+    <ul class="menu-list">
+      <li class="menu-item" id="menu-pos">
+        <a onclick="showTab('pos')"><span class="menu-text">Bấm Bill</span></a>
+      </li>
+    </ul>
     <div class="menu-group-title">QUẢN LÝ KHO</div>
     <ul class="menu-list">
       <li class="menu-item active" id="menu-nvl">
@@ -2887,6 +3243,121 @@
       </div>
     </header>
     <div class="content-container">
+      <!-- TAB 0: BẤM BILL (QUẢN LÝ BÁN HÀNG) -->
+      <section id="tab-pos" style="display: none;">
+        <div class="pos-topbar-card">
+          <div class="pos-order-type-switch">
+            <button type="button" id="btnPosTakeaway" class="pos-type-btn active"
+              onclick="setPosOrderType('Mang Đi')">Mang Đi</button>
+            <button type="button" id="btnPosDineIn" class="pos-type-btn" onclick="setPosOrderType('Ngồi Tại Quán')">Ngồi
+              Tại Quán</button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-action" style="background: #0f766e;"
+              onclick="openPosShiftReportModal()">Tổng Kết Ca</button>
+            <button type="button" class="btn-action btn-reset" onclick="clearPosCart()">Làm Mới Bill</button>
+          </div>
+        </div>
+
+        <div class="pos-main-layout">
+          <!-- CỘT TRÁI: TÌM KIẾM & LƯỚI MÓN -->
+          <div class="pos-menu-panel">
+            <div class="pos-search-filter-bar">
+              <input type="text" id="posSearchInput" placeholder="Tìm nhanh món (vd: bac xiu, tra dao...)"
+                oninput="renderPosMenu()">
+              <div class="pos-category-pills" id="posCategoryPills">
+                <button type="button" class="pos-cat-btn active" onclick="setPosCategory('Tất cả', this)">Tất
+                  cả</button>
+                <button type="button" class="pos-cat-btn" onclick="setPosCategory('Cà phê', this)">Cà phê</button>
+                <button type="button" class="pos-cat-btn" onclick="setPosCategory('Trà trái cây', this)">Trà trái
+                  cây</button>
+                <button type="button" class="pos-cat-btn" onclick="setPosCategory('Matcha & Sữa', this)">Matcha &
+                  Sữa</button>
+                <button type="button" class="pos-cat-btn" onclick="setPosCategory('Topping', this)">Topping</button>
+              </div>
+            </div>
+            <div class="pos-menu-grid" id="posMenuGrid"></div>
+          </div>
+
+          <!-- CỘT PHẢI: PHIẾU TẠM TÍNH / BILL -->
+          <div class="pos-cart-panel" id="posCartPanel">
+            <div class="pos-cart-header">
+              <div>
+                <h3 style="margin: 0; font-size: 16px; color: #1e293b;">Phiếu Tạm Tính</h3>
+                <span id="posCartModeBadge" class="pos-mode-badge takeaway">MANG ĐI</span>
+              </div>
+              <button type="button" class="pos-close-drawer-btn" onclick="toggleMobilePosCart(false)">✕</button>
+            </div>
+
+            <div class="pos-cart-items" id="posCartItemsList"></div>
+
+            <div class="pos-cart-footer">
+              <div class="pos-total-row">
+                <span>Tổng cộng (<strong id="posTotalQty">0</strong> món):</span>
+                <strong id="posTotalAmount" style="font-size: 20px; color: #16a34a;">0 đ</strong>
+              </div>
+
+              <div class="pos-payment-switch">
+                <button type="button" id="btnPayCash" class="pos-pay-btn active"
+                  onclick="setPosPaymentMethod('Tiền Mặt')">Tiền Mặt</button>
+                <button type="button" id="btnPayBank" class="pos-pay-btn"
+                  onclick="setPosPaymentMethod('Chuyển Khoản')">Chuyển Khoản</button>
+              </div>
+
+              <button type="button" class="btn-action btn-success pos-checkout-btn" onclick="checkoutPosOrder()">Chốt
+                Bill & Lưu Đơn</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- THANH NỔI DƯỚI ĐÁY MÀN HÌNH CHO ĐIỆN THOẠI -->
+        <div class="pos-mobile-sticky-bar" id="posMobileStickyBar" onclick="toggleMobilePosCart(true)">
+          <div>
+            <div style="font-size: 12px; opacity: 0.9;"><span id="posMobileQty">0</span> món • <span
+                id="posMobileType">Mang Đi</span></div>
+            <div style="font-size: 16px; font-weight: 800;" id="posMobileTotal">0 đ</div>
+          </div>
+          <span
+            style="background: #ffffff; color: #15803d; padding: 7px 14px; border-radius: 10px; font-weight: 800; font-size: 13px;">Xem
+            Bill ➔</span>
+        </div>
+      </section>
+
+      <!-- MODAL TỔNG KẾT CA / DOANH THU BUỔI -->
+      <div class="custom-modal" id="posShiftReportModal">
+        <div class="modal-box" style="max-width: 520px; max-height: 88vh; overflow-y: auto;">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 10px;">
+            <h3 style="font-size: 17px; color: #0f172a; margin: 0;">Tổng Kết Doanh Thu Buổi / Ca</h3>
+            <button type="button" onclick="closePosShiftReportModal()"
+              style="background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b;">✕</button>
+          </div>
+
+          <div id="posReportSummaryCards"
+            style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;"></div>
+
+          <h4 style="font-size: 13.5px; color: #334155; margin-bottom: 8px;">Chi Tiết Số Lượng Món Đã Bán</h4>
+          <div style="overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; margin-bottom: 16px;">
+            <table class="custom-table" style="min-width: 100% !important;">
+              <thead>
+                <tr>
+                  <th>Tên Món</th>
+                  <th style="text-align: center;">SL</th>
+                  <th style="text-align: right;">Thành Tiền</th>
+                </tr>
+              </thead>
+              <tbody id="posReportItemsBody"></tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
+            <button type="button" class="btn-action btn-reset" style="background: #dc2626;"
+              onclick="resetCurrentPosSession()">Chốt & Xóa Ca Mới</button>
+            <button type="button" class="btn-action btn-success" id="btnPushPosToRevenue"
+              onclick="pushPosReportToDailyRevenue()">Đẩy Vào Doanh Thu Ngày</button>
+          </div>
+        </div>
+      </div>
 
       <!-- TAB 1: NVL -->
       <section id="tab-nvl">
@@ -4072,6 +4543,7 @@
         if (data.carmel_pinned_staff) localStorage.setItem('carmel_pinned_staff', JSON.stringify(data.carmel_pinned_staff));
         if (data.carmel_custom_shift_codes) localStorage.setItem('carmel_custom_shift_codes', JSON.stringify(data.carmel_custom_shift_codes));
         if (data.carmel_audit_logs) localStorage.setItem('carmel_audit_logs', JSON.stringify(data.carmel_audit_logs));
+        if (data.carmel_pos_orders) localStorage.setItem('carmel_pos_orders', JSON.stringify(data.carmel_pos_orders));
         const serverInv = data.inventory && data.inventory.length > 0 ? data.inventory : null;
         if (serverInv) {
           inventory = normalizeInventoryItems(serverInv);
@@ -4148,7 +4620,7 @@
         closeSidebarMobile();
       }
 
-      ['nvl', 'shift', 'pass-shift', 'swap-shift', 'schedule', 'my-stats', 'salary', 'revenue', 'expense', 'accounts', 'profit', 'logs', 'profile'].forEach(t => {
+      ['pos', 'nvl', 'shift', 'pass-shift', 'swap-shift', 'schedule', 'my-stats', 'salary', 'revenue', 'expense', 'accounts', 'profit', 'logs', 'profile'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         if (sec) sec.style.display = (t === tab) ? 'block' : 'none';
         const menu = document.getElementById('menu-' + t);
@@ -4159,6 +4631,7 @@
       if (menuTradeParent) menuTradeParent.classList.toggle('active', tab === 'pass-shift' || tab === 'swap-shift');
 
       const title = document.getElementById('pageTitle');
+      if (tab === 'pos') { title.innerHTML = '<strong>Bấm Bill</strong>'; initPosTab(); }
       if (tab === 'nvl') { title.innerHTML = '<strong>Thống Kê Kho Nguyên Vật Liệu</strong>'; renderTable(); }
       if (tab === 'shift') { title.innerHTML = '<strong>Cổng Đăng Ký Ca Làm Việc Hàng Tuần</strong>'; loadStaffCurrentSelection(); }
       if (tab === 'pass-shift') { title.innerHTML = '<strong>Yêu Cầu Pass Ca Làm Việc</strong>'; updateStaffDropdowns(); renderShiftRequests(); }
@@ -6489,6 +6962,332 @@
       } catch (e) {
         alert('Lỗi cập nhật ngày vào làm!');
       }
+    }
+    // =========================================================================
+    // CHỨC NĂNG QUẢN LÝ BÁN HÀNG: BẤM BILL (POS MINI)
+    // =========================================================================
+    const posMenuItems = [
+      { id: 'cf1', name: 'Cà phê đen', category: 'Cà phê', takeawayPrice: 18000, dineInPrice: 20000 },
+      { id: 'cf2', name: 'Cà phê sữa', category: 'Cà phê', takeawayPrice: 20000, dineInPrice: 22000 },
+      { id: 'cf3', name: 'Bạc xỉu', category: 'Cà phê', takeawayPrice: 25000, dineInPrice: 27000 },
+      { id: 'cf4', name: 'Cà phê muối', category: 'Cà phê', takeawayPrice: 25000, dineInPrice: 28000 },
+      { id: 'tr1', name: 'Trà đào cam sả', category: 'Trà trái cây', takeawayPrice: 28000, dineInPrice: 30000 },
+      { id: 'tr2', name: 'Trà vải lài', category: 'Trà trái cây', takeawayPrice: 28000, dineInPrice: 30000 },
+      { id: 'tr3', name: 'Trà dâu tằm đác thơm', category: 'Trà trái cây', takeawayPrice: 30000, dineInPrice: 32000 },
+      { id: 'mc1', name: 'Matcha Latte', category: 'Matcha & Sữa', takeawayPrice: 30000, dineInPrice: 32000 },
+      { id: 'mc2', name: 'Chocolate Đá', category: 'Matcha & Sữa', takeawayPrice: 28000, dineInPrice: 30000 },
+      { id: 'tp1', name: 'Trân châu trắng', category: 'Topping', takeawayPrice: 5000, dineInPrice: 5000 },
+      { id: 'tp2', name: 'Đào miếng / Vải', category: 'Topping', takeawayPrice: 7000, dineInPrice: 7000 }
+    ];
+
+    let posOrderType = 'Mang Đi';
+    let posSelectedCategory = 'Tất cả';
+    let posPaymentMethod = 'Tiền Mặt';
+    let posCart = [];
+
+    function removeVietnameseTones(str) {
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+    }
+
+    function initPosTab() {
+      renderPosMenu();
+      renderPosCart();
+    }
+
+    function setPosOrderType(type) {
+      posOrderType = type;
+      document.getElementById('btnPosTakeaway')?.classList.toggle('active', type === 'Mang Đi');
+      document.getElementById('btnPosDineIn')?.classList.toggle('active', type === 'Ngồi Tại Quán');
+
+      const badge = document.getElementById('posCartModeBadge');
+      if (badge) {
+        badge.textContent = type.toUpperCase();
+        badge.className = 'pos-mode-badge ' + (type === 'Mang Đi' ? 'takeaway' : 'dinein');
+      }
+      renderPosMenu();
+      renderPosCart();
+    }
+
+    function setPosCategory(cat, btnEl) {
+      posSelectedCategory = cat;
+      document.querySelectorAll('.pos-cat-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderPosMenu();
+    }
+
+    function setPosPaymentMethod(method) {
+      posPaymentMethod = method;
+      document.getElementById('btnPayCash')?.classList.toggle('active', method === 'Tiền Mặt');
+      document.getElementById('btnPayBank')?.classList.toggle('active', method === 'Chuyển Khoản');
+    }
+
+    function toggleMobilePosCart(open) {
+      const panel = document.getElementById('posCartPanel');
+      if (panel) panel.classList.toggle('mobile-drawer-open', open);
+    }
+
+    function getItemPriceByMode(item) {
+      return posOrderType === 'Mang Đi' ? item.takeawayPrice : item.dineInPrice;
+    }
+
+    function renderPosMenu() {
+      const grid = document.getElementById('posMenuGrid');
+      if (!grid) return;
+      const kw = removeVietnameseTones(document.getElementById('posSearchInput')?.value || '');
+
+      const filtered = posMenuItems.filter(item => {
+        const matchCat = posSelectedCategory === 'Tất cả' || item.category === posSelectedCategory;
+        const matchKw = !kw || removeVietnameseTones(item.name).includes(kw);
+        return matchCat && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 24px;">Không tìm thấy món phù hợp.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const price = getItemPriceByMode(item);
+        return `
+          <div class="pos-item-card" onclick="addToPosCart('${item.id}')">
+            <div class="pos-item-name">${escapeHtml(item.name)}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="pos-item-price">${price.toLocaleString('vi-VN')}đ</span>
+              <span style="background: #fef3c7; color: #b45309; font-weight: 800; padding: 2px 8px; border-radius: 8px; font-size: 12px;">+1</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addToPosCart(itemId) {
+      const existing = posCart.find(c => c.id === itemId && (!c.notes || c.notes.length === 0));
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        posCart.push({ cartId: Date.now() + Math.random(), id: itemId, qty: 1, notes: [] });
+      }
+      renderPosCart();
+    }
+
+    function updatePosCartQty(cartId, delta) {
+      const idx = posCart.findIndex(c => c.cartId === cartId);
+      if (idx === -1) return;
+      posCart[idx].qty += delta;
+      if (posCart[idx].qty <= 0) posCart.splice(idx, 1);
+      renderPosCart();
+    }
+
+    function togglePosItemNote(cartId, noteText) {
+      const item = posCart.find(c => c.cartId === cartId);
+      if (!item) return;
+      if (item.notes.includes(noteText)) {
+        item.notes = item.notes.filter(n => n !== noteText);
+      } else {
+        item.notes.push(noteText);
+      }
+      renderPosCart();
+    }
+
+    function clearPosCart() {
+      posCart = [];
+      renderPosCart();
+    }
+
+    function renderPosCart() {
+      const listEl = document.getElementById('posCartItemsList');
+      if (!listEl) return;
+
+      let totalQty = 0;
+      let totalAmount = 0;
+
+      if (posCart.length === 0) {
+        listEl.innerHTML = `<div style="text-align: center; color: #94a3b8; padding: 36px 12px; font-size: 13px;">Chạm vào món bên trái để thêm vào bill</div>`;
+      } else {
+        const quickTags = ['Ít đá', 'Ít ngọt', 'Đá riêng'];
+        listEl.innerHTML = posCart.map(entry => {
+          const menuObj = posMenuItems.find(m => m.id === entry.id);
+          if (!menuObj) return '';
+          const unitPrice = getItemPriceByMode(menuObj);
+          const subTotal = unitPrice * entry.qty;
+          totalQty += entry.qty;
+          totalAmount += subTotal;
+
+          const tagsHtml = quickTags.map(tag => `
+            <button type="button" class="pos-tag-chip ${entry.notes.includes(tag) ? 'active' : ''}" onclick="togglePosItemNote(${entry.cartId}, '${tag}')">${tag}</button>
+          `).join('');
+
+          return `
+            <div class="pos-cart-row">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <strong style="font-size: 13.5px; color: #0f172a;">${escapeHtml(menuObj.name)}</strong>
+                <strong style="font-size: 13.5px; color: #16a34a;">${subTotal.toLocaleString('vi-VN')}đ</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="pos-qty-controls">
+                  <button type="button" class="pos-qty-btn" onclick="updatePosCartQty(${entry.cartId}, -1)">-</button>
+                  <strong style="font-size: 13px; min-width: 18px; text-align: center;">${entry.qty}</strong>
+                  <button type="button" class="pos-qty-btn" onclick="updatePosCartQty(${entry.cartId}, 1)">+</button>
+                </div>
+                <span style="font-size: 11.5px; color: #64748b;">${unitPrice.toLocaleString('vi-VN')}đ/ly</span>
+              </div>
+              <div class="pos-quick-tags">${tagsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('posTotalQty').textContent = totalQty;
+      document.getElementById('posTotalAmount').textContent = totalAmount.toLocaleString('vi-VN') + ' đ';
+      document.getElementById('posMobileQty').textContent = totalQty;
+      document.getElementById('posMobileType').textContent = posOrderType;
+      document.getElementById('posMobileTotal').textContent = totalAmount.toLocaleString('vi-VN') + ' đ';
+    }
+
+    function checkoutPosOrder() {
+      if (posCart.length === 0) {
+        alert('Bill đang trống, vui lòng chọn món trước khi chốt!');
+        return;
+      }
+
+      let totalAmount = 0;
+      const itemsSnapshot = posCart.map(entry => {
+        const menuObj = posMenuItems.find(m => m.id === entry.id);
+        const unitPrice = getItemPriceByMode(menuObj);
+        const subTotal = unitPrice * entry.qty;
+        totalAmount += subTotal;
+        return {
+          name: menuObj.name,
+          qty: entry.qty,
+          unitPrice,
+          subTotal,
+          notes: entry.notes
+        };
+      });
+
+      const now = new Date();
+      const orderRecord = {
+        id: Date.now(),
+        date: getLocalDateString(now),
+        time: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`,
+        staff: currentUser ? currentUser.name : 'Nhân viên',
+        orderType: posOrderType,
+        paymentMethod: posPaymentMethod,
+        totalAmount,
+        items: itemsSnapshot
+      };
+
+      const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+      orders.push(orderRecord);
+      localStorage.setItem('carmel_pos_orders', JSON.stringify(orders));
+
+      if (typeof pushDataToServer === 'function') {
+        pushDataToServer({ carmel_pos_orders: orders });
+      }
+      if (typeof addAuditLog === 'function') {
+        addAuditLog('Bấm bill bán hàng', `${posOrderType} • ${totalAmount.toLocaleString('vi-VN')}đ (${posPaymentMethod})`);
+      }
+
+      clearPosCart();
+      toggleMobilePosCart(false);
+      alert(`Đã chốt bill ${totalAmount.toLocaleString('vi-VN')}đ (${posPaymentMethod})!`);
+    }
+
+    function openPosShiftReportModal() {
+      const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+      let totalRev = 0, cashRev = 0, bankRev = 0, takeawayRev = 0, dineInRev = 0, totalCups = 0;
+      const itemStats = {};
+
+      orders.forEach(ord => {
+        totalRev += ord.totalAmount;
+        if (ord.paymentMethod === 'Tiền Mặt') cashRev += ord.totalAmount;
+        else bankRev += ord.totalAmount;
+
+        if (ord.orderType === 'Mang Đi') takeawayRev += ord.totalAmount;
+        else dineInRev += ord.totalAmount;
+
+        (ord.items || []).forEach(it => {
+          totalCups += it.qty;
+          if (!itemStats[it.name]) itemStats[it.name] = { qty: 0, revenue: 0 };
+          itemStats[it.name].qty += it.qty;
+          itemStats[it.name].revenue += it.subTotal;
+        });
+      });
+
+      document.getElementById('posReportSummaryCards').innerHTML = `
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 10px;">
+          <div style="font-size: 11.5px; color: #15803d; font-weight: 700;">TỔNG DOANH THU CA</div>
+          <div style="font-size: 18px; font-weight: 800; color: #16a34a; margin-top: 2px;">${totalRev.toLocaleString('vi-VN')} đ</div>
+          <div style="font-size: 11.5px; color: #475569;">${orders.length} bill • ${totalCups} ly</div>
+        </div>
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; padding: 10px 12px; border-radius: 10px; font-size: 12.5px;">
+          <div>Tiền mặt: <strong style="color: #16a34a;">${cashRev.toLocaleString('vi-VN')} đ</strong></div>
+          <div>Chuyển khoản: <strong style="color: #0284c7;">${bankRev.toLocaleString('vi-VN')} đ</strong></div>
+          <div style="margin-top: 3px; color: #64748b;">Mang đi: ${takeawayRev.toLocaleString('vi-VN')}đ | Tại quán: ${dineInRev.toLocaleString('vi-VN')}đ</div>
+        </div>
+      `;
+
+      const tbody = document.getElementById('posReportItemsBody');
+      const sortedItems = Object.keys(itemStats).sort((a, b) => itemStats[b].qty - itemStats[a].qty);
+      if (sortedItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 16px;">Chưa có đơn nào trong ca này.</td></tr>`;
+      } else {
+        tbody.innerHTML = sortedItems.map(name => `
+          <tr>
+            <td><strong>${escapeHtml(name)}</strong></td>
+            <td style="text-align: center;"><span class="badge-unit">${itemStats[name].qty} ly</span></td>
+            <td style="text-align: right; font-weight: 700; color: #0f172a;">${itemStats[name].revenue.toLocaleString('vi-VN')} đ</td>
+          </tr>
+        `).join('');
+      }
+
+      const pushBtn = document.getElementById('btnPushPosToRevenue');
+      if (pushBtn) pushBtn.style.display = (currentUser && currentUser.role === 'manager') ? 'inline-block' : 'none';
+
+      document.getElementById('posShiftReportModal').classList.add('active');
+    }
+
+    function closePosShiftReportModal() {
+      document.getElementById('posShiftReportModal').classList.remove('active');
+    }
+
+    async function pushPosReportToDailyRevenue() {
+      if (!currentUser || currentUser.role !== 'manager') return;
+      const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+      if (orders.length === 0) return alert('Chưa có dữ liệu đơn hàng để đẩy!');
+
+      let cashAdd = 0, bankAdd = 0;
+      orders.forEach(o => {
+        if (o.paymentMethod === 'Tiền Mặt') cashAdd += o.totalAmount;
+        else bankAdd += o.totalAmount;
+      });
+
+      const todayStr = getLocalDateString();
+      let revenueData = JSON.parse(localStorage.getItem('carmel_revenue_records')) || {};
+      const currentDay = revenueData[todayStr] || { cash: 0, bank: 0, total: 0 };
+      const updated = {
+        cash: (currentDay.cash || 0) + cashAdd,
+        bank: (currentDay.bank || 0) + bankAdd,
+        total: (currentDay.total || 0) + cashAdd + bankAdd
+      };
+      revenueData[todayStr] = updated;
+      localStorage.setItem('carmel_revenue_records', JSON.stringify(revenueData));
+
+      await apiFetch('/api/revenue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ date: todayStr, record: updated, actor: currentUser.name })
+      });
+
+      alert(`Đã cộng dồn ${cashAdd.toLocaleString('vi-VN')}đ tiền mặt và ${bankAdd.toLocaleString('vi-VN')}đ chuyển khoản vào Doanh Thu hôm nay!`);
+      renderRevenueTable();
+    }
+
+    function resetCurrentPosSession() {
+      if (!confirm('Xác nhận đã chốt sổ ca này và làm trống danh sách đơn để bắt đầu ca mới?')) return;
+      localStorage.setItem('carmel_pos_orders', JSON.stringify([]));
+      if (typeof pushDataToServer === 'function') pushDataToServer({ carmel_pos_orders: [] });
+      openPosShiftReportModal();
     }
 
     // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
