@@ -3630,7 +3630,8 @@
                   onclick="setPosPaymentMethod('Chuyển Khoản')">Chuyển Khoản</button>
               </div>
 
-              <button type="button" class="btn-action btn-success pos-checkout-btn" onclick="checkoutPosOrder()">Lưu Đơn</button>
+              <button type="button" class="btn-action btn-success pos-checkout-btn" onclick="checkoutPosOrder()">Lưu
+                Đơn</button>
             </div>
           </div>
         </div>
@@ -7306,17 +7307,21 @@
     // CHỨC NĂNG QUẢN LÝ BÁN HÀNG: BẤM BILL (POS MINI)
     // =========================================================================
     const posMenuItems = [
-      { id: 'cf1', name: 'Espresso đen đá', category: 'Cà phê', takeawayPrice: 18000, dineInPrice: 32000 },
-      { id: 'cf2', name: 'Cà phê sữa', category: 'Cà phê', takeawayPrice: 20000, dineInPrice: 22000 },
-      { id: 'cf3', name: 'Bạc xỉu', category: 'Cà phê', takeawayPrice: 25000, dineInPrice: 27000 },
-      { id: 'cf4', name: 'Cà phê muối', category: 'Cà phê', takeawayPrice: 25000, dineInPrice: 28000 },
-      { id: 'tr1', name: 'Trà đào cam sả', category: 'Trà trái cây', takeawayPrice: 28000, dineInPrice: 30000 },
-      { id: 'tr2', name: 'Trà vải lài', category: 'Trà trái cây', takeawayPrice: 28000, dineInPrice: 30000 },
-      { id: 'tr3', name: 'Trà dâu tằm đác thơm', category: 'Trà trái cây', takeawayPrice: 30000, dineInPrice: 32000 },
-      { id: 'mc1', name: 'Matcha Latte', category: 'Matcha & Sữa', takeawayPrice: 30000, dineInPrice: 32000 },
-      { id: 'mc2', name: 'Chocolate Đá', category: 'Matcha & Sữa', takeawayPrice: 28000, dineInPrice: 30000 },
+      { id: 'cf1', name: 'Espresso Đen đá', category: 'Cà phê', takeawayPrice: 18000, dineInPrice: 32000 },
+      { id: 'cf2', name: 'Espresso Sữa đá', category: 'Cà phê', takeawayPrice: 22000, dineInPrice: 37000 },
+      { id: 'cf3', name: 'Bạc xỉu', category: 'Cà phê', takeawayPrice: 25000, dineInPrice: 42000 },
+      { id: 'cf4', name: 'Cà phê muối', category: 'Cà phê', takeawayPrice: 25000, dineInPrice: 42000 },
+
+      { id: 'tr1', name: 'Trà Đào', category: 'Trà trái cây', takeawayPrice: 25000, dineInPrice: 42000 },
+      { id: 'tr2', name: 'Trà Vải', category: 'Trà trái cây', takeawayPrice: 25000, dineInPrice: 42000 },
+      { id: 'tr3', name: 'Trà Nhài Dâu Tằm', category: 'Trà trái cây', takeawayPrice: 25000, dineInPrice: 42000 },
+      { id: 'tr4', name: 'Trà Sơri', category: 'Trà trái cây', takeawayPrice: 30000, dineInPrice: 42000 },
+
+      { id: 'mc1', name: 'Matcha Latte', category: 'Matcha & Sữa', takeawayPrice: 25000, dineInPrice: 42000 },
+      { id: 'mc2', name: 'Chocolate', category: 'Matcha & Sữa', takeawayPrice: 25000, dineInPrice: 42000 },
+      
       { id: 'tp1', name: 'Trân châu trắng', category: 'Topping', takeawayPrice: 5000, dineInPrice: 5000 },
-      { id: 'tp2', name: 'Đào miếng / Vải', category: 'Topping', takeawayPrice: 7000, dineInPrice: 7000 }
+      { id: 'tp2', name: 'Đào miếng / Vải', category: 'Topping', takeawayPrice: 5000, dineInPrice: 5000 }
     ];
 
     let posOrderType = 'Mang Đi';
