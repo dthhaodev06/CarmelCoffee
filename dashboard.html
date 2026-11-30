@@ -2795,58 +2795,68 @@
       margin-right: 5px !important;
     }
 
-    /* --- DECOR GIAO DIỆN BẤM BILL TỐC ĐỘ CAO (MOBILE & DESKTOP) --- */
+/* --- DECOR GIAO DIỆN BẤM BILL CHUẨN APP POS (KHÓA CỨNG KHUNG DỌC, BẤM SIÊU NHANH) --- */
+    #tab-pos {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
+    }
+
     .pos-topbar-card {
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 12px;
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      box-sizing: border-box;
     }
 
     .pos-order-type-switch {
       display: inline-flex;
       background: #f1f5f9;
-      padding: 3px;
-      border-radius: 10px;
+      padding: 4px;
+      border-radius: 11px;
       border: 1px solid #cbd5e1;
-      gap: 3px;
+      gap: 4px;
     }
 
     .pos-type-btn {
       border: none;
       background: transparent;
-      padding: 7px 12px;
+      padding: 8px 16px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #475569;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.15s;
+      transition: all 0.15s ease;
     }
 
     .pos-type-btn.active {
       background: #241811;
       color: #fde68a;
-      box-shadow: 0 2px 6px rgba(36, 24, 17, 0.22);
+      box-shadow: 0 2px 6px rgba(36, 24, 17, 0.25);
     }
 
     .pos-top-actions {
       display: inline-flex;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
     }
 
     .pos-top-actions button {
-      height: 34px !important;
-      padding: 0 11px !important;
-      font-size: 12px !important;
-      border-radius: 9px !important;
+      height: 36px !important;
+      padding: 0 14px !important;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      border-radius: 10px !important;
       white-space: nowrap !important;
     }
 
@@ -2855,6 +2865,7 @@
       grid-template-columns: 1.75fr 1fr;
       gap: 14px;
       align-items: start;
+      width: 100%;
     }
 
     .pos-menu-panel,
@@ -2862,8 +2873,10 @@
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
       border-radius: 16px;
-      padding: 12px;
+      padding: 14px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-sizing: border-box;
+      width: 100%;
     }
 
     .pos-cart-panel {
@@ -2877,96 +2890,93 @@
     .pos-search-filter-bar {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
     #posSearchInput {
       width: 100%;
-      height: 38px;
-      padding: 0 12px;
+      height: 40px;
+      padding: 0 14px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 13.5px;
       background: #f8fafc;
       outline: none;
+      box-sizing: border-box;
     }
 
     #posSearchInput:focus {
       border-color: #b45309;
       background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
     }
 
     .pos-category-pills {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 2px 0;
-    }
-
-    .pos-category-pills::-webkit-scrollbar {
-      display: none;
     }
 
     .pos-cat-btn {
-      padding: 6px 12px;
-      border-radius: 18px;
-      border: 1px solid #cbd5e1;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
       background: #f8fafc;
       color: #475569;
       font-size: 12px;
       font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
       cursor: pointer;
+      transition: 0.15s;
     }
 
     .pos-cat-btn.active {
       background: #b45309;
       color: #ffffff;
       border-color: #b45309;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.22);
     }
 
     .pos-menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 9px;
     }
 
     .pos-item-card {
       position: relative;
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 11px 10px;
+      border-radius: 13px;
+      padding: 11px 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      min-height: 76px;
-      transition: transform 0.1s ease, border-color 0.15s ease;
+      min-height: 68px;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
 
     .pos-item-card:active {
-      transform: scale(0.95);
-      border-color: #f59e0b;
-      background: #fffbeb;
+      transform: scale(0.96);
+      border-color: #d97706;
+      background: #fef3c7;
     }
 
     .pos-item-card.has-qty {
       border-color: #f59e0b;
-      background: #fffdf5;
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.14);
+      background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%);
+      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.15);
     }
 
     .pos-item-qty-badge {
       position: absolute;
       top: -6px;
-      right: -6px;
+      right: -5px;
       background: #dc2626;
       color: #ffffff;
       font-size: 11.5px;
@@ -3154,6 +3164,156 @@
       display: none;
     }
 
+    /* --- KHÓA CỨNG TRONG KHUNG ĐIỆN THOẠI: CHỈ VUỐT LÊN XUỐNG, KHÔNG TRƯỢT NGANG --- */
+    @media (max-width: 768px) {
+      html,
+      body,
+      .main-area,
+      .content-container {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+      }
+
+      #tab-pos {
+        padding-bottom: 84px !important;
+      }
+
+      /* Thanh công cụ trên cùng: 2 hàng cân đối 50/50 vừa khít chiều ngang */
+      .pos-topbar-card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 10px !important;
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+        border-radius: 14px !important;
+      }
+
+      .pos-order-type-switch {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .pos-type-btn {
+        text-align: center !important;
+        padding: 8px 6px !important;
+        font-size: 13px !important;
+      }
+
+      .pos-top-actions {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        width: 100% !important;
+        gap: 8px !important;
+      }
+
+      .pos-top-actions button {
+        width: 100% !important;
+        height: 36px !important;
+        font-size: 12.5px !important;
+        justify-content: center !important;
+      }
+
+      .pos-main-layout {
+        grid-template-columns: 1fr !important;
+      }
+
+      .pos-menu-panel {
+        padding: 10px !important;
+        border-radius: 14px !important;
+      }
+
+      /* Danh mục chia lưới 3 cột gọn gàng, bấm 1 chạm không phải vuốt ngang */
+      .pos-category-pills {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 6px !important;
+        overflow: visible !important;
+      }
+
+      .pos-cat-btn {
+        text-align: center !important;
+        padding: 7px 4px !important;
+        font-size: 11.5px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+
+      /* Lưới món 2 cột gọn gàng, bấm đầm tay */
+      .pos-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      .pos-item-card {
+        padding: 10px !important;
+        min-height: 62px !important;
+        gap: 6px !important;
+      }
+
+      .pos-item-name {
+        font-size: 13px !important;
+      }
+
+      .pos-item-price {
+        font-size: 12.5px !important;
+      }
+
+      /* Ngăn kéo Phiếu Tạm Tính */
+      .pos-cart-panel {
+        display: none !important;
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        max-height: 82vh !important;
+        z-index: 10002 !important;
+        border-radius: 20px 20px 0 0 !important;
+        padding: 14px 14px 22px !important;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28) !important;
+      }
+
+      .pos-cart-panel.mobile-drawer-open {
+        display: flex !important;
+      }
+
+      #posCartBackdrop.active {
+        display: block !important;
+        position: fixed !important;
+        inset: 0 !important;
+        background: rgba(15, 23, 42, 0.45) !important;
+        z-index: 10001 !important;
+      }
+
+      .pos-close-drawer-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      /* Thanh chốt đơn nổi dưới đáy màn hình */
+      .pos-mobile-sticky-bar {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 8px !important;
+        position: fixed !important;
+        bottom: 10px !important;
+        left: 10px !important;
+        right: 10px !important;
+        background: #241811 !important;
+        color: #ffffff !important;
+        padding: 9px 12px !important;
+        border-radius: 15px !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+        border: 1px solid rgba(253, 230, 138, 0.3) !important;
+        z-index: 9990 !important;
+        box-sizing: border-box !important;
+      }
+    }
     /* --- TỐI ƯU RIÊNG CHO ĐIỆN THOẠI: GỌN 1 HÀNG TRÊN, LƯỚI MÓN RỘNG, CHỐT ĐƠN 1 CHẠM --- */
     @media (max-width: 768px) {
       #tab-pos {
