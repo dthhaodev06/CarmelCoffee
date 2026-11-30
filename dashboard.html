@@ -2621,123 +2621,133 @@
       }
     }
 
-/* --- DECOR THANH CÔNG CỤ BẢNG CHẤM CÔNG CHUẨN MOBILE & DESKTOP --- */
-    #tab-salary .data-card-header > div {
+    /* --- DECOR HEADER BẢNG CHẤM CÔNG HIỆN ĐẠI (SEGMENTED CONTROL + CHỌN TUẦN) --- */
+    #tab-salary .salary-header-wrap {
       display: flex !important;
-      flex-wrap: wrap !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 12px !important;
+      padding-bottom: 14px !important;
+      border-bottom: 1.5px solid #f1f5f9 !important;
+    }
+
+    #tab-salary .salary-title-row {
+      display: flex !important;
       align-items: center !important;
+      justify-content: space-between !important;
       gap: 10px !important;
     }
 
-    #tab-salary .data-card-header > div > div {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      gap: 8px 10px !important;
-      background: #f8fafc !important;
-      border: 1.5px solid #cbd5e1 !important;
-      padding: 8px 14px !important;
-      border-radius: 12px !important;
-      box-sizing: border-box !important;
-    }
-
-    #tab-salary .data-card-header label {
-      white-space: nowrap !important;
-      font-size: 13px !important;
-      font-weight: 600 !important;
-      color: #64748b !important;
+    #tab-salary .salary-title-row h3 {
       margin: 0 !important;
+      font-size: 17.5px !important;
+      color: #0f172a !important;
     }
 
-    #tab-salary #salaryViewMode {
-      font-size: 13.5px !important;
-      font-weight: 700 !important;
-      color: #0f172a !important;
-      padding: 4px 2px !important;
-      background: transparent !important;
+    #tab-salary .salary-toolbar {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      background: #f8fafc !important;
+      border: 1.5px solid #e2e8f0 !important;
+      border-radius: 14px !important;
+      padding: 8px 10px !important;
+    }
+
+    #tab-salary .salary-mode-switch {
+      display: inline-flex !important;
+      background: #e2e8f0 !important;
+      padding: 3px !important;
+      border-radius: 10px !important;
+      gap: 3px !important;
+    }
+
+    #tab-salary .salary-mode-btn {
       border: none !important;
-      outline: none !important;
+      background: transparent !important;
+      color: #475569 !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      padding: 7px 14px !important;
+      border-radius: 8px !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+      white-space: nowrap !important;
+    }
+
+    #tab-salary .salary-mode-btn.active {
+      background: #ffffff !important;
+      color: #0f766e !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    #tab-salary .salary-period-box {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 10px !important;
+      padding: 4px 10px !important;
+      min-height: 38px !important;
     }
 
     #tab-salary #filterSalaryMonth {
       width: auto !important;
-      min-width: 155px !important;
-      max-width: none !important;
-      height: 36px !important;
-      min-height: 36px !important;
-      max-height: 36px !important;
-      line-height: 36px !important;
-      padding: 0 12px !important;
+      min-width: 145px !important;
+      height: 30px !important;
+      min-height: 30px !important;
+      max-height: 30px !important;
+      border: none !important;
+      background: transparent !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      color: #0284c7 !important;
+      padding: 0 4px !important;
+    }
+
+    #tab-salary .btn-export-salary {
+      height: 38px !important;
+      padding: 0 16px !important;
+      border-radius: 10px !important;
       font-size: 13px !important;
       font-weight: 700 !important;
-      color: #0369a1 !important;
-      background: #e0f2fe !important;
-      border: 1.5px solid #7dd3fc !important;
-      border-radius: 9px !important;
-      white-space: nowrap !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-
-    #tab-salary #filterSalaryMonth::-webkit-date-and-time-value {
-      text-align: center !important;
-      white-space: nowrap !important;
-      margin: 0 !important;
-    }
-
-    #tab-salary .data-card-header button.btn-success {
-      height: 44px !important;
-      padding: 0 20px !important;
-      border-radius: 12px !important;
-      font-size: 14px !important;
-      font-weight: 700 !important;
       background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22) !important;
-      white-space: nowrap !important;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.22) !important;
     }
 
     @media (max-width: 768px) {
-      #tab-salary .data-card-header {
+      #tab-salary .salary-toolbar {
         flex-direction: column !important;
         align-items: stretch !important;
-        gap: 12px !important;
       }
 
-      #tab-salary .data-card-header h3 {
+      #tab-salary .salary-mode-switch {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        width: 100% !important;
+      }
+
+      #tab-salary .salary-mode-btn {
         text-align: center !important;
-        font-size: 18px !important;
-        color: #1e293b !important;
+        padding: 8px 10px !important;
       }
 
-      #tab-salary .data-card-header > div {
+      #tab-salary .salary-period-box {
         width: 100% !important;
-        flex-direction: column !important;
+        padding: 5px 10px !important;
       }
 
-      #tab-salary .data-card-header > div > div {
-        width: 100% !important;
-        justify-content: space-between !important;
-        padding: 10px 14px !important;
-      }
-
-      /* Khi chọn Cả Tháng trên điện thoại: ô chọn tháng tự động xuống hàng 2 full chiều ngang, không bao giờ gãy chữ */
-      #tab-salary #filterSalaryMonth[style*="inline-block"] {
-        display: flex !important;
-        flex: 1 1 100% !important;
-        width: 100% !important;
-        height: 40px !important;
-        min-height: 40px !important;
-        max-height: 40px !important;
-        margin-top: 4px !important;
-        font-size: 14px !important;
-      }
-
-      #tab-salary .data-card-header button.btn-success {
-        width: 100% !important;
-        height: 44px !important;
+      #tab-salary .btn-export-salary {
+        padding: 0 12px !important;
+        font-size: 12.5px !important;
+        height: 36px !important;
       }
     }
+
     /* --- LÀM ĐẸP CỘT CHI TIẾT CA ĐĂNG KÝ --- */
     #managerRegStatusCard .custom-table td:nth-child(5) {
       font-size: 12.5px !important;
@@ -2758,6 +2768,7 @@
       margin-right: 5px;
       letter-spacing: -0.1px;
     }
+
     /* --- CHẶN SAFARI PHÓNG TO CHỮ & ĐỒNG BỘ FONT BẢNG TÌNH TRẠNG ĐĂNG KÝ CA --- */
     html {
       -webkit-text-size-adjust: 100% !important;
@@ -2782,8 +2793,9 @@
       font-size: 12px !important;
       font-weight: 600 !important;
       margin-right: 5px !important;
-    }s
+    }
 
+    s
   </style>
   <script>
     (function () {
@@ -3288,21 +3300,37 @@
       <!-- TAB 4: CHẤM CÔNG -->
       <section id="tab-salary" style="display: none;">
         <div class="data-card">
-          <div class="data-card-header">
-            <h3>BẢNG CHẤM CÔNG</h3>
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <div
-                style="display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 6px;">
-                <label style="font-size: 13px; font-weight: 600; color: #475569;">Xem công:</label>
-                <select id="salaryViewMode" onchange="handleSalaryViewModeChange()"
-                  style="border:none; background:transparent; font-weight:600; font-size:13px; outline:none; cursor:pointer;">
-                  <option value="week">Theo Tuần Đang Chọn</option>
-                  <option value="month">Cả Tháng (Tích Luỹ)</option>
-                </select>
-                <input type="month" id="filterSalaryMonth" onchange="renderSalaryTable()"
-                  style="display: none; padding: 2px 6px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 4px;">
+          <div class="data-card-header salary-header-wrap">
+            <div class="salary-title-row">
+              <h3>BẢNG CHẤM CÔNG</h3>
+              <button class="btn-action btn-success btn-export-salary" onclick="exportAllSalaryToExcel()">Xuất Bảng
+                Excel</button>
+            </div>
+
+            <div class="salary-toolbar">
+              <!-- Thanh gạt 2 chế độ: Theo Tuần / Cả Tháng -->
+              <div class="salary-mode-switch">
+                <button type="button" id="btnModeWeek" class="salary-mode-btn active"
+                  onclick="setSalaryMode('week')">Theo Tuần</button>
+                <button type="button" id="btnModeMonth" class="salary-mode-btn" onclick="setSalaryMode('month')">Cả
+                  Tháng</button>
               </div>
-              <button class="btn-action btn-success" onclick="exportAllSalaryToExcel()">Xuất Bảng Excel</button>
+              <input type="hidden" id="salaryViewMode" value="week">
+
+              <!-- Thanh chuyển tuần (hiện khi chọn Theo Tuần) -->
+              <div id="salaryWeekNavigator" class="week-nav-box salary-period-box">
+                <button type="button" class="week-nav-btn" onclick="changeWeek(-1)">◀</button>
+                <span id="salaryWeekDisplayLabel"
+                  style="font-weight: 700; font-size: 13px; color: #0f766e; min-width: 115px; text-align: center;">--/--
+                  - --/--</span>
+                <button type="button" class="week-nav-btn" onclick="changeWeek(1)">▶</button>
+              </div>
+
+              <!-- Ô chọn tháng (chỉ hiện khi chọn Cả Tháng) -->
+              <div id="salaryMonthNavigator" class="salary-period-box" style="display: none;">
+                <span style="font-size: 12.5px; font-weight: 600; color: #64748b;">Tháng:</span>
+                <input type="month" id="filterSalaryMonth" onchange="renderSalaryTable()">
+              </div>
             </div>
           </div>
           <div style="overflow-x: auto;">
@@ -4586,7 +4614,7 @@
       } catch (e) {
         console.error("Lỗi gửi đăng ký ca:", e);
       }
-addAuditLog('Đăng ký ca làm', `Tuần ${getWeekKey(currentWeekOffset)}`);
+      addAuditLog('Đăng ký ca làm', `Tuần ${getWeekKey(currentWeekOffset)}`);
       alert('Đã nộp phiếu đăng ký ca thành công!');
       loadStaffCurrentSelection();
       if (btn) btn.disabled = false;
@@ -5180,6 +5208,20 @@ addAuditLog('Đăng ký ca làm', `Tuần ${getWeekKey(currentWeekOffset)}`);
       if (monthInput) monthInput.style.display = (mode === 'month') ? 'inline-block' : 'none';
       renderSalaryTable();
     }
+    function setSalaryMode(mode) {
+      const hiddenInput = document.getElementById('salaryViewMode');
+      if (hiddenInput) hiddenInput.value = mode;
+
+      document.getElementById('btnModeWeek')?.classList.toggle('active', mode === 'week');
+      document.getElementById('btnModeMonth')?.classList.toggle('active', mode === 'month');
+
+      const weekNav = document.getElementById('salaryWeekNavigator');
+      const monthNav = document.getElementById('salaryMonthNavigator');
+      if (weekNav) weekNav.style.display = (mode === 'week') ? 'inline-flex' : 'none';
+      if (monthNav) monthNav.style.display = (mode === 'month') ? 'inline-flex' : 'none';
+
+      renderSalaryTable();
+    }
 
     function renderSalaryTable() {
       const tbody = document.getElementById('salaryTableBody');
@@ -5295,7 +5337,7 @@ addAuditLog('Đăng ký ca làm', `Tuần ${getWeekKey(currentWeekOffset)}`);
       else if (currentWeekOffset === 1) weekLabel = `Tuần sau (${monStr} - ${sunStr})`;
       if (document.getElementById('currentWeekDisplayLabel')) document.getElementById('currentWeekDisplayLabel').textContent = weekLabel;
       if (document.getElementById('shiftWeekDisplayLabel')) document.getElementById('shiftWeekDisplayLabel').textContent = weekLabel;
-
+      if (document.getElementById('salaryWeekDisplayLabel')) document.getElementById('salaryWeekDisplayLabel').textContent = weekLabel;
       daysOfWeek.forEach((d, index) => {
         const dateObj = new Date(monday); dateObj.setDate(monday.getDate() + index);
         const dateStr = `${String(dateObj.getDate()).padStart(2, '0')}/${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
