@@ -4526,7 +4526,7 @@
       } catch (e) {
         console.error("Lỗi gửi đăng ký ca:", e);
       }
-
+addAuditLog('Đăng ký ca làm', `Tuần ${getWeekKey(currentWeekOffset)}`);
       alert('Đã nộp phiếu đăng ký ca thành công!');
       loadStaffCurrentSelection();
       if (btn) btn.disabled = false;
@@ -4854,6 +4854,7 @@
       await saveCurrentRoster(newRoster);
       renderRosterGridTable();
       renderSalaryTable();
+      addAuditLog('Chia lịch tự động', `Tuần ${getWeekKey(currentWeekOffset)}`);
       alert('Đã chia lịch tuần thành công!');
     }
     function renderRosterGridTable() {
@@ -4965,6 +4966,7 @@
       if (!masterRoster[staffName]) masterRoster[staffName] = {};
       masterRoster[staffName][dayKey] = newShift;
       syncPinnedTemplateIfNeeded(staffName, dayKey, newShift);
+      addAuditLog('Chỉnh sửa lịch làm', `${staffName} (${dayKey.toUpperCase()}): ${newShift}`);
       await saveCurrentRoster(masterRoster);
       renderRosterGridTable();
       renderSalaryTable();
@@ -4978,6 +4980,7 @@
       Object.keys(userAccounts).forEach(name => {
         if (name.toLowerCase() !== 'admin') emptyRoster[name] = { t2: 'Off', t3: 'Off', t4: 'Off', t5: 'Off', t6: 'Off', t7: 'Off', cn: 'Off' };
       });
+      addAuditLog('Xóa bảng lịch làm', `Tuần ${getWeekKey(currentWeekOffset)}`);
       await saveCurrentRoster(emptyRoster);
       renderRosterGridTable();
       renderSalaryTable();
@@ -6090,6 +6093,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ actor: currentUser.name, weekLabel })
         });
+        addAuditLog('Thông báo lịch làm', weekLabel);
         alert('Đã gửi thông báo lịch làm mới đến nhân viên!');
       } catch (e) {
         alert('Lỗi gửi thông báo!');
@@ -6315,6 +6319,7 @@
         }
         await syncDataFromServer();
         renderMyProfileTab();
+        addAuditLog('Cập nhật hồ sơ cá nhân', 'Đã lưu thông tin & ngân hàng');
         alert('Đã lưu thông tin cá nhân thành công!');
       } catch (e) {
         alert('Lỗi kết nối máy chủ khi lưu hồ sơ!');
