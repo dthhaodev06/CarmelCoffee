@@ -7592,7 +7592,7 @@
       renderPosMenu();
     }
 
-    function let pendingQrOrderRecord = null;
+    let pendingQrOrderRecord = null;
 
     function getPosQrConfig() {
       return JSON.parse(localStorage.getItem('carmel_pos_qr_config')) || {
