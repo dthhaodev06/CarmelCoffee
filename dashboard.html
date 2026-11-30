@@ -2620,15 +2620,16 @@
         transform: rotate(360deg)
       }
     }
+
     /* --- DECOR THANH CÔNG CỤ BẢNG CHẤM CÔNG GỌN ĐẸP --- */
-    #tab-salary .data-card-header > div {
+    #tab-salary .data-card-header>div {
       display: flex !important;
       flex-wrap: wrap !important;
       align-items: center !important;
       gap: 10px !important;
     }
 
-    #tab-salary .data-card-header > div > div {
+    #tab-salary .data-card-header>div>div {
       display: inline-flex !important;
       align-items: center !important;
       gap: 8px !important;
@@ -2688,11 +2689,11 @@
         gap: 12px !important;
       }
 
-      #tab-salary .data-card-header > div {
+      #tab-salary .data-card-header>div {
         width: 100% !important;
       }
 
-      #tab-salary .data-card-header > div > div {
+      #tab-salary .data-card-header>div>div {
         width: 100% !important;
         justify-content: space-between !important;
       }
@@ -2702,6 +2703,7 @@
         height: 44px !important;
       }
     }
+
     /* --- LÀM ĐẸP CỘT CHI TIẾT CA ĐĂNG KÝ --- */
     #managerRegStatusCard .custom-table td:nth-child(5) {
       font-size: 12.5px !important;
@@ -3981,7 +3983,7 @@
         if (data.shiftRequests) localStorage.setItem('carmel_shift_requests', JSON.stringify(data.shiftRequests));
         if (data.carmel_pinned_staff) localStorage.setItem('carmel_pinned_staff', JSON.stringify(data.carmel_pinned_staff));
         if (data.carmel_custom_shift_codes) localStorage.setItem('carmel_custom_shift_codes', JSON.stringify(data.carmel_custom_shift_codes));
-
+        if (data.carmel_audit_logs) localStorage.setItem('carmel_audit_logs', JSON.stringify(data.carmel_audit_logs));
         const serverInv = data.inventory && data.inventory.length > 0 ? data.inventory : null;
         if (serverInv) {
           inventory = normalizeInventoryItems(serverInv);
@@ -5881,29 +5883,75 @@
         tbody.appendChild(tr);
       });
     }
-    async function loadAuditLogs() {
-      try {
-        const res = await apiFetch('/api/logs');
-        const logs = await res.json();
-        const tbody = document.getElementById('logsTableBody');
-        if (!tbody) return;
-        tbody.innerHTML = '';
-        if (!logs || logs.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; color: #94a3b8;">Chưa có hoạt động nào.</td></tr>`;
-          return;
-        }
-        logs.forEach((item, index) => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td style="text-align:center;">${index + 1}</td><td>${escapeHtml(item.time)}</td>
-            <td><strong>${escapeHtml(item.actor)}</strong></td><td>${escapeHtml(item.action)}</td>
-            <td>${escapeHtml(item.detail)}</td>
-          `;
-          tbody.appendChild(tr);
-        });
-      } catch (e) { console.error("Lỗi tải logs:", e); }
+    // Ghi nhận nhật ký hoạt động mới & đồng bộ lên server
+    function addAuditLog(action, detail = '') {
+      const logs = JSON.parse(localStorage.getItem('carmel_audit_logs')) || [];
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} - ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+      const actor = (currentUser && currentUser.name) ? currentUser.name : 'Hệ thống';
+
+      logs.unshift({
+        id: Date.now(),
+        time: timeStr,
+        actor: actor,
+        action: action,
+        detail: detail
+      });
+
+      if (logs.length > 200) logs.length = 200;
+      localStorage.setItem('carmel_audit_logs', JSON.stringify(logs));
+
+      if (typeof pushDataToServer === 'function') {
+        pushDataToServer({ carmel_audit_logs: logs });
+      }
+      if (document.getElementById('tab-logs')?.style.display !== 'none') {
+        loadAuditLogs();
+      }
     }
 
+    async function loadAuditLogs() {
+      const tbody = document.getElementById('logsTableBody');
+      if (!tbody) return;
+
+      let serverLogs = [];
+      try {
+        const res = await apiFetch('/api/logs');
+        if (res.ok) {
+          const parsed = await res.json();
+          if (Array.isArray(parsed)) serverLogs = parsed;
+        }
+      } catch (e) { }
+
+      const localLogs = JSON.parse(localStorage.getItem('carmel_audit_logs')) || [];
+
+      // Gộp log từ server và local, loại trùng theo thời gian + hành động
+      const mergedMap = new Map();
+      [...serverLogs, ...localLogs].forEach(item => {
+        if (!item) return;
+        const key = `${item.time}|${item.actor}|${item.action}|${item.detail}`;
+        if (!mergedMap.has(key)) mergedMap.set(key, item);
+      });
+
+      const logs = Array.from(mergedMap.values());
+
+      if (logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; color: #94a3b8;">Chưa có hoạt động nào.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = '';
+      logs.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="text-align: center;"><strong>${index + 1}</strong></td>
+          <td style="white-space: nowrap; color: #475569;">${escapeHtml(item.time || '')}</td>
+          <td><strong>${escapeHtml(item.actor || '')}</strong></td>
+          <td><span style="padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; background: #e0f2fe; color: #0369a1;">${escapeHtml(item.action || '')}</span></td>
+          <td>${escapeHtml(item.detail || '')}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
     let PUBLIC_VAPID_KEY = '';
 
     async function loadPublicVapidKey() {
