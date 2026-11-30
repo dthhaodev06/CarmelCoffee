@@ -2724,6 +2724,32 @@
       margin-right: 5px;
       letter-spacing: -0.1px;
     }
+    /* --- CHẶN SAFARI PHÓNG TO CHỮ & ĐỒNG BỘ FONT BẢNG TÌNH TRẠNG ĐĂNG KÝ CA --- */
+    html {
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+
+    #managerRegStatusCard .custom-table td,
+    #managerRegStatusCard .custom-table td span {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 12.5px !important;
+      line-height: 1.4 !important;
+    }
+
+    .reg-shift-pill {
+      display: inline-flex !important;
+      align-items: center !important;
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #1e293b !important;
+      padding: 3px 8px !important;
+      border-radius: 6px !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      margin-right: 5px !important;
+    }s
+    
   </style>
   <script>
     (function () {
