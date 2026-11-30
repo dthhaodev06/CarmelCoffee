@@ -173,7 +173,7 @@ app.get('/api/data', requireAuth, (req, res) => {
 app.post('/api/save-data', requireAuth, (req, res) => {
   const incomingData = req.body;
   const data = readData();
-  const managerOnlyKeys = ['users', 'carmel_full_users', 'carmel_staff_rates', 'masterRoster', 'carmel_master_roster', 'carmel_rosters_by_week', 'revenue', 'carmel_revenue_records', 'expenses', 'carmel_expense_records','carmel_pinned_staff', 'carmel_custom_shift_codes'];
+  const managerOnlyKeys = ['users', 'carmel_full_users', 'carmel_staff_rates', 'masterRoster', 'carmel_master_roster', 'carmel_rosters_by_week', 'revenue', 'carmel_revenue_records', 'expenses', 'carmel_expense_records','carmel_pinned_staff', 'carmel_custom_shift_codes','carmel_pos_qr_config'];
   if (req.auth.role !== 'manager') {
     const attemptedManagerWrite = managerOnlyKeys.some(key => Object.prototype.hasOwnProperty.call(incomingData, key));
     if (attemptedManagerWrite) return res.status(403).json({ success: false, message: 'Chỉ Quản lý mới được cập nhật dữ liệu này!' });
