@@ -4626,17 +4626,9 @@
           if (val && val !== 'Off') {
             dailyShiftCount[name][d.key] += 1;
             currentWeekShiftCount[name] += 1;
-            // Nếu mã bắt đầu bằng A, B hoặc C (vd: A, A2, B...) thì trừ đi 1 suất của ca đó
-            ['A', 'B', 'C'].forEach(sKey => {
-              const regex = new RegExp(`(?:^|[^A-Za-z])${sKey}(?:[0-9]|\\(|$|[^A-Za-z])`, 'i');
-              if (regex.test(val) && slotCapacity[d.key][sKey] > 0) {
-                slotCapacity[d.key][sKey] -= 1;
-              }
-            });
           }
         });
       });
-
       // Chỉ xếp tự động cho nhóm nhân viên KHÔNG bị ghim cố định
       const rotatingStaffs = allStaffs.filter(name => !pinnedMap[name]);
 
