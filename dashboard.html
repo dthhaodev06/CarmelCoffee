@@ -3049,7 +3049,7 @@
       cursor: pointer;
     }
 
-.pos-cart-items {
+    .pos-cart-items {
       flex: 1 1 auto !important;
       overflow-y: auto !important;
       -webkit-overflow-scrolling: touch !important;
@@ -3105,6 +3105,7 @@
     .pos-cart-row.swiped-open {
       transform: translateX(-84px) !important;
     }
+
     .pos-qty-controls {
       display: inline-flex;
       align-items: center;
@@ -7555,30 +7556,77 @@
     }
     let posCartSwipeStartX = 0;
     let posCartSwipeStartY = 0;
-    let posCartSwipeTargetId = null;
+    let posCartSwipeCurrentX = 0;
+    let posCartSwipeActiveEl = null;
+    let posCartSwipeDirection = null;
     let posCartOpenSwipeId = null;
 
-    function startPosCartSwipe(event, cartId) {
+    function closeAllPosSwipes(exceptEl = null) {
+      document.querySelectorAll('.pos-cart-row.swiped-open').forEach(el => {
+        if (el !== exceptEl) {
+          el.classList.remove('swiped-open');
+          el.style.transform = '';
+        }
+      });
+      if (!exceptEl) posCartOpenSwipeId = null;
+    }
+
+    function startPosCartSwipe(event, cartId, rowEl) {
       const point = event.touches ? event.touches[0] : event;
       posCartSwipeStartX = point.clientX;
       posCartSwipeStartY = point.clientY;
-      posCartSwipeTargetId = cartId;
+      posCartSwipeCurrentX = 0;
+      posCartSwipeActiveEl = rowEl;
+      posCartSwipeDirection = null;
+
+      closeAllPosSwipes(rowEl);
+      rowEl.style.transition = 'none';
     }
 
-    function endPosCartSwipe(event, cartId) {
-      if (posCartSwipeTargetId !== cartId) return;
-
-      const point = event.changedTouches ? event.changedTouches[0] : event;
+    function movePosCartSwipe(event, cartId) {
+      if (!posCartSwipeActiveEl) return;
+      const point = event.touches ? event.touches[0] : event;
       const deltaX = point.clientX - posCartSwipeStartX;
       const deltaY = point.clientY - posCartSwipeStartY;
 
-      // Vuốt ngang đủ xa mới mở nút Xóa
-      if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
-        posCartOpenSwipeId = deltaX < 0 ? cartId : null;
-        renderPosCart();
+      if (!posCartSwipeDirection) {
+        if (Math.abs(deltaX) < 6 && Math.abs(deltaY) < 6) return;
+        posCartSwipeDirection = Math.abs(deltaX) > Math.abs(deltaY) ? 'horizontal' : 'vertical';
       }
 
-      posCartSwipeTargetId = null;
+      if (posCartSwipeDirection === 'vertical') return;
+      if (event.cancelable) event.preventDefault();
+
+      const baseOffset = posCartOpenSwipeId === cartId ? -84 : 0;
+      let nextX = baseOffset + deltaX;
+      if (nextX > 0) nextX = nextX * 0.2;
+      if (nextX < -105) nextX = -105 + (nextX + 105) * 0.25;
+
+      posCartSwipeCurrentX = nextX;
+      posCartSwipeActiveEl.style.transform = `translate3d(${nextX}px, 0, 0)`;
+    }
+
+    function endPosCartSwipe(event, cartId) {
+      if (!posCartSwipeActiveEl) return;
+      const rowEl = posCartSwipeActiveEl;
+      posCartSwipeActiveEl = null;
+
+      rowEl.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)';
+
+      if (posCartSwipeDirection !== 'horizontal') {
+        rowEl.style.transform = posCartOpenSwipeId === cartId ? 'translate3d(-84px, 0, 0)' : '';
+        return;
+      }
+
+      if (posCartSwipeCurrentX <= -42) {
+        rowEl.classList.add('swiped-open');
+        rowEl.style.transform = 'translate3d(-84px, 0, 0)';
+        posCartOpenSwipeId = cartId;
+      } else {
+        rowEl.classList.remove('swiped-open');
+        rowEl.style.transform = '';
+        if (posCartOpenSwipeId === cartId) posCartOpenSwipeId = null;
+      }
     }
 
     function deletePosCartItem(cartId) {
@@ -7586,7 +7634,6 @@
       posCartOpenSwipeId = null;
       renderPosCart();
     }
-
 
     function updatePosCartQty(cartId, delta) {
       const idx = posCart.findIndex(c => c.cartId === cartId);
@@ -7644,14 +7691,13 @@
     aria-label="Xóa món khỏi bill"
   >Xóa</button>
 
-  <div
+<div
     class="pos-cart-row ${posCartOpenSwipeId === entry.cartId ? 'swiped-open' : ''}"
-    ontouchstart="startPosCartSwipe(event, ${entry.cartId})"
+    ontouchstart="startPosCartSwipe(event, ${entry.cartId}, this)"
+    ontouchmove="movePosCartSwipe(event, ${entry.cartId})"
     ontouchend="endPosCartSwipe(event, ${entry.cartId})"
-    onmousedown="startPosCartSwipe(event, ${entry.cartId})"
-    onmouseup="endPosCartSwipe(event, ${entry.cartId})"
-  >
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+    ontouchcancel="endPosCartSwipe(event, ${entry.cartId})"
+  >    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
       <strong style="font-size: 13.5px; color: #0f172a;">${escapeHtml(menuObj.name)}</strong>
       <strong style="font-size: 13.5px; color: #16a34a;">${subTotal.toLocaleString('vi-VN')}đ</strong>
     </div>
