@@ -3049,55 +3049,62 @@
       cursor: pointer;
     }
 
-    .pos-cart-items {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 140px;
-    }
-
-    .pos-cart-row {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 11px;
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+.pos-cart-items {
+      flex: 1 1 auto !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      min-height: 150px !important;
+      padding-right: 2px !important;
     }
 
     .pos-cart-swipe {
-      position: relative;
-      overflow: hidden;
-      border-radius: 11px;
-      touch-action: pan-y;
+      position: relative !important;
+      flex-shrink: 0 !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      border-radius: 12px !important;
+      touch-action: pan-y !important;
     }
 
     .pos-cart-delete-btn {
-      position: absolute;
-      inset: 0 0 0 auto;
-      width: 84px;
-      border: 0;
-      border-radius: 0 11px 11px 0;
-      background: #dc2626;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
+      position: absolute !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 84px !important;
+      border: none !important;
+      border-radius: 0 12px 12px 0 !important;
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer !important;
+      z-index: 0 !important;
     }
 
     .pos-cart-row {
-      position: relative;
-      z-index: 1;
-      transition: transform 180ms ease;
+      position: relative !important;
+      z-index: 1 !important;
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 12px !important;
+      padding: 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 9px !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      will-change: transform;
     }
 
     .pos-cart-row.swiped-open {
-      transform: translateX(-84px);
+      transform: translateX(-84px) !important;
     }
-
     .pos-qty-controls {
       display: inline-flex;
       align-items: center;
