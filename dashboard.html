@@ -3068,6 +3068,36 @@
       gap: 6px;
     }
 
+    .pos-cart-swipe {
+      position: relative;
+      overflow: hidden;
+      border-radius: 11px;
+      touch-action: pan-y;
+    }
+
+    .pos-cart-delete-btn {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 84px;
+      border: 0;
+      border-radius: 0 11px 11px 0;
+      background: #dc2626;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pos-cart-row {
+      position: relative;
+      z-index: 1;
+      transition: transform 180ms ease;
+    }
+
+    .pos-cart-row.swiped-open {
+      transform: translateX(-84px);
+    }
+
     .pos-qty-controls {
       display: inline-flex;
       align-items: center;
@@ -7516,6 +7546,40 @@
       }
       renderPosCart();
     }
+    let posCartSwipeStartX = 0;
+    let posCartSwipeStartY = 0;
+    let posCartSwipeTargetId = null;
+    let posCartOpenSwipeId = null;
+
+    function startPosCartSwipe(event, cartId) {
+      const point = event.touches ? event.touches[0] : event;
+      posCartSwipeStartX = point.clientX;
+      posCartSwipeStartY = point.clientY;
+      posCartSwipeTargetId = cartId;
+    }
+
+    function endPosCartSwipe(event, cartId) {
+      if (posCartSwipeTargetId !== cartId) return;
+
+      const point = event.changedTouches ? event.changedTouches[0] : event;
+      const deltaX = point.clientX - posCartSwipeStartX;
+      const deltaY = point.clientY - posCartSwipeStartY;
+
+      // Vuốt ngang đủ xa mới mở nút Xóa
+      if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        posCartOpenSwipeId = deltaX < 0 ? cartId : null;
+        renderPosCart();
+      }
+
+      posCartSwipeTargetId = null;
+    }
+
+    function deletePosCartItem(cartId) {
+      posCart = posCart.filter(item => item.cartId !== cartId);
+      posCartOpenSwipeId = null;
+      renderPosCart();
+    }
+
 
     function updatePosCartQty(cartId, delta) {
       const idx = posCart.findIndex(c => c.cartId === cartId);
@@ -7565,22 +7629,38 @@
           `).join('');
 
           return `
-            <div class="pos-cart-row">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <strong style="font-size: 13.5px; color: #0f172a;">${escapeHtml(menuObj.name)}</strong>
-                <strong style="font-size: 13.5px; color: #16a34a;">${subTotal.toLocaleString('vi-VN')}đ</strong>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div class="pos-qty-controls">
-                  <button type="button" class="pos-qty-btn" onclick="updatePosCartQty(${entry.cartId}, -1)">-</button>
-                  <strong style="font-size: 13px; min-width: 18px; text-align: center;">${entry.qty}</strong>
-                  <button type="button" class="pos-qty-btn" onclick="updatePosCartQty(${entry.cartId}, 1)">+</button>
-                </div>
-                <span style="font-size: 11.5px; color: #64748b;">${unitPrice.toLocaleString('vi-VN')}đ/ly</span>
-              </div>
-              <div class="pos-quick-tags">${tagsHtml}</div>
-            </div>
-          `;
+<div class="pos-cart-swipe">
+  <button
+    type="button"
+    class="pos-cart-delete-btn"
+    onclick="deletePosCartItem(${entry.cartId})"
+    aria-label="Xóa món khỏi bill"
+  >Xóa</button>
+
+  <div
+    class="pos-cart-row ${posCartOpenSwipeId === entry.cartId ? 'swiped-open' : ''}"
+    ontouchstart="startPosCartSwipe(event, ${entry.cartId})"
+    ontouchend="endPosCartSwipe(event, ${entry.cartId})"
+    onmousedown="startPosCartSwipe(event, ${entry.cartId})"
+    onmouseup="endPosCartSwipe(event, ${entry.cartId})"
+  >
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+      <strong style="font-size: 13.5px; color: #0f172a;">${escapeHtml(menuObj.name)}</strong>
+      <strong style="font-size: 13.5px; color: #16a34a;">${subTotal.toLocaleString('vi-VN')}đ</strong>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div class="pos-qty-controls">
+        <button type="button" class="pos-qty-btn" onclick="updatePosCartQty(${entry.cartId}, -1)">-</button>
+        <strong style="font-size: 13px; min-width: 18px; text-align: center;">${entry.qty}</strong>
+        <button type="button" class="pos-qty-btn" onclick="updatePosCartQty(${entry.cartId}, 1)">+</button>
+      </div>
+      <span style="font-size: 11.5px; color: #64748b;">${unitPrice.toLocaleString('vi-VN')}đ/ly</span>
+    </div>
+
+    <div class="pos-quick-tags">${tagsHtml}</div>
+  </div>
+</div>          `;
         }).join('');
       }
 
