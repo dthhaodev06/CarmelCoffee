@@ -343,7 +343,7 @@ app.post('/api/users/change-password', requireAuth, (req, res) => {
 });
 
 app.delete('/api/users/:name', requireAuth, requireManager, (req, res) => {
-  const staffName = req.params.name;
+  const staffName = decodeURIComponent(req.params.name || '').trim();
   const actor = req.query.actor || 'Admin';
   const data = readData();
 
@@ -351,11 +351,15 @@ app.delete('/api/users/:name', requireAuth, requireManager, (req, res) => {
     return res.status(400).json({ success: false, message: 'Không thể xóa tài khoản Admin máy chủ!' });
   }
 
-  if (data.users[staffName]) {
-    delete data.users[staffName];
-    delete data.carmel_full_users[staffName];
-    delete data.carmel_staff_rates[staffName];
-    delete data.carmel_user_accounts[staffName];
+  const existsInUsers = data.users && Object.prototype.hasOwnProperty.call(data.users, staffName);
+  const existsInFull = data.carmel_full_users && Object.prototype.hasOwnProperty.call(data.carmel_full_users, staffName);
+
+  if (existsInUsers || existsInFull) {
+    if (data.users) delete data.users[staffName];
+    if (data.carmel_full_users) delete data.carmel_full_users[staffName];
+    if (data.carmel_staff_rates) delete data.carmel_staff_rates[staffName];
+    if (data.carmel_user_accounts) delete data.carmel_user_accounts[staffName];
+    if (data.carmel_pinned_staff) delete data.carmel_pinned_staff[staffName];
     if (data.masterRoster) delete data.masterRoster[staffName];
     if (data.carmel_master_roster) delete data.carmel_master_roster[staffName];
     if (data.registrations) delete data.registrations[staffName];
@@ -368,7 +372,6 @@ app.delete('/api/users/:name', requireAuth, requireManager, (req, res) => {
 
   res.status(404).json({ success: false, message: 'Không tìm thấy tài khoản!' });
 });
-
 app.post('/api/shifts/clear-roster', requireAuth, requireManager, (req, res) => {
   const data = readData();
   const emptyRoster = {};

@@ -5218,17 +5218,25 @@
       });
     }
 
-    async function deleteAccountByAdmin(staffName) {
+async function deleteAccountByAdmin(staffName) {
       if (currentUser.role !== 'manager') return;
-      if (confirm(`Bạn có chắc muốn xóa tài khoản "${staffName}" không?`)) {
-        try {
-          const res = await apiFetch(`/api/users/${encodeURIComponent(staffName)}?actor=${encodeURIComponent(currentUser.name)}`, { method: 'DELETE' });
-          const result = await res.json();
-          if (result.success) { alert(`Đã xóa tài khoản!`); await syncDataFromServer(); }
-        } catch (e) { alert('Lỗi kết nối máy chủ!'); }
+      if (!confirm(`Bạn có chắc muốn xóa tài khoản "${staffName}" không?`)) return;
+
+      try {
+        const res = await apiFetch(`/api/users/${encodeURIComponent(staffName)}?actor=${encodeURIComponent(currentUser.name)}`, {
+          method: 'DELETE'
+        });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success) {
+          alert(`Đã xóa tài khoản "${staffName}"!`);
+          await syncDataFromServer();
+        } else {
+          alert('❌ ' + (result.message || `Không thể xóa (Mã lỗi ${res.status})`));
+        }
+      } catch (e) {
+        alert('Lỗi kết nối máy chủ!');
       }
     }
-
     function handleSearch(keyword) {
       currentKeyword = keyword.trim().toLowerCase();
       renderTable();
