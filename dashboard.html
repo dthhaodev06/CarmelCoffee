@@ -3511,7 +3511,100 @@
       font-size: 15.5px !important;
       border-radius: 13px !important;
     }
-    
+    /* CSS khung Tìm kiếm & Bộ lọc NVL giống mẫu */
+    #tab-nvl .filter-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    #tab-nvl .filter-card .filter-group {
+      width: 100%;
+      margin: 0;
+    }
+
+    #tab-nvl .filter-card .filter-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    #tab-nvl #searchInput {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      font-size: 14.5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+
+    /* Thanh chuyển đổi Tất cả / Sắp hết chia đều 2 nửa */
+    #tab-nvl .filter-card .filter-group > div {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      background: #f8fafc !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 10px !important;
+      padding: 3px !important;
+      gap: 4px !important;
+      box-sizing: border-box;
+    }
+
+    #tab-nvl #btnFilterInvAll,
+    #tab-nvl #btnFilterInvLow {
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 14px !important;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    /* Hàng 2 nút + Thêm NVL | Chốt Tồn Đầu Ngày và nút Đặt Lại Mặc Định bên dưới */
+    #tab-nvl .filter-card > div:last-child {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px !important;
+      width: 100%;
+    }
+
+    #tab-nvl #btnAddNewNvl,
+    #tab-nvl #btnRolloverInventory {
+      width: 100%;
+      height: 42px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    #tab-nvl #btnResetInventory {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 42px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      justify-content: center;
+      margin: 0;
+    }
   </style>
   <script>
     (function () {
