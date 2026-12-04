@@ -7779,23 +7779,35 @@ async function deleteAccountByAdmin(staffName) {
       alert('Đã lưu thông tin tài khoản VietQR thành công!');
     }
 
-    function finalizeSavePosOrder(orderRecord) {
-      const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
-      orders.push(orderRecord);
-      localStorage.setItem('carmel_pos_orders', JSON.stringify(orders));
-
-      if (typeof pushDataToServer === 'function') {
-        pushDataToServer({ carmel_pos_orders: orders });
-      }
-      if (typeof addAuditLog === 'function') {
-        addAuditLog('Bấm bill bán hàng', `${orderRecord.orderType} • ${orderRecord.totalAmount.toLocaleString('vi-VN')}đ (${orderRecord.paymentMethod})`);
-      }
+    async function finalizeSavePosOrder(orderRecord) {
+      // 1. Lưu tạm vào localStorage ngay để phản hồi tức thì
+      const localOrders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+      localOrders.push(orderRecord);
+      localStorage.setItem('carmel_pos_orders', JSON.stringify(localOrders));
 
       clearPosCart();
       toggleMobilePosCart(false);
+
+      // 2. Gửi riêng đơn này lên server để nối vào danh sách chung (không ghi đè đơn máy khác)
+      isSavingData = true;
+      try {
+        const res = await apiFetch('/api/pos/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order: orderRecord })
+        });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success && Array.isArray(result.orders)) {
+          localStorage.setItem('carmel_pos_orders', JSON.stringify(result.orders));
+        }
+      } catch (e) {
+        console.warn('Lỗi đồng bộ đơn hàng lên server:', e);
+      } finally {
+        isSavingData = false;
+      }
+
       alert(`Đã chốt bill ${orderRecord.totalAmount.toLocaleString('vi-VN')}đ (${orderRecord.paymentMethod})!`);
     }
-
     function checkoutPosOrder() {
       if (posCart.length === 0) {
         alert('Bill đang trống, vui lòng chọn món trước khi chốt!');
@@ -7963,13 +7975,17 @@ async function deleteAccountByAdmin(staffName) {
       renderRevenueTable();
     }
 
-    function resetCurrentPosSession() {
+    async function resetCurrentPosSession() {
       if (!confirm('Xác nhận đã chốt sổ ca này và làm trống danh sách đơn để bắt đầu ca mới?')) return;
-      localStorage.setItem('carmel_pos_orders', JSON.stringify([]));
-      if (typeof pushDataToServer === 'function') pushDataToServer({ carmel_pos_orders: [] });
-      openPosShiftReportModal();
+      isSavingData = true;
+      try {
+        localStorage.setItem('carmel_pos_orders', JSON.stringify([]));
+        await apiFetch('/api/pos/orders/reset', { method: 'POST' });
+        openPosShiftReportModal();
+      } finally {
+        isSavingData = false;
+      }
     }
-
     // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
     updateCurrentWeekDates();
     updateUserInfoUI();

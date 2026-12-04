@@ -570,6 +570,65 @@ app.post('/api/shifts/publish-roster', requireAuth, requireManager, async (req, 
 
   res.json({ success: true });
 });
+// API Bấm Bill: Thêm 1 đơn mới vào danh sách (chống ghi đè khi nhiều máy cùng bán)
+app.post('/api/pos/orders', requireAuth, (req, res) => {
+  const newOrder = req.body.order;
+  if (!newOrder || !newOrder.id) {
+    return res.status(400).json({ success: false, message: 'Dữ liệu đơn hàng không hợp lệ!' });
+  }
+
+  const data = readData();
+  if (!Array.isArray(data.carmel_pos_orders)) {
+    data.carmel_pos_orders = [];
+  }
+
+  // Chống trùng lặp nếu mạng lag gửi 2 lần cùng 1 đơn
+  const isDuplicate = data.carmel_pos_orders.some(o => o.id === newOrder.id);
+  if (!isDuplicate) {
+    data.carmel_pos_orders.push(newOrder);
+    logActivity(
+      data,
+      newOrder.staff || req.auth.name,
+      'Bấm bill bán hàng',
+      `${newOrder.orderType} • ${(newOrder.totalAmount || 0).toLocaleString('vi-VN')}đ (${newOrder.paymentMethod})`
+    );
+    writeData(data);
+  }
+
+  res.json({ success: true, orders: data.carmel_pos_orders });
+});
+
+// API Xóa 1 đơn bấm nhầm theo ID
+app.delete('/api/pos/orders/:id', requireAuth, (req, res) => {
+  const orderId = Number(req.params.id);
+  const data = readData();
+  if (!Array.isArray(data.carmel_pos_orders)) data.carmel_pos_orders = [];
+
+  const target = data.carmel_pos_orders.find(o => o.id === orderId);
+  if (!target) {
+    return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng!' });
+  }
+
+  data.carmel_pos_orders = data.carmel_pos_orders.filter(o => o.id !== orderId);
+  logActivity(
+    data,
+    req.auth.name,
+    'Xóa bill bấm nhầm',
+    `Đơn ${target.time || ''} • ${(target.totalAmount || 0).toLocaleString('vi-VN')}đ (${target.paymentMethod})`
+  );
+  writeData(data);
+
+  res.json({ success: true, orders: data.carmel_pos_orders });
+});
+
+// API Chốt sổ & Làm trống ca mới
+app.post('/api/pos/orders/reset', requireAuth, (req, res) => {
+  const data = readData();
+  data.carmel_pos_orders = [];
+  logActivity(data, req.auth.name, 'Chốt ca bán hàng', 'Đã chốt sổ và làm trống danh sách đơn ca mới');
+  writeData(data);
+  res.json({ success: true, orders: [] });
+});
 
 // 11. Doanh thu
 app.post('/api/revenue', requireAuth, requireManager, (req, res) => {
