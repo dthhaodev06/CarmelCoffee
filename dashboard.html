@@ -3814,36 +3814,53 @@
       <!-- TAB 1: NVL -->
       <section id="tab-nvl">
         <div class="filter-card">
-          <div class="filter-group">
-            <label>Chi nhánh:</label>
-            <select>
-              <option>Carmel Coffee - Cơ sở chính</option>
-              <option>Carmel Coffee - Cơ sở 2</option>
-            </select>
-          </div>
-          <div class="filter-group" style="flex: 1; min-width: 220px;">
+          <div class="filter-group" style="flex: 1; min-width: 200px;">
             <label for="searchInput">Tìm kiếm NVL:</label>
-            <input type="text" id="searchInput" placeholder="Nhập tên NVL..." oninput="handleSearch(this.value)">
+            <input type="text" id="searchInput" placeholder="Nhập tên nguyên vật liệu..."
+              oninput="handleSearch(this.value)">
           </div>
-          <button class="btn-action btn-reset" id="btnResetInventory" style="display: none;"
-            onclick="resetDefaultData()">Đặt Lại Mặc Định</button>
+
+          <div class="filter-group">
+            <label>Lọc tình trạng:</label>
+            <div
+              style="display: inline-flex; background: #f1f5f9; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; gap: 4px;">
+              <button type="button" id="btnFilterInvAll" class="btn-action"
+                style="padding: 5px 12px; font-size: 12.5px; background: #2563eb; color: #fff;"
+                onclick="setInventoryFilter('all')">Tất cả</button>
+              <button type="button" id="btnFilterInvLow" class="btn-action"
+                style="padding: 5px 12px; font-size: 12.5px; background: transparent; color: #475569;"
+                onclick="setInventoryFilter('low')">Sắp hết (<span id="invLowCountBadge">0</span>)</button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end;">
+            <button type="button" class="btn-action btn-success" id="btnAddNewNvl" onclick="openAddNvlModal()">+ Thêm
+              NVL</button>
+            <button type="button" class="btn-action" id="btnRolloverInventory" style="background: #0f766e;"
+              onclick="rolloverInventoryDay()">Chốt Tồn Đầu Ngày</button>
+            <button type="button" class="btn-action btn-reset" id="btnResetInventory" style="display: none;"
+              onclick="resetDefaultData()">Đặt Lại Mặc Định</button>
+          </div>
         </div>
+
         <div class="data-card">
           <div class="data-card-header">
             <h3>Bảng Nhập - Xuất - Tồn Kho</h3>
-            <span style="font-size: 13px; color: #16a34a; font-weight: 500;">Tự động lưu dữ liệu</span>
+            <span style="font-size: 12.5px; color: #16a34a; font-weight: 600;">Bấm + Nhập / - Lấy để cộng dồn theo
+              lượt</span>
           </div>
           <div style="overflow-x: auto;">
             <table class="custom-table">
               <thead>
                 <tr>
-                  <th>STT</th>
+                  <th style="width: 45px;">STT</th>
                   <th>Tên Nguyên Vật Liệu</th>
-                  <th>Đơn Vị Tính</th>
-                  <th>Số Lượng Nhập Vào (+)</th>
-                  <th>Số Lượng Lấy Ra (-)</th>
-                  <th>Tồn Kho</th>
+                  <th>ĐVT</th>
+                  <th style="text-align: center;">Nhập Vào (+)</th>
+                  <th style="text-align: center;">Lấy Ra (-)</th>
+                  <th style="text-align: center;">Tồn Kho</th>
                   <th>Tình Trạng</th>
+                  <th style="text-align: center;">Thao Tác Nhanh</th>
                 </tr>
               </thead>
               <tbody id="inventoryTableBody"></tbody>
@@ -3851,7 +3868,6 @@
           </div>
         </div>
       </section>
-
       <!-- TAB 2: ĐĂNG KÝ CA -->
       <section id="tab-shift" style="display: none;">
         <div class="shift-legend">
@@ -4735,6 +4751,34 @@
       </div>
     </div>
   </div>
+  <!-- MODAL THÊM NGUYÊN VẬT LIỆU MỚI -->
+  <div class="custom-modal" id="addNvlModal">
+    <div class="modal-box" style="max-width: 400px;">
+      <h3 style="font-size: 16.5px; color: #0f172a; margin-bottom: 12px;">Thêm Nguyên Vật Liệu Mới</h3>
+      <div class="filter-group" style="margin-bottom: 10px;">
+        <label>Tên nguyên vật liệu:</label>
+        <input type="text" id="newNvlNameInput" placeholder="Vd: Syrup Bạc Hà, Ly 500ml...">
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+        <div class="filter-group">
+          <label>Đơn vị tính:</label>
+          <input type="text" id="newNvlUnitInput" placeholder="Kg, chai, bịch, lốc...">
+        </div>
+        <div class="filter-group">
+          <label>Mức báo sắp hết:</label>
+          <input type="number" id="newNvlMinStockInput" step="0.1" min="0" value="2">
+        </div>
+      </div>
+      <div class="filter-group" style="margin-bottom: 16px;">
+        <label>Số lượng tồn ban đầu:</label>
+        <input type="number" id="newNvlInitQtyInput" step="0.1" min="0" value="0">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn-action btn-reset" onclick="closeAddNvlModal()">Hủy</button>
+        <button type="button" class="btn-action btn-success" onclick="saveNewNvlItem()">Thêm Vào Kho</button>
+      </div>
+    </div>
+  </div>ƒ
   <script>
     function getLocalDateString(date = new Date()) {
       const year = date.getFullYear();
@@ -4946,7 +4990,10 @@
     function normalizeInventoryItems(items) {
       return (Array.isArray(items) ? items : []).map(item => {
         const rule = inventoryMinimumStock[item.name];
-        return rule ? { ...item, unit: rule.unit, minStock: rule.minStock } : item;
+        if (rule && item.customRule !== true) {
+          return { ...item, unit: rule.unit, minStock: rule.minStock };
+        }
+        return item;
       });
     }
 
@@ -5218,7 +5265,7 @@
       });
     }
 
-async function deleteAccountByAdmin(staffName) {
+    async function deleteAccountByAdmin(staffName) {
       if (currentUser.role !== 'manager') return;
       if (!confirm(`Bạn có chắc muốn xóa tài khoản "${staffName}" không?`)) return;
 
@@ -5237,36 +5284,205 @@ async function deleteAccountByAdmin(staffName) {
         alert('Lỗi kết nối máy chủ!');
       }
     }
+let currentInventoryFilter = 'all';
+
+    function setInventoryFilter(mode) {
+      currentInventoryFilter = mode;
+      const btnAll = document.getElementById('btnFilterInvAll');
+      const btnLow = document.getElementById('btnFilterInvLow');
+      if (btnAll && btnLow) {
+        btnAll.style.background = mode === 'all' ? '#2563eb' : 'transparent';
+        btnAll.style.color = mode === 'all' ? '#ffffff' : '#475569';
+        btnLow.style.background = mode === 'low' ? '#dc2626' : 'transparent';
+        btnLow.style.color = mode === 'low' ? '#ffffff' : '#475569';
+      }
+      renderTable();
+    }
+
     function handleSearch(keyword) {
       currentKeyword = keyword.trim().toLowerCase();
       renderTable();
+    }
+
+    function syncInventoryToBackend(logActionText = '', logDetailText = '') {
+      localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
+      renderTable();
+      pushDataToServer({ carmel_inventory: inventory });
+      apiFetch('/api/inventory', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: inventory, actor: currentUser.name })
+      }).catch(e => console.error('Lỗi cập nhật kho:', e));
+
+      if (logActionText && typeof addAuditLog === 'function') {
+        addAuditLog(logActionText, logDetailText);
+      }
     }
 
     function renderTable() {
       const tbody = document.getElementById('inventoryTableBody');
       if (!tbody) return;
       tbody.innerHTML = '';
-      const filteredList = inventory.filter(item => item.name.toLowerCase().includes(currentKeyword));
+
+      const lowCount = inventory.filter(item => {
+        const st = Math.max(0, Number(item.inQty) - Number(item.outQty));
+        const minSt = Number.isFinite(Number(item.minStock)) ? Number(item.minStock) : 3;
+        return st <= minSt;
+      }).length;
+      const lowBadge = document.getElementById('invLowCountBadge');
+      if (lowBadge) lowBadge.textContent = lowCount;
+
+      const filteredList = inventory.filter(item => {
+        const matchKw = item.name.toLowerCase().includes(currentKeyword);
+        const stock = Math.max(0, Number(item.inQty) - Number(item.outQty));
+        const minStock = Number.isFinite(Number(item.minStock)) ? Number(item.minStock) : 3;
+        const matchFilter = currentInventoryFilter === 'all' || stock <= minStock;
+        return matchKw && matchFilter;
+      });
+
       if (filteredList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 24px; color: #94a3b8;">Không tìm thấy NVL nào</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 24px; color: #94a3b8;">Không có nguyên vật liệu nào trong mục này.</td></tr>`;
         return;
       }
+
       filteredList.forEach((item, index) => {
-        const stock = Math.max(0, Number(item.inQty) - Number(item.outQty));
+        const stock = Math.round(Math.max(0, Number(item.inQty) - Number(item.outQty)) * 100) / 100;
         const minimumStock = Number.isFinite(Number(item.minStock)) ? Number(item.minStock) : 3;
         const isWarning = stock <= minimumStock;
+
         const row = document.createElement('tr');
         row.innerHTML = `
           <td>${index + 1}</td>
-          <td><strong>${escapeHtml(item.name)}</strong></td>
+          <td>
+            <strong>${escapeHtml(item.name)}</strong>
+            <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
+              Định mức báo: <span style="cursor: pointer; text-decoration: underline; color: #0284c7;" onclick="editNvlMinStock(${item.id})">${minimumStock} ${escapeHtml(item.unit)}</span>
+            </div>
+          </td>
           <td><span class="badge-unit">${escapeHtml(item.unit)}</span></td>
-          <td><input type="number" min="0" step="0.01" class="qty-input input-in" value="${item.inQty}" onchange="updateQuantity(${item.id}, 'inQty', this.value)"></td>
-          <td><input type="number" min="0" step="0.01" class="qty-input input-out" value="${item.outQty}" onchange="updateQuantity(${item.id}, 'outQty', this.value)"></td>
-          <td><span class="stock-badge ${isWarning ? 'stock-warning' : ''}">${stock}</span></td>
-          <td>${isWarning ? '<span style="color:#dc2626;font-weight:600;">Sắp hết</span>' : '<span style="color:#16a34a;font-weight:500;">Ổn định</span>'}</td>
+          <td style="text-align: center;"><input type="number" min="0" step="0.01" class="qty-input input-in" value="${item.inQty}" onchange="updateQuantity(${item.id}, 'inQty', this.value)"></td>
+          <td style="text-align: center;"><input type="number" min="0" step="0.01" class="qty-input input-out" value="${item.outQty}" onchange="updateQuantity(${item.id}, 'outQty', this.value)"></td>
+          <td style="text-align: center;"><span class="stock-badge ${isWarning ? 'stock-warning' : ''}">${stock}</span></td>
+          <td>${isWarning ? '<span style="color:#dc2626;font-weight:700;">Sắp hết</span>' : '<span style="color:#16a34a;font-weight:600;">Ổn định</span>'}</td>
+          <td style="text-align: center; white-space: nowrap;">
+            <button type="button" class="btn-action btn-success" style="padding: 5px 9px; font-size: 12px; margin-right: 4px;" onclick="quickAdjustNvl(${item.id}, 'in')" title="Nhập thêm vào kho">+ Nhập</button>
+            <button type="button" class="btn-action" style="padding: 5px 9px; font-size: 12px; background: #ea580c; margin-right: 4px;" onclick="quickAdjustNvl(${item.id}, 'out')" title="Lấy ra pha chế">- Lấy</button>
+            <button type="button" class="btn-action btn-reset" style="padding: 5px 8px; font-size: 12px; background: #dc2626;" onclick="deleteNvlItem(${item.id})" title="Xóa NVL này">Xóa</button>
+          </td>
         `;
         tbody.appendChild(row);
       });
+    }
+
+    function quickAdjustNvl(id, mode) {
+      const target = inventory.find(i => i.id === id);
+      if (!target) return;
+
+      const label = mode === 'in'
+        ? `Nhập thêm "${target.name}" (${target.unit}):`
+        : `Lấy ra "${target.name}" (${target.unit}):`;
+      const raw = prompt(label, '1');
+      if (raw === null || raw.trim() === '') return;
+
+      const delta = Number.parseFloat(raw.replace(',', '.'));
+      if (!Number.isFinite(delta) || delta <= 0) {
+        alert('Vui lòng nhập số lượng lớn hơn 0!');
+        return;
+      }
+
+      if (mode === 'in') {
+        target.inQty = Math.round((Number(target.inQty) + delta) * 100) / 100;
+        syncInventoryToBackend('Nhập kho NVL', `+${delta} ${target.unit} ${target.name}`);
+      } else {
+        target.outQty = Math.round((Number(target.outQty) + delta) * 100) / 100;
+        syncInventoryToBackend('Xuất kho NVL', `-${delta} ${target.unit} ${target.name}`);
+      }
+    }
+
+    function rolloverInventoryDay() {
+      if (!confirm('Chốt kiểm kho cuối ngày?\n\nToàn bộ số Tồn Kho hiện tại sẽ được chuyển thành số đầu ngày mới và đặt cột "Lấy Ra (-)" về 0.')) {
+        return;
+      }
+      inventory = inventory.map(item => {
+        const currentStock = Math.round(Math.max(0, Number(item.inQty) - Number(item.outQty)) * 100) / 100;
+        return {
+          ...item,
+          inQty: currentStock,
+          outQty: 0
+        };
+      });
+      syncInventoryToBackend('Chốt kiểm kho cuối ngày', 'Đã kết chuyển tồn kho sang ngày làm việc mới');
+      alert('Đã chốt tồn kho sang ngày mới thành công!');
+    }
+
+    function openAddNvlModal() {
+      document.getElementById('newNvlNameInput').value = '';
+      document.getElementById('newNvlUnitInput').value = '';
+      document.getElementById('newNvlMinStockInput').value = '2';
+      document.getElementById('newNvlInitQtyInput').value = '0';
+      document.getElementById('addNvlModal').classList.add('active');
+    }
+
+    function closeAddNvlModal() {
+      document.getElementById('addNvlModal').classList.remove('active');
+    }
+
+    function saveNewNvlItem() {
+      const name = document.getElementById('newNvlNameInput').value.trim();
+      const unit = document.getElementById('newNvlUnitInput').value.trim() || 'Kg';
+      const minStock = Number.parseFloat(document.getElementById('newNvlMinStockInput').value) || 1;
+      const initQty = Number.parseFloat(document.getElementById('newNvlInitQtyInput').value) || 0;
+
+      if (!name) {
+        alert('Vui lòng nhập tên nguyên vật liệu!');
+        return;
+      }
+      if (inventory.some(i => i.name.toLowerCase() === name.toLowerCase())) {
+        alert('Nguyên vật liệu này đã có trong danh sách!');
+        return;
+      }
+
+      const maxId = inventory.reduce((max, i) => Math.max(max, Number(i.id) || 0), 0);
+      inventory.push({
+        id: maxId + 1,
+        name,
+        unit,
+        minStock,
+        inQty: Math.max(0, initQty),
+        outQty: 0,
+        customRule: true
+      });
+
+      closeAddNvlModal();
+      syncInventoryToBackend('Thêm NVL mới', `${name} (${unit}) • Định mức báo: ${minStock}`);
+      alert(`Đã thêm "${name}" vào kho!`);
+    }
+
+    function editNvlMinStock(id) {
+      const target = inventory.find(i => i.id === id);
+      if (!target) return;
+
+      const raw = prompt(`Nhập mức tồn tối thiểu báo "Sắp hết" cho ${target.name} (${target.unit}):`, target.minStock);
+      if (raw === null || raw.trim() === '') return;
+
+      const val = Number.parseFloat(raw.replace(',', '.'));
+      if (!Number.isFinite(val) || val < 0) {
+        alert('Định mức không hợp lệ!');
+        return;
+      }
+
+      target.minStock = val;
+      target.customRule = true;
+      syncInventoryToBackend('Sửa định mức NVL', `${target.name}: báo sắp hết dưới ${val} ${target.unit}`);
+    }
+
+    function deleteNvlItem(id) {
+      const target = inventory.find(i => i.id === id);
+      if (!target) return;
+      if (!confirm(`Xóa nguyên vật liệu "${target.name}" khỏi danh sách kho?`)) return;
+
+      inventory = inventory.filter(i => i.id !== id);
+      syncInventoryToBackend('Xóa NVL khỏi kho', target.name);
     }
 
     async function updateQuantity(id, type, value) {
@@ -5274,14 +5490,7 @@ async function deleteAccountByAdmin(staffName) {
       const target = inventory.find(i => i.id === id);
       if (target) {
         target[type] = isNaN(num) || num < 0 ? 0 : num;
-        localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
-        renderTable();
-        pushDataToServer({ carmel_inventory: inventory });
-        apiFetch('/api/inventory', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: inventory, actor: currentUser.name })
-        }).catch(e => console.error("Lỗi cập nhật kho:", e));
+        syncInventoryToBackend();
       }
     }
 
@@ -5289,17 +5498,10 @@ async function deleteAccountByAdmin(staffName) {
       if (currentUser.role !== 'manager') return;
       if (confirm('Khôi phục toàn bộ 23 nguyên vật liệu chuẩn của quán về số lượng ban đầu?')) {
         inventory = JSON.parse(JSON.stringify(defaultItems));
-        localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
-        renderTable();
-        pushDataToServer({ carmel_inventory: inventory });
-        apiFetch('/api/inventory', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: inventory, actor: currentUser.name })
-        }).catch(e => console.error("Lỗi cập nhật kho:", e));
+        syncInventoryToBackend('Đặt lại kho mặc định', 'Khôi phục 23 NVL chuẩn');
       }
     }
-    function initScheduleGrid() {
+        function initScheduleGrid() {
       const grid = document.getElementById('scheduleGrid');
       grid.innerHTML = '';
       daysOfWeek.forEach(day => {
