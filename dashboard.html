@@ -14,8 +14,6 @@
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/logocarmel.jpg">
   <link rel="icon" type="image/jpeg" href="/logocarmel.jpg">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     /* --- DECOR TOÀN BỘ BẢNG DANH SÁCH TRÊN ĐIỆN THOẠI: CHỮ NẰM NGANG, KHÔNG XUỐNG DÒNG --- */
     @media (max-width: 768px) {
@@ -3647,7 +3645,7 @@
     <div class="menu-group-title">QUẢN LÝ LÀM VIỆC</div>
     <ul class="menu-list">
       <li class="menu-item" id="menu-checkin">
-        <a onclick="showTab('checkin')"><span class="menu-text">Điểm Danh GPS</span></a>
+        <a onclick="showTab('checkin')"><span class="menu-text">Điểm Danh</span></a>
       </li>
       <li class="menu-item" id="menu-shift">
         <a onclick="showTab('shift')"><span class="menu-text">Đăng Ký Ca Làm</span></a>
@@ -3707,61 +3705,90 @@
       </div>
     </header>
     <div class="content-container">
-      <!-- TAB ĐIỂM DANH GPS KHOANH VÙNG BẢN ĐỒ -->
+<!-- TAB ĐIỂM DANH CA LÀM VIỆC -->
 <section id="tab-checkin" style="display: none;">
-  <div class="data-card">
-    <div class="data-card-header">
-      <div>
-        <h3 style="margin-bottom: 4px;">Điểm Danh Ca Làm Việc (GPS)</h3>
-        <span id="gpsStatusText" style="font-size: 13px; font-weight: 600; color: #64748b;">Đang xác định vị trí của bạn...</span>
+  <!-- 1. GIAO DIỆN FORM ĐIỂM DANH CHO NHÂN VIÊN -->
+  <div id="employeeCheckinView" style="max-width: 480px; margin: 0 auto; display: none;">
+    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 6px 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); margin-bottom: 16px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Tên</span>
+        <strong id="chkStaffName" style="color: #0369a1; font-size: 15.5px; font-weight: 700;">--</strong>
       </div>
-      <button type="button" class="btn-action" style="background: #0284c7;" onclick="refreshUserGpsLocation()">Làm Mới Vị Trí</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Chức vụ</span>
+        <strong style="color: #0f172a; font-size: 15px; font-weight: 700;">Nhân viên Carmel Coffee</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Ca làm hôm nay</span>
+        <strong id="chkTodayShift" style="color: #16a34a; font-size: 15px; font-weight: 700;">--</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Ngày</span>
+        <strong id="chkTodayDate" style="color: #0f172a; font-size: 15px; font-weight: 600;">--/--/----</strong>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0;">
+        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Thời gian</span>
+        <strong id="chkLiveClock" style="color: #0f172a; font-size: 15px; font-weight: 700;">--:--</strong>
+      </div>
     </div>
 
-    <!-- Khung bản đồ Leaflet -->
-    <div id="carmelCheckinMap" style="width: 100%; height: 290px; border-radius: 12px; border: 1.5px solid #cbd5e1; z-index: 1; margin-bottom: 14px;"></div>
-
-    <!-- Nút Check-in / Check-out cho Nhân viên -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-      <button type="button" id="btnGpsCheckIn" class="btn-action btn-success" style="height: 46px; font-size: 14.5px; border-radius: 12px;" disabled onclick="submitGpsAttendance('CHECK_IN')">Check-in Vào Ca</button>
-      <button type="button" id="btnGpsCheckOut" class="btn-action" style="height: 46px; font-size: 14.5px; border-radius: 12px; background: #ea580c;" disabled onclick="submitGpsAttendance('CHECK_OUT')">Check-out Tan Ca</button>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+      <button type="button" id="btnGpsCheckIn" class="btn-action" style="height: 48px; border-radius: 12px; font-size: 14.5px; font-weight: 700; background: #0369a1;" onclick="submitGpsAttendance('CHECK_IN')">Check-in Vào Ca</button>
+      <button type="button" id="btnGpsCheckOut" class="btn-action" style="height: 48px; border-radius: 12px; font-size: 14.5px; font-weight: 700; background: #ea580c;" onclick="submitGpsAttendance('CHECK_OUT')">Check-out Tan Ca</button>
     </div>
 
-    <!-- Khung Cài đặt Tọa độ Quán (Chỉ hiện với Quản lý) -->
-    <div id="managerGpsConfigBox" style="display: none; margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed #cbd5e1;">
-      <div style="font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 10px;">Cấu Hình Vùng Điểm Danh Quán (Quản Lý)</div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;">
-        <div class="filter-group" style="flex: 1; min-width: 140px;">
-          <label>Bán kính cho phép (mét):</label>
-          <input type="number" id="shopRadiusInput" value="50" min="15" max="300" onchange="previewShopRadius()">
-        </div>
-        <button type="button" class="btn-action" style="height: 40px; background: #241811; color: #fde68a;" onclick="setShopLocationToCurrentGps()">Lấy Vị Trí Hiện Tại Làm Quán</button>
+    <div id="gpsStatusText" style="text-align: center; font-size: 13.5px; font-weight: 600; color: #dc2626; margin-bottom: 24px;">
+      Đang kiểm tra vị trí tại quán...
+    </div>
+
+    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
+      <span style="width: 22px; height: 22px; border-radius: 50%; background: #dc2626; color: #ffffff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">!</span>
+      <div style="font-size: 13px; color: #7f1d1d; line-height: 1.45;">
+        <strong>Lưu ý:</strong> Quản lý có thể đối soát và cập nhật trạng thái chấm công khi nhân viên đi muộn/về sớm, không đến ca hoặc điểm danh hộ.
       </div>
     </div>
   </div>
 
-  <!-- Nhật ký điểm danh hôm nay -->
-  <div class="data-card">
-    <div class="data-card-header">
-      <h3>Nhật Ký Điểm Danh Hôm Nay</h3>
+  <!-- 2. GIAO DIỆN QUẢN LÝ: LẤY VỊ TRÍ QUÁN & LỊCH SỬ ĐIỂM DANH -->
+  <div id="managerCheckinView" style="display: none;">
+    <div class="data-card" style="margin-bottom: 16px;">
+      <div class="data-card-header" style="margin-bottom: 0;">
+        <div>
+          <h3 style="margin-bottom: 4px;">Cài Đặt Vị Trí Điểm Danh Quán</h3>
+          <span id="mgrSavedGpsLabel" style="font-size: 12.5px; color: #16a34a; font-weight: 600;">Đang tải tọa độ quán...</span>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <input type="number" id="shopRadiusInput" value="50" min="15" max="300" style="width: 75px; height: 38px; padding: 0 8px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-weight: 700; text-align: center;" title="Bán kính (mét)">
+          <button type="button" class="btn-action" style="height: 38px; background: #241811; color: #fde68a;" onclick="setShopLocationToCurrentGps()">Lấy Vị Trí Hiện Tại Làm Quán</button>
+        </div>
+      </div>
     </div>
-    <div style="overflow-x: auto;">
-      <table class="custom-table">
-        <thead>
-          <tr>
-            <th>STT</th>
-            <th>Nhân Viên</th>
-            <th style="text-align: center;">Loại</th>
-            <th style="text-align: center;">Giờ Ghi Nhận</th>
-            <th style="text-align: center;">Khoảng Cách</th>
-          </tr>
-        </thead>
-        <tbody id="checkinHistoryBody"></tbody>
-      </table>
+
+    <div class="data-card">
+      <div class="data-card-header">
+        <h3>Lịch Sử Điểm Danh Nhân Viên</h3>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <input type="date" id="filterCheckinDate" onchange="loadCheckinHistoryByDate()" style="height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+          <button type="button" class="btn-action btn-reset" style="height: 36px; padding: 0 12px; font-size: 12.5px;" onclick="loadAllCheckinHistory()">Tất Cả</button>
+        </div>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th style="width: 50px; text-align: center;">STT</th>
+              <th>Nhân Viên</th>
+              <th style="text-align: center;">Ngày</th>
+              <th style="text-align: center;">Loại</th>
+              <th style="text-align: center;">Giờ Ghi Nhận</th>
+            </tr>
+          </thead>
+          <tbody id="checkinHistoryBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
-
       <!-- TAB 0: BẤM BILL (QUẢN LÝ BÁN HÀNG) -->
       <section id="tab-pos" style="display: none;">
         <div class="pos-topbar-card">
@@ -8646,13 +8673,12 @@ function exportAllSalaryToExcel() {
 // =========================================================================
 let checkinMapInstance = null;
 let shopMarker = null;
-let shopCircle = null;
-let userMarker = null;
-
+let shopCircle = null;// =========================================================================
+// ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
+// =========================================================================
 let cachedShopGps = { lat: 10.776889, lng: 106.660172, radius: 50 };
-let cachedTodayLogs = [];
-let latestUserCoords = null;
-let latestUserDistance = Infinity;
+let cachedAttendanceLogs = [];
+let checkinClockInterval = null;
 
 function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
   const R = 6371000;
@@ -8665,246 +8691,210 @@ function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
   return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
-async function fetchAttendanceFromMongo() {
-  try {
-    const res = await apiFetch('/api/attendance/today');
-    const data = await res.json();
-    if (res.ok && data.success) {
-      cachedShopGps = data.shopConfig || cachedShopGps;
-      cachedTodayLogs = data.logs || [];
-    }
-  } catch (e) {
-    console.warn('Không thể tải dữ liệu điểm danh từ MongoDB:', e);
-  }
+function getTodayShiftLabelForStaff(staffName) {
+  const dayMap = ['cn', 't2', 't3', 't4', 't5', 't6', 't7'];
+  const todayKey = dayMap[new Date().getDay()];
+  const rostersByWeek = JSON.parse(localStorage.getItem('carmel_rosters_by_week')) || {};
+  const thisWeekKey = getWeekKey(0);
+  const roster = rostersByWeek[thisWeekKey] || JSON.parse(localStorage.getItem('carmel_master_roster')) || {};
+  const shift = roster[staffName] && roster[staffName][todayKey];
+  return (shift && shift !== 'Off') ? `Ca ${shift}` : 'Không có ca (Off)';
+}
+
+function startCheckinLiveClock() {
+  if (checkinClockInterval) clearInterval(checkinClockInterval);
+  const updateClock = () => {
+    const now = new Date();
+    const dStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+    const tStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    const dateEl = document.getElementById('chkTodayDate');
+    const timeEl = document.getElementById('chkLiveClock');
+    if (dateEl) dateEl.textContent = dStr;
+    if (timeEl) timeEl.textContent = tStr;
+  };
+  updateClock();
+  checkinClockInterval = setInterval(updateClock, 1000);
 }
 
 async function initCheckinMapTab() {
-  await fetchAttendanceFromMongo();
-
   const isManager = currentUser && currentUser.role === 'manager';
-  const mgrBox = document.getElementById('managerGpsConfigBox');
-  if (mgrBox) {
-    mgrBox.style.display = isManager ? 'block' : 'none';
-    document.getElementById('shopRadiusInput').value = cachedShopGps.radius || 50;
-  }
+  const empView = document.getElementById('employeeCheckinView');
+  const mgrView = document.getElementById('managerCheckinView');
 
-  if (!checkinMapInstance) {
-    checkinMapInstance = L.map('carmelCheckinMap').setView([cachedShopGps.lat, cachedShopGps.lng], 18);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 20,
-      attribution: '© OpenStreetMap'
-    }).addTo(checkinMapInstance);
+  if (empView) empView.style.display = isManager ? 'none' : 'block';
+  if (mgrView) mgrView.style.display = isManager ? 'block' : 'none';
 
-    shopMarker = L.marker([cachedShopGps.lat, cachedShopGps.lng], { draggable: isManager })
-      .addTo(checkinMapInstance)
-      .bindPopup('<b>Carmel Coffee</b><br>Tâm điểm danh')
-      .openPopup();
-
-    if (isManager) {
-      shopMarker.on('dragend', function (e) {
-        const pos = e.target.getLatLng();
-        const r = parseInt(document.getElementById('shopRadiusInput').value, 10) || 50;
-        saveShopGpsToMongo(pos.lat, pos.lng, r);
-      });
-    }
-
-    shopCircle = L.circle([cachedShopGps.lat, cachedShopGps.lng], {
-      color: '#16a34a',
-      fillColor: '#22c55e',
-      fillOpacity: 0.2,
-      radius: cachedShopGps.radius
-    }).addTo(checkinMapInstance);
-  } else {
-    shopMarker.setLatLng([cachedShopGps.lat, cachedShopGps.lng]);
-    shopCircle.setLatLng([cachedShopGps.lat, cachedShopGps.lng]);
-    shopCircle.setRadius(cachedShopGps.radius);
-    checkinMapInstance.setView([cachedShopGps.lat, cachedShopGps.lng], 18);
-    setTimeout(() => checkinMapInstance.invalidateSize(), 200);
-  }
-
-  renderCheckinHistoryTable();
-  refreshUserGpsLocation();
-}
-
-async function saveShopGpsToMongo(lat, lng, radius) {
   try {
-    const res = await apiFetch('/api/attendance/shop-config', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        lat,
-        lng,
-        radius,
-        role: currentUser.role,
-        actor: currentUser.name
-      })
-    });
-    const result = await res.json();
-    if (!res.ok || !result.success) {
-      alert('❌ ' + (result.message || 'Không thể lưu tọa độ lên MongoDB!'));
-      return;
+    const res = await apiFetch('/api/attendance/today?all=1');
+    const data = await res.json();
+    if (res.ok && data.success) {
+      cachedShopGps = data.shopConfig || cachedShopGps;
+      cachedAttendanceLogs = data.logs || [];
     }
+  } catch (e) {}
 
-    cachedShopGps = result.config;
-    if (shopMarker) shopMarker.setLatLng([lat, lng]);
-    if (shopCircle) {
-      shopCircle.setLatLng([lat, lng]);
-      shopCircle.setRadius(cachedShopGps.radius);
-    }
-    refreshUserGpsLocation();
-  } catch (e) {
-    alert('Lỗi kết nối máy chủ khi lưu tọa độ!');
+  if (isManager) {
+    document.getElementById('shopRadiusInput').value = cachedShopGps.radius || 50;
+    document.getElementById('mgrSavedGpsLabel').textContent =
+      `Đã lưu tọa độ quán (Bán kính ${cachedShopGps.radius || 50}m)`;
+    const dateFilter = document.getElementById('filterCheckinDate');
+    if (dateFilter && !dateFilter.value) dateFilter.value = getLocalDateString();
+    loadCheckinHistoryByDate();
+  } else {
+    document.getElementById('chkStaffName').textContent = currentUser.name;
+    document.getElementById('chkTodayShift').textContent = getTodayShiftLabelForStaff(currentUser.name);
+    startCheckinLiveClock();
+    checkSilentGpsStatus();
   }
 }
 
-function previewShopRadius() {
-  const newRadius = parseInt(document.getElementById('shopRadiusInput').value, 10) || 50;
-  saveShopGpsToMongo(cachedShopGps.lat, cachedShopGps.lng, newRadius);
-  alert(`Đã lưu bán kính ${newRadius}m lên MongoDB!`);
-}
-
-function setShopLocationToCurrentGps() {
-  if (!navigator.geolocation) return alert('Trình duyệt không hỗ trợ GPS!');
-  navigator.geolocation.getCurrentPosition(async (pos) => {
-    const radius = parseInt(document.getElementById('shopRadiusInput').value, 10) || 50;
-    await saveShopGpsToMongo(pos.coords.latitude, pos.coords.longitude, radius);
-    checkinMapInstance.setView([pos.coords.latitude, pos.coords.longitude], 18);
-    alert('Đã lưu vị trí hiện tại làm tọa độ quán lên MongoDB!');
-  }, () => {
-    alert('Không lấy được GPS. Hãy cấp quyền Vị trí trên thiết bị!');
-  }, { enableHighAccuracy: true });
-}
-
-function refreshUserGpsLocation() {
+function checkSilentGpsStatus() {
   const statusEl = document.getElementById('gpsStatusText');
-  const btnIn = document.getElementById('btnGpsCheckIn');
-  const btnOut = document.getElementById('btnGpsCheckOut');
+  if (!statusEl) return;
 
   if (!navigator.geolocation) {
-    statusEl.textContent = 'Thiết bị không hỗ trợ định vị GPS.';
+    statusEl.textContent = 'Thiết bị không hỗ trợ định vị!';
+    statusEl.style.color = '#dc2626';
     return;
   }
 
-  statusEl.textContent = 'Đang dò tín hiệu GPS...';
+  statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
   statusEl.style.color = '#d97706';
 
   navigator.geolocation.getCurrentPosition(pos => {
-    const uLat = pos.coords.latitude;
-    const uLng = pos.coords.longitude;
-    const accuracy = Math.round(pos.coords.accuracy || 0);
-    latestUserCoords = { lat: uLat, lng: uLng, accuracy };
-
-    if (!userMarker) {
-      userMarker = L.circleMarker([uLat, uLng], {
-        radius: 8,
-        color: '#1d4ed8',
-        fillColor: '#3b82f6',
-        fillOpacity: 1
-      }).addTo(checkinMapInstance).bindPopup('Vị trí của bạn');
-    } else {
-      userMarker.setLatLng([uLat, uLng]);
-    }
-
-    latestUserDistance = calculateDistanceMeters(uLat, uLng, cachedShopGps.lat, cachedShopGps.lng);
-    const isInside = latestUserDistance <= cachedShopGps.radius;
-
-    if (shopCircle) {
-      shopCircle.setStyle({
-        color: isInside ? '#16a34a' : '#dc2626',
-        fillColor: isInside ? '#22c55e' : '#ef4444'
-      });
-    }
-
-    if (isInside) {
-      statusEl.innerHTML = `Hợp lệ: Bạn đang ở tại quán (cách tâm <strong>${latestUserDistance}m</strong>, sai số ±${accuracy}m)`;
+    const dist = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, cachedShopGps.lat, cachedShopGps.lng);
+    if (dist <= cachedShopGps.radius) {
+      statusEl.textContent = 'Đã xác nhận vị trí tại Carmel Coffee — Sẵn sàng điểm danh!';
       statusEl.style.color = '#16a34a';
-      btnIn.disabled = false;
-      btnOut.disabled = false;
     } else {
-      statusEl.innerHTML = `Ngoài vùng: Bạn đang cách quán <strong>${latestUserDistance}m</strong> (cho phép ≤ ${cachedShopGps.radius}m)`;
+      statusEl.textContent = 'Vui lòng di chuyển đến quán Carmel Coffee để điểm danh!';
       statusEl.style.color = '#dc2626';
-      btnIn.disabled = true;
-      btnOut.disabled = true;
     }
   }, () => {
-    statusEl.textContent = 'Không thể lấy vị trí. Vui lòng bật Vị trí (Location) cho trình duyệt!';
+    statusEl.textContent = 'Vui lòng bật Vị trí (Location) trên điện thoại để điểm danh!';
     statusEl.style.color = '#dc2626';
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
 
-async function submitGpsAttendance(actionType) {
-  if (!latestUserCoords) {
-    alert('Đang lấy tọa độ GPS, vui lòng thử lại sau 2 giây!');
-    return;
-  }
+function setShopLocationToCurrentGps() {
+  if (!navigator.geolocation) return alert('Trình duyệt không hỗ trợ định vị!');
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    const radius = parseInt(document.getElementById('shopRadiusInput').value, 10) || 50;
+    try {
+      const res = await apiFetch('/api/attendance/shop-config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          radius
+        })
+      });
+      const result = await res.json();
+      if (res.ok && result.success) {
+        cachedShopGps = result.config;
+        document.getElementById('mgrSavedGpsLabel').textContent =
+          `Đã lưu tọa độ quán (Bán kính ${cachedShopGps.radius}m)`;
+        alert('Đã lưu vị trí quán thành công!');
+      } else {
+        alert('❌ ' + (result.message || 'Lỗi lưu vị trí quán!'));
+      }
+    } catch (e) {
+      alert('Lỗi kết nối máy chủ!');
+    }
+  }, () => {
+    alert('Không lấy được vị trí. Hãy bật Định vị (Location) trên thiết bị!');
+  }, { enableHighAccuracy: true });
+}
+
+function submitGpsAttendance(actionType) {
+  if (!navigator.geolocation) return alert('Thiết bị không hỗ trợ định vị!');
 
   const btnIn = document.getElementById('btnGpsCheckIn');
   const btnOut = document.getElementById('btnGpsCheckOut');
+  const statusEl = document.getElementById('gpsStatusText');
   btnIn.disabled = true;
   btnOut.disabled = true;
+  statusEl.textContent = 'Đang xác thực vị trí...';
+  statusEl.style.color = '#d97706';
 
-  try {
-    const res = await apiFetch('/api/attendance/checkin', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        staff: currentUser.name,
-        type: actionType,
-        lat: latestUserCoords.lat,
-        lng: latestUserCoords.lng,
-        accuracy: latestUserCoords.accuracy
-      })
-    });
-
-    const result = await res.json();
-    if (!res.ok || !result.success) {
-      alert('❌ ' + (result.message || 'Điểm danh thất bại!'));
-      refreshUserGpsLocation();
-      return;
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    try {
+      const res = await apiFetch('/api/attendance/checkin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: actionType,
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: pos.coords.accuracy
+        })
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) {
+        statusEl.textContent = result.message || 'Điểm danh không hợp lệ!';
+        statusEl.style.color = '#dc2626';
+        alert('❌ ' + (result.message || 'Điểm danh thất bại!'));
+      } else {
+        statusEl.textContent = `${actionType === 'CHECK_IN' ? 'Check-in vào ca' : 'Check-out tan ca'} thành công lúc ${result.record.time}!`;
+        statusEl.style.color = '#16a34a';
+        alert(`✅ ${actionType === 'CHECK_IN' ? 'Check-in vào ca' : 'Check-out tan ca'} thành công lúc ${result.record.time}!`);
+      }
+    } catch (e) {
+      alert('Lỗi kết nối máy chủ!');
+    } finally {
+      btnIn.disabled = false;
+      btnOut.disabled = false;
     }
-
-    cachedTodayLogs.unshift(result.record);
-    renderCheckinHistoryTable();
-
-    if (typeof addAuditLog === 'function') {
-      addAuditLog(
-        actionType === 'CHECK_IN' ? 'Điểm danh vào ca' : 'Điểm danh tan ca',
-        `${result.record.time} (cách quán ${result.record.distance}m)`
-      );
-    }
-
-    alert(`${actionType === 'CHECK_IN' ? 'Check-in vào ca' : 'Check-out tan ca'} thành công lúc ${result.record.time}!`);
-    refreshUserGpsLocation();
-  } catch (e) {
-    alert('Lỗi kết nối máy chủ khi gửi điểm danh!');
-    refreshUserGpsLocation();
-  }
+  }, () => {
+    statusEl.textContent = 'Vui lòng bật Vị trí (Location) để điểm danh!';
+    statusEl.style.color = '#dc2626';
+    btnIn.disabled = false;
+    btnOut.disabled = false;
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
 
-function renderCheckinHistoryTable() {
+function loadCheckinHistoryByDate() {
+  const dateVal = document.getElementById('filterCheckinDate')?.value;
+  const filtered = dateVal
+    ? cachedAttendanceLogs.filter(item => item.date === dateVal)
+    : cachedAttendanceLogs;
+  renderCheckinHistoryTable(filtered);
+}
+
+function loadAllCheckinHistory() {
+  const dateInput = document.getElementById('filterCheckinDate');
+  if (dateInput) dateInput.value = '';
+  renderCheckinHistoryTable(cachedAttendanceLogs);
+}
+
+function renderCheckinHistoryTable(list = cachedAttendanceLogs) {
   const tbody = document.getElementById('checkinHistoryBody');
   if (!tbody) return;
 
-  if (cachedTodayLogs.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #94a3b8; padding: 18px;">Hôm nay chưa có lượt điểm danh nào.</td></tr>`;
+  if (!list || list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #94a3b8; padding: 20px;">Chưa có dữ liệu điểm danh nào.</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = cachedTodayLogs.map((item, idx) => `
-    <tr>
-      <td><strong>${idx + 1}</strong></td>
-      <td><strong>${escapeHtml(item.staff)}</strong></td>
-      <td style="text-align: center;">
-        <span style="padding: 3px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; background: ${item.type === 'CHECK_IN' ? '#dcfce7' : '#ffedd5'}; color: ${item.type === 'CHECK_IN' ? '#15803d' : '#c2410c'};">
-          ${item.type === 'CHECK_IN' ? 'Vào ca' : 'Tan ca'}
-        </span>
-      </td>
-      <td style="text-align: center; font-weight: 700;">${escapeHtml(item.time)}</td>
-      <td style="text-align: center; color: #64748b;">${item.distance}m</td>
-    </tr>
-  `).join('');
-}
-    // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
+  tbody.innerHTML = list.map((item, idx) => {
+    const p = (item.date || '').split('-');
+    const displayDate = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : item.date;
+    return `
+      <tr>
+        <td style="text-align: center;"><strong>${idx + 1}</strong></td>
+        <td><strong>${escapeHtml(item.staff)}</strong></td>
+        <td style="text-align: center;">${escapeHtml(displayDate)}</td>
+        <td style="text-align: center;">
+          <span style="padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; background: ${item.type === 'CHECK_IN' ? '#dcfce7' : '#ffedd5'}; color: ${item.type === 'CHECK_IN' ? '#15803d' : '#c2410c'};">
+            ${item.type === 'CHECK_IN' ? 'Vào ca' : 'Tan ca'}
+          </span>
+        </td>
+        <td style="text-align: center; font-weight: 700; color: #0f172a;">${escapeHtml(item.time)}</td>
+      </tr>
+    `;
+  }).join('');
+}    // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
     updateCurrentWeekDates();
     updateUserInfoUI();
     initScheduleGrid();

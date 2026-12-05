@@ -648,16 +648,19 @@ function calcDistanceMetersServer(lat1, lon1, lat2, lon2) {
 // 1. Lấy tọa độ quán & lịch sử điểm danh hôm nay từ MongoDB
 app.get('/api/attendance/today', requireAuth, (req, res) => {
   const data = readData();
-  const vnNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
-  const dateStr = req.query.date || `${vnNow.getFullYear()}-${String(vnNow.getMonth() + 1).padStart(2, '0')}-${String(vnNow.getDate()).padStart(2, '0')}`;
-
   const shopConfig = data.carmel_shop_gps || { lat: 10.776889, lng: 106.660172, radius: 50 };
   const allLogs = Array.isArray(data.carmel_gps_attendance) ? data.carmel_gps_attendance : [];
+
+  if (req.query.all === '1') {
+    return res.json({ success: true, shopConfig, logs: allLogs });
+  }
+
+  const vnNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
+  const dateStr = req.query.date || `${vnNow.getFullYear()}-${String(vnNow.getMonth() + 1).padStart(2, '0')}-${String(vnNow.getDate()).padStart(2, '0')}`;
   const todayLogs = allLogs.filter(item => item.date === dateStr);
 
   res.json({ success: true, shopConfig, logs: todayLogs });
 });
-
 // 2. Lưu tọa độ & bán kính quán (Chỉ Quản lý)
 app.post('/api/attendance/shop-config', requireAuth, requireManager, (req, res) => {
   const { lat, lng, radius } = req.body || {};
