@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -6537,30 +6537,64 @@ let currentInventoryFilter = 'all';
         tbody.appendChild(tr);
       });
     }
-    function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
-      const template = `<html><head><meta charset="utf-8"/></head><body><h3>PHIẾU LƯƠNG: ${staffName}</h3><p>Số ca: ${shifts}</p><p>Tổng giờ: ${hours}</p><p>Mức lương: ${rate}</p><p><strong>Tổng tiền: ${salary} VNĐ</strong></p></body></html>`;
-      const blob = new Blob([template], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `PhieuLuong_${staffName}.xls`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
+      if (typeof XLSX === 'undefined') {
+        alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
+        return;
+      }
+
+      const rows = [
+        ['PHIẾU LƯƠNG NHÂN VIÊN - CARMEL COFFEE'],
+        ['Ngày xuất phiếu:', getLocalDateString()],
+        [],
+        ['Họ và tên nhân viên', staffName],
+        ['Tổng số ca làm', Number(shifts) || 0],
+        ['Tổng số giờ làm', Number(hours) || 0],
+        ['Đơn giá / giờ (VNĐ)', Number(rate) || 0],
+        ['Tổng thực lãnh (VNĐ)', Number(salary) || 0]
+      ];
+
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [{ wch: 24 }, { wch: 24 }];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Phieu_Luong');
+
+      const safeName = String(staffName || 'NhanVien').replace(/\s+/g, '_');
+      XLSX.writeFile(wb, `PhieuLuong_${safeName}_${getLocalDateString()}.xlsx`);
     }
 
     function exportAllSalaryToExcel() {
+      if (typeof XLSX === 'undefined') {
+        alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
+        return;
+      }
+
       const table = document.getElementById('salaryTable');
       if (!table) return;
-      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>${table.outerHTML}</body></html>`;
-      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `BangChamCong_${getLocalDateString()}.xls`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-    }
 
+      // Sao chép bảng để loại bỏ cột nút thao tác cuối cùng (nếu có) trước khi xuất
+      const clonedTable = table.cloneNode(true);
+      clonedTable.querySelectorAll('tr').forEach(tr => {
+        const lastCell = tr.lastElementChild;
+        if (lastCell && lastCell.querySelector('button')) {
+          lastCell.remove();
+        }
+      });
+
+      const wb = XLSX.utils.table_to_book(clonedTable, { sheet: 'Bang_Cham_Cong_Luong' });
+      const ws = wb.Sheets['Bang_Cham_Cong_Luong'];
+      ws['!cols'] = [
+        { wch: 6 },
+        { wch: 22 },
+        { wch: 12 },
+        { wch: 14 },
+        { wch: 18 },
+        { wch: 20 }
+      ];
+
+      XLSX.writeFile(wb, `BangChamCong_Carmel_${getLocalDateString()}.xlsx`);
+    }
     const dayNames = { t2: 'Thứ 2', t3: 'Thứ 3', t4: 'Thứ 4', t5: 'Thứ 5', t6: 'Thứ 6', t7: 'Thứ 7', cn: 'Chủ Nhật' };
 
     function updateCurrentWeekDates() {
