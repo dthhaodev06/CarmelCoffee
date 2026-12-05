@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -6537,31 +6537,168 @@ let currentInventoryFilter = 'all';
         tbody.appendChild(tr);
       });
     }
-function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
+// Bộ style trang trí bảng Excel chuẩn thương hiệu Carmel Coffee
+    function getCarmelExcelStyles() {
+      const thinBorder = {
+        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+      };
+
+      return {
+        brandBanner: {
+          font: { name: 'Arial', sz: 13, bold: true, color: { rgb: 'FFFFFF' } },
+          fill: { fgColor: { rgb: '4A2C18' } }, // Nâu Espresso đậm
+          alignment: { horizontal: 'center', vertical: 'center' }
+        },
+        subTitle: {
+          font: { name: 'Arial', sz: 12, bold: true, color: { rgb: '78350F' } },
+          fill: { fgColor: { rgb: 'FEF3C7' } }, // Vàng kem ấm
+          alignment: { horizontal: 'center', vertical: 'center' }
+        },
+        infoLabel: {
+          font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '475569' } },
+          fill: { fgColor: { rgb: 'F8FAFC' } },
+          alignment: { horizontal: 'left', vertical: 'center' },
+          border: thinBorder
+        },
+        infoValue: {
+          font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '0F172A' } },
+          fill: { fgColor: { rgb: 'FFFFFF' } },
+          alignment: { horizontal: 'left', vertical: 'center' },
+          border: thinBorder
+        },
+        tableHeader: {
+          font: { name: 'Arial', sz: 10, bold: true, color: { rgb: 'FFFFFF' } },
+          fill: { fgColor: { rgb: '92400E' } }, // Nâu Caramel
+          alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+          border: thinBorder
+        },
+        cellCenter: {
+          font: { name: 'Arial', sz: 10, color: { rgb: '1E293B' } },
+          alignment: { horizontal: 'center', vertical: 'center' },
+          border: thinBorder
+        },
+        cellLeft: {
+          font: { name: 'Arial', sz: 10, color: { rgb: '1E293B' } },
+          alignment: { horizontal: 'left', vertical: 'center' },
+          border: thinBorder
+        },
+        cellMoney: {
+          font: { name: 'Arial', sz: 10, color: { rgb: '0F172A' } },
+          alignment: { horizontal: 'right', vertical: 'center' },
+          numFmt: '#,##0',
+          border: thinBorder
+        },
+        totalLabel: {
+          font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '065F46' } },
+          fill: { fgColor: { rgb: 'D1FAE5' } }, // Xanh ngọc nhạt nổi bật dòng tổng
+          alignment: { horizontal: 'right', vertical: 'center' },
+          border: thinBorder
+        },
+        totalValue: {
+          font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '065F46' } },
+          fill: { fgColor: { rgb: 'D1FAE5' } },
+          alignment: { horizontal: 'right', vertical: 'center' },
+          numFmt: '#,##0',
+          border: thinBorder
+        },
+        signTitle: {
+          font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '334155' } },
+          alignment: { horizontal: 'center', vertical: 'center' }
+        },
+        signSub: {
+          font: { name: 'Arial', sz: 9, italic: true, color: { rgb: '64748B' } },
+          alignment: { horizontal: 'center', vertical: 'center' }
+        }
+      };
+    }
+
+    function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
       if (typeof XLSX === 'undefined') {
         alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
         return;
       }
 
+      const styles = getCarmelExcelStyles();
+      const numShifts = Number(shifts) || 0;
+      const numHours = Number(hours) || 0;
+      const numRate = Number(rate) || 0;
+      const numSalary = Number(salary) || 0;
+      const todayStr = getLocalDateString();
+
       const rows = [
-        ['PHIẾU LƯƠNG NHÂN VIÊN - CARMEL COFFEE'],
-        ['Ngày xuất phiếu:', getLocalDateString()],
-        [],
-        ['Họ và tên nhân viên', staffName],
-        ['Tổng số ca làm', Number(shifts) || 0],
-        ['Tổng số giờ làm', Number(hours) || 0],
-        ['Đơn giá / giờ (VNĐ)', Number(rate) || 0],
-        ['Tổng thực lãnh (VNĐ)', Number(salary) || 0]
+        ['CARMEL COFFEE - HỆ THỐNG QUẢN LÝ VẬN HÀNH', '', '', '', ''],
+        ['PHIẾU THANH TOÁN LƯƠNG NHÂN VIÊN', '', '', '', ''],
+        ['', '', '', '', ''],
+        ['Họ và tên nhân viên:', staffName, '', 'Ngày xuất phiếu:', todayStr],
+        ['Bộ phận:', 'Pha chế & Phục vụ', '', 'Đơn vị tính:', 'VNĐ'],
+        ['', '', '', '', ''],
+        ['STT', 'HẠNG MỤC TÍNH LƯƠNG', 'SỐ LƯỢNG', 'ĐƠN GIÁ', 'THÀNH TIỀN (VNĐ)'],
+        [1, 'Tổng số ca làm việc thực tế trong kỳ', numShifts, '', ''],
+        [2, 'Tổng số giờ công tính lương (Giờ)', numHours, numRate, numSalary],
+        ['', '', '', '', ''],
+        ['', 'TỔNG LƯƠNG THỰC LÃNH', '', '', numSalary],
+        ['', '', '', '', ''],
+        ['', 'Người lập phiếu', '', 'Xác nhận của nhân viên', ''],
+        ['', '(Ký, ghi rõ họ tên)', '', '(Ký, ghi rõ họ tên)', '']
       ];
 
       const ws = XLSX.utils.aoa_to_sheet(rows);
-      ws['!cols'] = [{ wch: 24 }, { wch: 24 }];
+
+      ws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 4 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 4 } },
+        { s: { r: 10, c: 1 }, e: { r: 10, c: 3 } }
+      ];
+
+      const cols = ['A', 'B', 'C', 'D', 'E'];
+
+      // Tô màu 2 dòng banner tiêu đề
+      cols.forEach(c => {
+        if (ws[c + '1']) ws[c + '1'].s = styles.brandBanner;
+        if (ws[c + '2']) ws[c + '2'].s = styles.subTitle;
+      });
+
+      // Style khung thông tin nhân viên (dòng 4 & 5)
+      ['A4', 'D4', 'A5', 'D5'].forEach(addr => { if (ws[addr]) ws[addr].s = styles.infoLabel; });
+      ['B4', 'E4', 'B5', 'E5'].forEach(addr => { if (ws[addr]) ws[addr].s = styles.infoValue; });
+
+      // Style tiêu đề bảng (dòng 7)
+      cols.forEach(c => { if (ws[c + '7']) ws[c + '7'].s = styles.tableHeader; });
+
+      // Style nội dung bảng (dòng 8 & 9)
+      [8, 9].forEach(r => {
+        ws['A' + r].s = styles.cellCenter;
+        ws['B' + r].s = styles.cellLeft;
+        ws['C' + r].s = styles.cellCenter;
+        ws['D' + r].s = r === 9 ? styles.cellMoney : styles.cellCenter;
+        ws['E' + r].s = r === 9 ? styles.cellMoney : styles.cellCenter;
+      });
+
+      // Style dòng Tổng lương thực lãnh (dòng 11)
+      ['B11', 'C11', 'D11'].forEach(addr => { if (ws[addr]) ws[addr].s = styles.totalLabel; });
+      if (ws['E11']) ws['E11'].s = styles.totalValue;
+
+      // Style chữ ký cuối phiếu (dòng 13 & 14)
+      ['B13', 'D13'].forEach(addr => { if (ws[addr]) ws[addr].s = styles.signTitle; });
+      ['B14', 'D14'].forEach(addr => { if (ws[addr]) ws[addr].s = styles.signSub; });
+
+      ws['!cols'] = [{ wch: 7 }, { wch: 35 }, { wch: 14 }, { wch: 16 }, { wch: 22 }];
+      ws['!rows'] = [
+        { hpt: 28 }, { hpt: 26 }, { hpt: 10 },
+        { hpt: 22 }, { hpt: 22 }, { hpt: 10 },
+        { hpt: 26 }, { hpt: 24 }, { hpt: 24 },
+        { hpt: 10 }, { hpt: 28 }, { hpt: 12 },
+        { hpt: 20 }, { hpt: 18 }
+      ];
 
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, 'Phieu_Luong');
 
       const safeName = String(staffName || 'NhanVien').replace(/\s+/g, '_');
-      XLSX.writeFile(wb, `PhieuLuong_${safeName}_${getLocalDateString()}.xlsx`);
+      XLSX.writeFile(wb, `PhieuLuong_${safeName}_${todayStr}.xlsx`);
     }
 
     function exportAllSalaryToExcel() {
@@ -6570,33 +6707,105 @@ function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
         return;
       }
 
+      const styles = getCarmelExcelStyles();
       const table = document.getElementById('salaryTable');
       if (!table) return;
 
-      // Sao chép bảng để loại bỏ cột nút thao tác cuối cùng (nếu có) trước khi xuất
-      const clonedTable = table.cloneNode(true);
-      clonedTable.querySelectorAll('tr').forEach(tr => {
-        const lastCell = tr.lastElementChild;
-        if (lastCell && lastCell.querySelector('button')) {
-          lastCell.remove();
+      const todayStr = getLocalDateString();
+      const bodyRows = [];
+
+      table.querySelectorAll('tbody tr').forEach((tr, idx) => {
+        const cells = Array.from(tr.querySelectorAll('td'));
+        if (cells.length >= 6) {
+          const name = cells[1].innerText.trim();
+          const shifts = Number(cells[2].innerText.replace(/[^\d.-]/g, '')) || 0;
+          const hours = Number(cells[3].innerText.replace(/[^\d.-]/g, '')) || 0;
+          const rateInput = cells[4].querySelector('input');
+          const rate = rateInput ? Number(rateInput.value) || 0 : (Number(cells[4].innerText.replace(/[^\d.-]/g, '')) || 0);
+          const salary = Number(cells[5].innerText.replace(/[^\d.-]/g, '')) || 0;
+          bodyRows.push([idx + 1, name, shifts, hours, rate, salary]);
         }
       });
 
-      const wb = XLSX.utils.table_to_book(clonedTable, { sheet: 'Bang_Cham_Cong_Luong' });
-      const ws = wb.Sheets['Bang_Cham_Cong_Luong'];
-      ws['!cols'] = [
-        { wch: 6 },
-        { wch: 22 },
-        { wch: 12 },
-        { wch: 14 },
-        { wch: 18 },
-        { wch: 20 }
+      const totalShifts = bodyRows.reduce((s, r) => s + r[2], 0);
+      const totalHours = Math.round(bodyRows.reduce((s, r) => s + r[3], 0) * 100) / 100;
+      const totalPayroll = bodyRows.reduce((s, r) => s + r[5], 0);
+
+      const sheetData = [
+        ['CARMEL COFFEE - BẢNG TỔNG HỢP CHẤM CÔNG & TÍNH LƯƠNG', '', '', '', '', ''],
+        [`Ngày xuất báo cáo: ${todayStr}`, '', '', '', '', ''],
+        ['', '', '', '', '', ''],
+        ['STT', 'HỌ VÀ TÊN NHÂN VIÊN', 'SỐ CA', 'TỔNG GIỜ', 'ĐƠN GIÁ / GIỜ', 'THÀNH TIỀN (VNĐ)'],
+        ...bodyRows,
+        ['', 'TỔNG CỘNG QUỸ LƯƠNG', totalShifts, totalHours, '', totalPayroll],
+        ['', '', '', '', '', ''],
+        ['', 'Người lập bảng', '', '', 'Quản lý duyệt chi', ''],
+        ['', '(Ký, ghi rõ họ tên)', '', '', '(Ký, ghi rõ họ tên)', '']
       ];
 
-      XLSX.writeFile(wb, `BangChamCong_Carmel_${getLocalDateString()}.xlsx`);
-    }
-    const dayNames = { t2: 'Thứ 2', t3: 'Thứ 3', t4: 'Thứ 4', t5: 'Thứ 5', t6: 'Thứ 6', t7: 'Thứ 7', cn: 'Chủ Nhật' };
+      const ws = XLSX.utils.aoa_to_sheet(sheetData);
+      const cols = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+      ws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 5 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 5 } }
+      ];
+
+      // Banner tiêu đề trên cùng
+      cols.forEach(c => {
+        if (ws[c + '1']) ws[c + '1'].s = styles.brandBanner;
+        if (ws[c + '2']) ws[c + '2'].s = styles.subTitle;
+        if (ws[c + '4']) ws[c + '4'].s = styles.tableHeader;
+      });
+
+      // Tô màu xen kẽ từng dòng nhân viên (Zebra striping) cho dễ nhìn
+      bodyRows.forEach((_, idx) => {
+        const r = 5 + idx;
+        const zebraFill = idx % 2 === 1 ? { fgColor: { rgb: 'F8FAFC' } } : { fgColor: { rgb: 'FFFFFF' } };
+        ws['A' + r].s = { ...styles.cellCenter, fill: zebraFill };
+        ws['B' + r].s = { ...styles.cellLeft, fill: zebraFill };
+        ws['C' + r].s = { ...styles.cellCenter, fill: zebraFill };
+        ws['D' + r].s = { ...styles.cellCenter, fill: zebraFill };
+        ws['E' + r].s = { ...styles.cellMoney, fill: zebraFill };
+        ws['F' + r].s = { ...styles.cellMoney, fill: zebraFill, font: { name: 'Arial', sz: 10, bold: true, color: { rgb: '0F172A' } } };
+      });
+
+      // Dòng tổng cộng quỹ lương
+      const totalRow = 5 + bodyRows.length;
+      ['A', 'B'].forEach(c => { if (ws[c + totalRow]) ws[c + totalRow].s = styles.totalLabel; });
+      ['C', 'D'].forEach(c => {
+        if (ws[c + totalRow]) ws[c + totalRow].s = { ...styles.totalValue, alignment: { horizontal: 'center', vertical: 'center' }, numFmt: '0.##' };
+      });
+      if (ws['E' + totalRow]) ws['E' + totalRow].s = styles.totalValue;
+      if (ws['F' + totalRow]) ws['F' + totalRow].s = styles.totalValue;
+
+      // Chữ ký cuối bảng
+      const signRow1 = totalRow + 2;
+      const signRow2 = totalRow + 3;
+      ['B' + signRow1, 'E' + signRow1].forEach(addr => { if (ws[addr]) ws[addr].s = styles.signTitle; });
+      ['B' + signRow2, 'E' + signRow2].forEach(addr => { if (ws[addr]) ws[addr].s = styles.signSub; });
+
+      ws['!cols'] = [
+        { wch: 7 },  // STT
+        { wch: 26 }, // Họ tên
+        { wch: 11 }, // Số ca
+        { wch: 12 }, // Tổng giờ
+        { wch: 18 }, // Đơn giá
+        { wch: 22 }  // Thành tiền
+      ];
+
+      ws['!rows'] = [
+        { hpt: 28 },
+        { hpt: 24 },
+        { hpt: 10 },
+        { hpt: 26 }
+      ];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Bang_Luong_Carmel');
+      XLSX.writeFile(wb, `BangLuong_Carmel_${todayStr}.xlsx`);
+    }
+    
     function updateCurrentWeekDates() {
       const monday = getMondayDate(currentWeekOffset);
       const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
