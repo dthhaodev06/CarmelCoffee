@@ -3750,18 +3750,6 @@
 
   <!-- 2. GIAO DIỆN QUẢN LÝ: LẤY VỊ TRÍ QUÁN & LỊCH SỬ ĐIỂM DANH -->
   <div id="managerCheckinView" style="display: none;">
-    <div class="data-card" style="margin-bottom: 16px;">
-      <div class="data-card-header" style="margin-bottom: 0;">
-        <div>
-          <h3 style="margin-bottom: 4px;">Cài Đặt Vị Trí Điểm Danh Quán</h3>
-          <span id="mgrSavedGpsLabel" style="font-size: 12.5px; color: #16a34a; font-weight: 600;">Đang tải tọa độ quán...</span>
-        </div>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <input type="number" id="shopRadiusInput" value="50" min="15" max="300" style="width: 75px; height: 38px; padding: 0 8px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-weight: 700; text-align: center;" title="Bán kính (mét)">
-          <button type="button" class="btn-action" style="height: 38px; background: #241811; color: #fde68a;" onclick="setShopLocationToCurrentGps()">Lấy Vị Trí Hiện Tại Làm Quán</button>
-        </div>
-      </div>
-    </div>
 
     <div class="data-card">
       <div class="data-card-header">
@@ -5317,7 +5305,7 @@
       if (menuTradeParent) menuTradeParent.classList.toggle('active', tab === 'pass-shift' || tab === 'swap-shift');
 
       const title = document.getElementById('pageTitle');
-      if (tab === 'checkin') { title.innerHTML = '<strong>Điểm Danh GPS</strong>'; initCheckinMapTab(); }
+      if (tab === 'checkin') { title.innerHTML = '<strong>Điểm Danh</strong>'; initCheckinMapTab(); }
       if (tab === 'pos') { title.innerHTML = '<strong>Bấm Bill</strong>'; initPosTab(); }
       if (tab === 'nvl') { title.innerHTML = '<strong>Thống Kê Kho Nguyên Vật Liệu</strong>'; renderTable(); }
       if (tab === 'shift') { title.innerHTML = '<strong>Cổng Đăng Ký Ca Làm Việc Hàng Tuần</strong>'; loadStaffCurrentSelection(); }
@@ -8728,9 +8716,6 @@ async function initCheckinMapTab() {
   } catch (e) {}
 
   if (isManager) {
-    document.getElementById('shopRadiusInput').value = cachedShopGps.radius || 50;
-    document.getElementById('mgrSavedGpsLabel').textContent =
-      `Đã lưu tọa độ quán (Bán kính ${cachedShopGps.radius || 50}m)`;
     const dateFilter = document.getElementById('filterCheckinDate');
     if (dateFilter && !dateFilter.value) dateFilter.value = getLocalDateString();
     loadCheckinHistoryByDate();
