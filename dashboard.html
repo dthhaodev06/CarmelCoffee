@@ -3732,9 +3732,8 @@
       </div>
     </div>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-      <button type="button" id="btnGpsCheckIn" class="btn-action" style="height: 48px; border-radius: 12px; font-size: 14.5px; font-weight: 700; background: #0369a1;" onclick="submitGpsAttendance('CHECK_IN')">Check-in Vào Ca</button>
-      <button type="button" id="btnGpsCheckOut" class="btn-action" style="height: 48px; border-radius: 12px; font-size: 14.5px; font-weight: 700; background: #ea580c;" onclick="submitGpsAttendance('CHECK_OUT')">Check-out Tan Ca</button>
+    <div style="margin-bottom: 12px;">
+      <button type="button" id="btnSingleAttendance" class="btn-action" style="width: 100%; height: 48px; border-radius: 12px; font-size: 15.5px; font-weight: 700; background: #0369a1; box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);" onclick="submitSingleAttendance()">Điểm danh</button>
     </div>
 
     <div id="gpsStatusText" style="text-align: center; font-size: 13.5px; font-weight: 600; color: #dc2626; margin-bottom: 24px;">
@@ -8668,15 +8667,10 @@ function exportAllSalaryToExcel() {
         isSavingData = false;
       }
     }
-    // =========================================================================
-// ĐIỂM DANH GPS KHOANH VÙNG BẢN ĐỒ - ĐỒNG BỘ TRỰC TIẾP MONGODB
 // =========================================================================
-let checkinMapInstance = null;
-let shopMarker = null;
-let shopCircle = null;// =========================================================================
 // ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
 // =========================================================================
-let cachedShopGps = { lat: 10.776889, lng: 106.660172, radius: 50 };
+let cachedShopGps = { lat: 10.805262, lng: 106.623887, radius: 80 };
 let cachedAttendanceLogs = [];
 let checkinClockInterval = null;
 
@@ -8807,16 +8801,21 @@ function setShopLocationToCurrentGps() {
   }, { enableHighAccuracy: true });
 }
 
-function submitGpsAttendance(actionType) {
+function submitSingleAttendance() {
   if (!navigator.geolocation) return alert('Thiết bị không hỗ trợ định vị!');
 
-  const btnIn = document.getElementById('btnGpsCheckIn');
-  const btnOut = document.getElementById('btnGpsCheckOut');
+  const btn = document.getElementById('btnSingleAttendance');
   const statusEl = document.getElementById('gpsStatusText');
-  btnIn.disabled = true;
-  btnOut.disabled = true;
-  statusEl.textContent = 'Đang xác thực vị trí...';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Đang xác thực vị trí...';
+  }
+  statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
   statusEl.style.color = '#d97706';
+
+  const todayStr = getLocalDateString();
+  const myTodayLogs = cachedAttendanceLogs.filter(item => item.staff === currentUser.name && item.date === todayStr);
+  const autoActionType = (myTodayLogs.length > 0 && myTodayLogs[0].type === 'CHECK_IN') ? 'CHECK_OUT' : 'CHECK_IN';
 
   navigator.geolocation.getCurrentPosition(async (pos) => {
     try {
@@ -8824,7 +8823,7 @@ function submitGpsAttendance(actionType) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: actionType,
+          type: autoActionType,
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
           accuracy: pos.coords.accuracy
@@ -8832,28 +8831,35 @@ function submitGpsAttendance(actionType) {
       });
       const result = await res.json();
       if (!res.ok || !result.success) {
-        statusEl.textContent = result.message || 'Điểm danh không hợp lệ!';
+        statusEl.textContent = result.message || 'Điểm danh không thành công';
         statusEl.style.color = '#dc2626';
-        alert('❌ ' + (result.message || 'Điểm danh thất bại!'));
+        alert(' ' + (result.message || 'Điểm danh không thành công!'));
       } else {
-        statusEl.textContent = `${actionType === 'CHECK_IN' ? 'Check-in vào ca' : 'Check-out tan ca'} thành công lúc ${result.record.time}!`;
+        cachedAttendanceLogs.unshift(result.record);
+        const typeLabel = autoActionType === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
+        statusEl.textContent = `Điểm danh thành công (${typeLabel} lúc ${result.record.time})`;
         statusEl.style.color = '#16a34a';
-        alert(`✅ ${actionType === 'CHECK_IN' ? 'Check-in vào ca' : 'Check-out tan ca'} thành công lúc ${result.record.time}!`);
+        alert(` Điểm danh thành công (${typeLabel} lúc ${result.record.time})!`);
       }
     } catch (e) {
+      statusEl.textContent = 'Lỗi kết nối máy chủ!';
+      statusEl.style.color = '#dc2626';
       alert('Lỗi kết nối máy chủ!');
     } finally {
-      btnIn.disabled = false;
-      btnOut.disabled = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Điểm danh';
+      }
     }
   }, () => {
     statusEl.textContent = 'Vui lòng bật Vị trí (Location) để điểm danh!';
     statusEl.style.color = '#dc2626';
-    btnIn.disabled = false;
-    btnOut.disabled = false;
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Điểm danh';
+    }
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
-
 function loadCheckinHistoryByDate() {
   const dateVal = document.getElementById('filterCheckinDate')?.value;
   const filtered = dateVal
