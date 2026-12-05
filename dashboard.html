@@ -6537,65 +6537,145 @@ let currentInventoryFilter = 'all';
         tbody.appendChild(tr);
       });
     }
+function getSalaryPeriodLabel() {
+  const mode = document.getElementById('salaryViewMode')?.value || 'week';
+  if (mode === 'month') {
+    const m = document.getElementById('filterSalaryMonth')?.value || '';
+    if (m.includes('-')) {
+      const [y, mo] = m.split('-');
+      return `Tháng ${mo}/${y}`;
+    }
+    return 'Cả tháng';
+  }
+  return document.getElementById('salaryWeekDisplayLabel')?.textContent?.trim() || 'Theo tuần';
+}
+
 function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
-      if (typeof XLSX === 'undefined') {
-        alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
-        return;
-      }
+  if (typeof XLSX === 'undefined') {
+    alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
+    return;
+  }
 
-      const rows = [
-        ['PHIẾU LƯƠNG NHÂN VIÊN - CARMEL COFFEE'],
-        ['Ngày xuất phiếu:', getLocalDateString()],
-        [],
-        ['Họ và tên nhân viên', staffName],
-        ['Tổng số ca làm', Number(shifts) || 0],
-        ['Tổng số giờ làm', Number(hours) || 0],
-        ['Đơn giá / giờ (VNĐ)', Number(rate) || 0],
-        ['Tổng thực lãnh (VNĐ)', Number(salary) || 0]
-      ];
+  const periodLabel = getSalaryPeriodLabel();
+  const rows = [
+    ['PHIẾU LƯƠNG NHÂN VIÊN - CARMEL COFFEE'],
+    [`Kỳ tính lương: ${periodLabel} | Ngày xuất: ${getLocalDateString()}`],
+    [],
+    ['Hạng mục', 'Chi tiết'],
+    ['Họ và tên nhân viên', staffName],
+    ['Tổng số ca làm', Number(shifts) || 0],
+    ['Tổng số giờ làm', Number(hours) || 0],
+    ['Đơn giá / giờ (VNĐ)', Number(rate) || 0],
+    ['Tổng thực lãnh (VNĐ)', Number(salary) || 0]
+  ];
 
-      const ws = XLSX.utils.aoa_to_sheet(rows);
-      ws['!cols'] = [{ wch: 24 }, { wch: 24 }];
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!merges'] = [
+    { s: { r: 0, c: 0 }, e: { r: 0, c: 1 } },
+    { s: { r: 1, c: 0 }, e: { r: 1, c: 1 } }
+  ];
+  ws['!cols'] = [{ wch: 26 }, { wch: 26 }];
 
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Phieu_Luong');
+  // Định dạng số có dấu phân cách hàng nghìn cho Đơn giá & Tổng lương
+  if (ws['B8']) ws['B8'].z = '#,##0';
+  if (ws['B9']) ws['B9'].z = '#,##0';
 
-      const safeName = String(staffName || 'NhanVien').replace(/\s+/g, '_');
-      XLSX.writeFile(wb, `PhieuLuong_${safeName}_${getLocalDateString()}.xlsx`);
-    }
+  // Style cơ bản (vì bạn đang dùng xlsx-js-style)
+  if (ws['A1']) ws['A1'].s = { font: { bold: true, sz: 13, color: { rgb: '0F766E' } } };
+  ['A4', 'B4'].forEach(cell => {
+    if (ws[cell]) ws[cell].s = { font: { bold: true }, fill: { fgColor: { rgb: 'E2E8F0' } } };
+  });
+  if (ws['A9']) ws['A9'].s = { font: { bold: true } };
+  if (ws['B9']) ws['B9'].s = { font: { bold: true, color: { rgb: '16A34A' } } };
 
-    function exportAllSalaryToExcel() {
-      if (typeof XLSX === 'undefined') {
-        alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
-        return;
-      }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Phieu_Luong');
 
-      const table = document.getElementById('salaryTable');
-      if (!table) return;
+  const safeName = removeVietnameseTones(staffName || 'NhanVien')
+    .replace(/[^a-zA-Z0-9]/g, '_')
+    .replace(/_+/g, '_');
+  XLSX.writeFile(wb, `PhieuLuong_${safeName}_${getLocalDateString()}.xlsx`);
+}
 
-      // Sao chép bảng để loại bỏ cột nút thao tác cuối cùng (nếu có) trước khi xuất
-      const clonedTable = table.cloneNode(true);
-      clonedTable.querySelectorAll('tr').forEach(tr => {
-        const lastCell = tr.lastElementChild;
-        if (lastCell && lastCell.querySelector('button')) {
-          lastCell.remove();
-        }
-      });
+function exportAllSalaryToExcel() {
+  if (typeof XLSX === 'undefined') {
+    alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
+    return;
+  }
 
-      const wb = XLSX.utils.table_to_book(clonedTable, { sheet: 'Bang_Cham_Cong_Luong' });
-      const ws = wb.Sheets['Bang_Cham_Cong_Luong'];
-      ws['!cols'] = [
-        { wch: 6 },
-        { wch: 22 },
-        { wch: 12 },
-        { wch: 14 },
-        { wch: 18 },
-        { wch: 20 }
-      ];
+  const tbody = document.getElementById('salaryTableBody');
+  if (!tbody) return;
 
-      XLSX.writeFile(wb, `BangChamCong_Carmel_${getLocalDateString()}.xlsx`);
-    }
-    const dayNames = { t2: 'Thứ 2', t3: 'Thứ 3', t4: 'Thứ 4', t5: 'Thứ 5', t6: 'Thứ 6', t7: 'Thứ 7', cn: 'Chủ Nhật' };
+  const periodLabel = getSalaryPeriodLabel();
+  const rowsData = [
+    ['BẢNG CHẤM CÔNG & TÍNH LƯƠNG - CARMEL COFFEE'],
+    [`Kỳ chấm công: ${periodLabel} | Ngày xuất: ${getLocalDateString()}`],
+    [],
+    ['STT', 'Họ và tên', 'Số ca làm', 'Tổng giờ', 'Mức lương/h (VNĐ)', 'Tổng lương (VNĐ)', 'Trạng thái']
+  ];
+
+  let sumShifts = 0, sumHours = 0, sumSalary = 0;
+
+  tbody.querySelectorAll('tr').forEach((tr) => {
+    const tds = tr.querySelectorAll('td');
+    if (tds.length < 7) return;
+
+    const stt = parseInt(tds[0].innerText.trim(), 10) || 0;
+    const name = tds[1].innerText.trim();
+    const shifts = parseFloat(tds[2].innerText.replace(/[^\d.]/g, '')) || 0;
+    const hours = parseFloat(tds[3].innerText.replace(/[^\d.]/g, '')) || 0;
+    const rate = parseInt(tds[4].innerText.replace(/[^\d]/g, ''), 10) || 0;
+    const salary = parseInt(tds[5].innerText.replace(/[^\d]/g, ''), 10) || 0;
+    const status = tds[6].innerText.trim();
+
+    sumShifts += shifts;
+    sumHours += hours;
+    sumSalary += salary;
+
+    rowsData.push([stt, name, shifts, hours, rate, salary, status]);
+  });
+
+  // Thêm dòng tổng cộng cuối bảng
+  rowsData.push(['', 'TỔNG CỘNG', sumShifts, Math.round(sumHours * 10) / 10, '', sumSalary, '']);
+
+  const ws = XLSX.utils.aoa_to_sheet(rowsData);
+  ws['!merges'] = [
+    { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
+    { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }
+  ];
+  ws['!cols'] = [
+    { wch: 6 },
+    { wch: 22 },
+    { wch: 12 },
+    { wch: 12 },
+    { wch: 18 },
+    { wch: 20 },
+    { wch: 14 }
+  ];
+
+  // Định dạng kiểu tiền tệ và in đậm dòng tiêu đề + dòng tổng
+  const headerRowIdx = 3;
+  const totalRowIdx = rowsData.length - 1;
+
+  for (let c = 0; c <= 6; c++) {
+    const hCell = ws[XLSX.utils.encode_cell({ r: headerRowIdx, c })];
+    if (hCell) hCell.s = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '0F766E' } } };
+
+    const tCell = ws[XLSX.utils.encode_cell({ r: totalRowIdx, c })];
+    if (tCell) tCell.s = { font: { bold: true }, fill: { fgColor: { rgb: 'F1F5F9' } } };
+  }
+
+  for (let r = 4; r <= totalRowIdx; r++) {
+    const rateCell = ws[XLSX.utils.encode_cell({ r, c: 4 })];
+    const salCell = ws[XLSX.utils.encode_cell({ r, c: 5 })];
+    if (rateCell && typeof rateCell.v === 'number') rateCell.z = '#,##0';
+    if (salCell && typeof salCell.v === 'number') salCell.z = '#,##0';
+  }
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Bang_Cham_Cong');
+  XLSX.writeFile(wb, `BangChamCong_Carmel_${getLocalDateString()}.xlsx`);
+}    const dayNames = { t2: 'Thứ 2', t3: 'Thứ 3', t4: 'Thứ 4', t5: 'Thứ 5', t6: 'Thứ 6', t7: 'Thứ 7', cn: 'Chủ Nhật' };
 
     function updateCurrentWeekDates() {
       const monday = getMondayDate(currentWeekOffset);
