@@ -704,7 +704,7 @@ app.post('/api/attendance/checkin', requireAuth, async (req, res) => {
   if (distance > shopCfg.radius) {
     return res.status(403).json({
       success: false,
-      message: `Từ chối điểm danh: Bạn đang cách quán ${distance}m (cho phép ≤ ${shopCfg.radius}m)!`
+      message: `Điểm danh không thành công`
     });
   }
 
