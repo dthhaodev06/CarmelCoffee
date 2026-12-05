@@ -104,7 +104,7 @@ function ensureDataStructure(data) {
   if (!data.carmel_rosters_by_week) data.carmel_rosters_by_week = {};
   if (!data.carmel_full_users) data.carmel_full_users = data.users;
   if (!data.carmel_staff_rates) data.carmel_staff_rates = {};
-  if (!data.carmel_shop_gps) data.carmel_shop_gps = { lat: 10.776889, lng: 106.660172, radius: 50 };
+  if (!data.carmel_shop_gps) data.carmel_shop_gps = { lat: 10.805262, lng: 106.623887, radius: 80 };
   if (!Array.isArray(data.carmel_gps_attendance)) data.carmel_gps_attendance = [];
   return data;
 }
@@ -648,7 +648,7 @@ function calcDistanceMetersServer(lat1, lon1, lat2, lon2) {
 // 1. Lấy tọa độ quán & lịch sử điểm danh hôm nay từ MongoDB
 app.get('/api/attendance/today', requireAuth, (req, res) => {
   const data = readData();
-  const shopConfig = data.carmel_shop_gps || { lat: 10.776889, lng: 106.660172, radius: 50 };
+  const shopConfig = data.carmel_shop_gps || { lat: 10.805262, lng: 106.623887, radius: 80 };
   const allLogs = Array.isArray(data.carmel_gps_attendance) ? data.carmel_gps_attendance : [];
 
   if (req.query.all === '1') {
@@ -698,7 +698,7 @@ app.post('/api/attendance/checkin', requireAuth, async (req, res) => {
   }
 
   const data = readData();
-  const shopCfg = data.carmel_shop_gps || { lat: 10.776889, lng: 106.660172, radius: 50 };
+  const shopCfg = data.carmel_shop_gps || { lat: 10.805262, lng: 106.623887, radius: 80 };
   const distance = calcDistanceMetersServer(Number(lat), Number(lng), shopCfg.lat, shopCfg.lng);
 
   if (distance > shopCfg.radius) {
