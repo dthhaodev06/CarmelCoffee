@@ -3736,8 +3736,15 @@
       <button type="button" id="btnSingleAttendance" class="btn-action" style="width: 100%; height: 48px; border-radius: 12px; font-size: 15.5px; font-weight: 700; background: #0369a1; box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);" onclick="submitSingleAttendance()">Điểm Danh</button>
     </div>
 
-    <div id="gpsStatusText" style="text-align: center; font-size: 13.5px; font-weight: 600; color: #dc2626; margin-bottom: 24px;">
+<div id="gpsStatusText" style="text-align: center; font-size: 13.5px; font-weight: 600; color: #dc2626; margin-bottom: 12px;">
       Đang kiểm tra vị trí tại quán...
+    </div>
+
+    <!-- Nút xin cấp quyền định vị (Tự hiện khi trình duyệt chặn hoặc chưa cấp quyền) -->
+    <div id="gpsPermissionGuideBox" style="display: none; text-align: center; margin-bottom: 20px;">
+      <button type="button" class="btn-action" style="background: #d97706; border-radius: 10px; font-size: 13px; padding: 9px 16px; box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);" onclick="requestGpsPermissionGuide()">
+        Mở Hướng Dẫn Cấp Quyền Định Vị
+      </button>
     </div>
 
     <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
@@ -8873,6 +8880,89 @@ function renderCheckinHistoryTable(list = cachedAttendanceLogs) {
       </tr>
     `;
   }).join('');
+}
+async function checkSilentGpsStatus() {
+  const statusEl = document.getElementById('gpsStatusText');
+  const guideBox = document.getElementById('gpsPermissionGuideBox');
+  if (!statusEl) return;
+
+  if (!navigator.geolocation) {
+    statusEl.textContent = 'Thiết bị không hỗ trợ định vị!';
+    statusEl.style.color = '#dc2626';
+    return;
+  }
+
+  // Kiểm tra trước trạng thái quyền của trình duyệt (nếu hỗ trợ Permissions API)
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      const perm = await navigator.permissions.query({ name: 'geolocation' });
+      if (perm.state === 'denied') {
+        statusEl.textContent = 'Trình duyệt đang chặn quyền Vị trí — Chưa thể điểm danh!';
+        statusEl.style.color = '#dc2626';
+        if (guideBox) guideBox.style.display = 'block';
+        return;
+      }
+      // Tự động cập nhật ngay khi nhân viên vừa bật lại quyền ở Cài đặt
+      perm.onchange = () => checkSilentGpsStatus();
+    } catch (e) {}
+  }
+
+  statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
+  statusEl.style.color = '#d97706';
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    if (guideBox) guideBox.style.display = 'none';
+    const dist = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, cachedShopGps.lat, cachedShopGps.lng);
+    if (dist <= cachedShopGps.radius) {
+      statusEl.textContent = 'Đã xác nhận vị trí tại Carmel Coffee — Sẵn sàng điểm danh!';
+      statusEl.style.color = '#16a34a';
+    } else {
+      statusEl.textContent = 'Vui lòng di chuyển đến quán Carmel Coffee để điểm danh!';
+      statusEl.style.color = '#dc2626';
+    }
+  }, (err) => {
+    if (err && err.code === 1) {
+      statusEl.textContent = 'Bạn đã từ chối quyền Vị trí. Bấm nút bên dưới để mở lại!';
+      if (guideBox) guideBox.style.display = 'block';
+    } else {
+      statusEl.textContent = 'Không bắt được sóng GPS. Hãy bật Vị trí (Location) và Wi-Fi!';
+      if (guideBox) guideBox.style.display = 'block';
+    }
+    statusEl.style.color = '#dc2626';
+  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+}
+
+function requestGpsPermissionGuide() {
+  // Thử kích hoạt lại popup xin quyền của trình duyệt trước
+  navigator.geolocation.getCurrentPosition(
+    () => {
+      checkSilentGpsStatus();
+      alert('Đã bật định vị thành công! Bạn có thể bấm Điểm Danh ngay.');
+    },
+    (err) => {
+      if (err && err.code === 1) {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        if (isIOS) {
+          alert(
+            'CÁCH BẬT ĐỊNH VỊ TRÊN IPHONE:\n\n' +
+            '• Cách 1 (Nhanh ngay trên Safari): Chạm vào biểu tượng "AA" hoặc ổ khóa bên trái thanh địa chỉ web ➔ Cài đặt trang web ➔ Vị trí ➔ Chọn "Cho phép".\n\n' +
+            '• Cách 2 (Nếu đã lưu ra Màn hình chính): Mở Cài đặt iPhone ➔ Quyền riêng tư & Bảo mật ➔ Dịch vụ định vị ➔ Trang web Safari ➔ Chọn "Khi dùng ứng dụng".\n\n' +
+            'Sau khi bật xong, quay lại đây và bấm "Điểm Danh"!'
+          );
+        } else {
+          alert(
+            'CÁCH BẬT ĐỊNH VỊ TRÊN ANDROID (CHROME):\n\n' +
+            '1. Chạm vào biểu tượng ổ khóa (hoặc nút cài đặt) bên trái thanh địa chỉ web.\n' +
+            '2. Chọn "Quyền" (Permissions) ➔ Bật mục "Vị trí" (Location).\n' +
+            '3. Bấm tải lại trang và nhấn "Điểm Danh"!'
+          );
+        }
+      } else {
+        alert('Hãy kéo thanh điều khiển của điện thoại xuống và bật nút Vị trí (GPS) + Wi-Fi rồi bấm thử lại!');
+      }
+    },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
 }
  // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
     updateCurrentWeekDates();
