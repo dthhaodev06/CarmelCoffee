@@ -8798,9 +8798,9 @@ function submitSingleAttendance() {
       } else {
         cachedAttendanceLogs.unshift(result.record);
         const typeLabel = result.record.type === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
-        statusEl.textContent = `Điểm danh thành công (${typeLabel} lúc ${result.record.time})`;
+        statusEl.textContent = `Điểm danh thành công lúc ${result.record.time})`;
         statusEl.style.color = '#16a34a';
-        alert(`Điểm danh thành công (${typeLabel} lúc ${result.record.time})!`);
+        alert(`Điểm danh thành công lúc ${result.record.time})!`);
       }
     } catch (e) {
       statusEl.textContent = 'Lỗi kết nối máy chủ!';
