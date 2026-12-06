@@ -692,7 +692,7 @@ app.post('/api/attendance/checkin', requireAuth, async (req, res) => {
   if (distance > CARMEL_SHOP_LOCATION.radius) {
     return res.status(403).json({
       success: false,
-      message: 'Điểm danh không thành công (Bạn đang ở ngoài khu vực quán)'
+      message: 'Điểm danh không thành công'
     });
   }
 
