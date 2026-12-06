@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3511,6 +3512,7 @@
       font-size: 15.5px !important;
       border-radius: 13px !important;
     }
+
     /* CSS khung Tìm kiếm & Bộ lọc NVL giống mẫu */
     #tab-nvl .filter-card {
       background: #ffffff;
@@ -3549,7 +3551,7 @@
     }
 
     /* Thanh chuyển đổi Tất cả / Sắp hết chia đều 2 nửa */
-    #tab-nvl .filter-card .filter-group > div {
+    #tab-nvl .filter-card .filter-group>div {
       display: grid !important;
       grid-template-columns: 1fr 1fr;
       width: 100%;
@@ -3575,7 +3577,7 @@
     }
 
     /* Hàng 2 nút + Thêm NVL | Chốt Tồn Đầu Ngày và nút Đặt Lại Mặc Định bên dưới */
-    #tab-nvl .filter-card > div:last-child {
+    #tab-nvl .filter-card>div:last-child {
       display: grid !important;
       grid-template-columns: 1fr 1fr;
       gap: 10px !important;
@@ -3632,8 +3634,16 @@
     </div>
     <div class="menu-group-title">QUẢN LÝ BÁN HÀNG</div>
     <ul class="menu-list">
-      <li class="menu-item" id="menu-pos">
-        <a onclick="showTab('pos')"><span class="menu-text">Bấm Bill</span></a>
+      <li class="menu-item" id="menu-pos-parent">
+        <a onclick="togglePosSubmenu()"><span class="menu-text">Bấm Bill</span></a>
+        <ul class="submenu-list" id="posSubmenu">
+          <li class="submenu-item" id="menu-pos">
+            <a onclick="showTab('pos')"><span>Order</span></a>
+          </li>
+          <li class="submenu-item" id="menu-pos-receive">
+            <a onclick="showTab('pos-receive')"><span>Nhận Đơn</span></a>
+          </li>
+        </ul>
       </li>
     </ul>
     <div class="menu-group-title">QUẢN LÝ KHO</div>
@@ -3705,85 +3715,101 @@
       </div>
     </header>
     <div class="content-container">
-<!-- TAB ĐIỂM DANH CA LÀM VIỆC -->
-<section id="tab-checkin" style="display: none;">
-  <!-- 1. GIAO DIỆN FORM ĐIỂM DANH CHO NHÂN VIÊN -->
-  <div id="employeeCheckinView" style="max-width: 480px; margin: 0 auto; display: none;">
-    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 6px 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); margin-bottom: 16px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
-        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Tên</span>
-        <strong id="chkStaffName" style="color: #0369a1; font-size: 15.5px; font-weight: 700;">--</strong>
-      </div>
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
-        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Chức vụ</span>
-        <strong style="color: #0f172a; font-size: 15px; font-weight: 700;">Nhân viên Carmel Coffee</strong>
-      </div>
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
-        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Ca làm hôm nay</span>
-        <strong id="chkTodayShift" style="color: #16a34a; font-size: 15px; font-weight: 700;">--</strong>
-      </div>
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
-        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Ngày</span>
-        <strong id="chkTodayDate" style="color: #0f172a; font-size: 15px; font-weight: 600;">--/--/----</strong>
-      </div>
-      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0;">
-        <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Thời gian</span>
-        <strong id="chkLiveClock" style="color: #0f172a; font-size: 15px; font-weight: 700;">--:--</strong>
-      </div>
-    </div>
+      <!-- TAB ĐIỂM DANH CA LÀM VIỆC -->
+      <section id="tab-checkin" style="display: none;">
+        <!-- 1. GIAO DIỆN FORM ĐIỂM DANH CHO NHÂN VIÊN -->
+        <div id="employeeCheckinView" style="max-width: 480px; margin: 0 auto; display: none;">
+          <div
+            style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 6px 18px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); margin-bottom: 16px;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+              <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Tên</span>
+              <strong id="chkStaffName" style="color: #0369a1; font-size: 15.5px; font-weight: 700;">--</strong>
+            </div>
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+              <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Chức vụ</span>
+              <strong style="color: #0f172a; font-size: 15px; font-weight: 700;">Nhân viên Carmel Coffee</strong>
+            </div>
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+              <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Ca làm hôm nay</span>
+              <strong id="chkTodayShift" style="color: #16a34a; font-size: 15px; font-weight: 700;">--</strong>
+            </div>
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9;">
+              <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Ngày</span>
+              <strong id="chkTodayDate" style="color: #0f172a; font-size: 15px; font-weight: 600;">--/--/----</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0;">
+              <span style="color: #64748b; font-size: 14.5px; font-weight: 500;">Thời gian</span>
+              <strong id="chkLiveClock" style="color: #0f172a; font-size: 15px; font-weight: 700;">--:--</strong>
+            </div>
+          </div>
 
-    <div style="margin-bottom: 12px;">
-      <button type="button" id="btnSingleAttendance" class="btn-action" style="width: 100%; height: 48px; border-radius: 12px; font-size: 15.5px; font-weight: 700; background: #0369a1; box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);" onclick="submitSingleAttendance()">Điểm Danh</button>
-    </div>
+          <div style="margin-bottom: 12px;">
+            <button type="button" id="btnSingleAttendance" class="btn-action"
+              style="width: 100%; height: 48px; border-radius: 12px; font-size: 15.5px; font-weight: 700; background: #0369a1; box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);"
+              onclick="submitSingleAttendance()">Điểm Danh</button>
+          </div>
 
-<div id="gpsStatusText" style="text-align: center; font-size: 13.5px; font-weight: 600; color: #dc2626; margin-bottom: 12px;">
-      Đang kiểm tra vị trí tại quán...
-    </div>
+          <div id="gpsStatusText"
+            style="text-align: center; font-size: 13.5px; font-weight: 600; color: #dc2626; margin-bottom: 12px;">
+            Đang kiểm tra vị trí tại quán...
+          </div>
 
-    <!-- Nút xin cấp quyền định vị (Tự hiện khi trình duyệt chặn hoặc chưa cấp quyền) -->
-    <div id="gpsPermissionGuideBox" style="display: none; text-align: center; margin-bottom: 20px;">
-      <button type="button" class="btn-action" style="background: #d97706; border-radius: 10px; font-size: 13px; padding: 9px 16px; box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);" onclick="requestGpsPermissionGuide()">
-        Mở Hướng Dẫn Cấp Quyền Định Vị
-      </button>
-    </div>
+          <!-- Nút xin cấp quyền định vị (Tự hiện khi trình duyệt chặn hoặc chưa cấp quyền) -->
+          <div id="gpsPermissionGuideBox" style="display: none; text-align: center; margin-bottom: 20px;">
+            <button type="button" class="btn-action"
+              style="background: #d97706; border-radius: 10px; font-size: 13px; padding: 9px 16px; box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);"
+              onclick="requestGpsPermissionGuide()">
+              Mở Hướng Dẫn Cấp Quyền Định Vị
+            </button>
+          </div>
 
-    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
-      <span style="width: 22px; height: 22px; border-radius: 50%; background: #dc2626; color: #ffffff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">!</span>
-      <div style="font-size: 13px; color: #7f1d1d; line-height: 1.45;">
-        <strong>Lưu ý:</strong> Quản lý có thể đối soát và cập nhật trạng thái chấm công khi nhân viên đi muộn/về sớm, không đến ca hoặc điểm danh hộ.
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. GIAO DIỆN QUẢN LÝ: LẤY VỊ TRÍ QUÁN & LỊCH SỬ ĐIỂM DANH -->
-  <div id="managerCheckinView" style="display: none;">
-
-    <div class="data-card">
-      <div class="data-card-header">
-        <h3>Lịch Sử Điểm Danh Nhân Viên</h3>
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <input type="date" id="filterCheckinDate" onchange="loadCheckinHistoryByDate()" style="height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
-          <button type="button" class="btn-action btn-reset" style="height: 36px; padding: 0 12px; font-size: 12.5px;" onclick="loadAllCheckinHistory()">Tất Cả</button>
+          <div
+            style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start;">
+            <span
+              style="width: 22px; height: 22px; border-radius: 50%; background: #dc2626; color: #ffffff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">!</span>
+            <div style="font-size: 13px; color: #7f1d1d; line-height: 1.45;">
+              <strong>Lưu ý:</strong> Quản lý có thể đối soát và cập nhật trạng thái chấm công khi nhân viên đi muộn/về
+              sớm, không đến ca hoặc điểm danh hộ.
+            </div>
+          </div>
         </div>
-      </div>
-      <div style="overflow-x: auto;">
-        <table class="custom-table">
-          <thead>
-            <tr>
-              <th style="width: 50px; text-align: center;">STT</th>
-              <th>Nhân Viên</th>
-              <th style="text-align: center;">Ngày</th>
-              <th style="text-align: center;">Loại</th>
-              <th style="text-align: center;">Giờ Ghi Nhận</th>
-              <th style="text-align: center;">Thao Tác</th>
-            </tr>
-          </thead>
-          <tbody id="checkinHistoryBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
+
+        <!-- 2. GIAO DIỆN QUẢN LÝ: LẤY VỊ TRÍ QUÁN & LỊCH SỬ ĐIỂM DANH -->
+        <div id="managerCheckinView" style="display: none;">
+
+          <div class="data-card">
+            <div class="data-card-header">
+              <h3>Lịch Sử Điểm Danh Nhân Viên</h3>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <input type="date" id="filterCheckinDate" onchange="loadCheckinHistoryByDate()"
+                  style="height: 36px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px;">
+                <button type="button" class="btn-action btn-reset"
+                  style="height: 36px; padding: 0 12px; font-size: 12.5px;" onclick="loadAllCheckinHistory()">Tất
+                  Cả</button>
+              </div>
+            </div>
+            <div style="overflow-x: auto;">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th style="width: 50px; text-align: center;">STT</th>
+                    <th>Nhân Viên</th>
+                    <th style="text-align: center;">Ngày</th>
+                    <th style="text-align: center;">Loại</th>
+                    <th style="text-align: center;">Giờ Ghi Nhận</th>
+                    <th style="text-align: center;">Thao Tác</th>
+                  </tr>
+                </thead>
+                <tbody id="checkinHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
       <!-- TAB 0: BẤM BILL (QUẢN LÝ BÁN HÀNG) -->
       <section id="tab-pos" style="display: none;">
         <div class="pos-topbar-card">
@@ -3985,6 +4011,33 @@
             </div>
           </div>
         </div>
+      </section>
+      <!-- TAB CON BẤM BILL: NHẬN ĐƠN (MÀN HÌNH XEM BILL TỰ NHẢY) -->
+      <section id="tab-pos-receive" style="display: none;">
+        <div class="kitchen-toolbar">
+          <div class="kitchen-filter-group">
+            <button type="button" id="btnKitchenPending" class="kitchen-filter-btn active"
+              onclick="setKitchenFilter('pending')">
+              Chờ Pha (<span id="kitchenPendingCount">0</span>)
+            </button>
+            <button type="button" id="btnKitchenDone" class="kitchen-filter-btn" onclick="setKitchenFilter('done')">
+              Đã Xong (<span id="kitchenDoneCount">0</span>)
+            </button>
+            <button type="button" id="btnKitchenAll" class="kitchen-filter-btn" onclick="setKitchenFilter('all')">
+              Tất Cả
+            </button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="kitchenSyncStatus" style="font-size: 12px; font-weight: 600; color: #0f766e;">Tự động cập nhật:
+              3s</span>
+            <button type="button" class="btn-action"
+              style="height: 34px; padding: 0 12px; font-size: 12.5px; background: #0284c7;"
+              onclick="refreshKitchenOrders(true)">Tải Lại</button>
+          </div>
+        </div>
+
+        <div class="kitchen-orders-grid" id="kitchenOrdersGrid"></div>
       </section>
 
       <!-- TAB 1: NVL -->
@@ -5302,19 +5355,23 @@
         closeSidebarMobile();
       }
 
-      ['checkin', 'pos', 'nvl', 'shift', 'pass-shift', 'swap-shift', 'schedule', 'my-stats', 'salary', 'revenue', 'expense', 'accounts', 'profit', 'logs', 'profile'].forEach(t => {
+      ['checkin', 'pos', 'pos-receive', 'nvl', 'shift', 'pass-shift', 'swap-shift', 'schedule', 'my-stats', 'salary', 'revenue', 'expense', 'accounts', 'profit', 'logs', 'profile'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         if (sec) sec.style.display = (t === tab) ? 'block' : 'none';
         const menu = document.getElementById('menu-' + t);
         if (menu) menu.classList.toggle('active', t === tab);
       });
 
+      const menuPosParent = document.getElementById('menu-pos-parent');
+      if (menuPosParent) menuPosParent.classList.toggle('active', tab === 'pos' || tab === 'pos-receive');
+
       const menuTradeParent = document.getElementById('menu-trade-parent');
       if (menuTradeParent) menuTradeParent.classList.toggle('active', tab === 'pass-shift' || tab === 'swap-shift');
 
       const title = document.getElementById('pageTitle');
       if (tab === 'checkin') { title.innerHTML = '<strong>Điểm Danh</strong>'; initCheckinMapTab(); }
-      if (tab === 'pos') { title.innerHTML = '<strong>Bấm Bill</strong>'; initPosTab(); }
+      if (tab === 'pos') { title.innerHTML = '<strong>Order</strong>'; initPosTab(); } 
+      if (tab === 'pos-receive') { title.innerHTML = '<strong>Nhận Đơn</strong>'; initKitchenReceiveTab(); }
       if (tab === 'nvl') { title.innerHTML = '<strong>Thống Kê Kho Nguyên Vật Liệu</strong>'; renderTable(); }
       if (tab === 'shift') { title.innerHTML = '<strong>Cổng Đăng Ký Ca Làm Việc Hàng Tuần</strong>'; loadStaffCurrentSelection(); }
       if (tab === 'pass-shift') { title.innerHTML = '<strong>Yêu Cầu Pass Ca Làm Việc</strong>'; updateStaffDropdowns(); renderShiftRequests(); }
@@ -5461,7 +5518,7 @@
         alert('Lỗi kết nối máy chủ!');
       }
     }
-let currentInventoryFilter = 'all';
+    let currentInventoryFilter = 'all';
 
     function setInventoryFilter(mode) {
       currentInventoryFilter = mode;
@@ -5678,7 +5735,7 @@ let currentInventoryFilter = 'all';
         syncInventoryToBackend('Đặt lại kho mặc định', 'Khôi phục 23 NVL chuẩn');
       }
     }
-        function initScheduleGrid() {
+    function initScheduleGrid() {
       const grid = document.getElementById('scheduleGrid');
       grid.innerHTML = '';
       daysOfWeek.forEach(day => {
@@ -6620,329 +6677,329 @@ let currentInventoryFilter = 'all';
         tbody.appendChild(tr);
       });
     }
-function getSalaryPeriodLabel() {
-  const mode = document.getElementById('salaryViewMode')?.value || 'week';
-  if (mode === 'month') {
-    const m = document.getElementById('filterSalaryMonth')?.value || '';
-    if (m.includes('-')) {
-      const [y, mo] = m.split('-');
-      return `Tháng ${mo}/${y}`;
-    }
-    return 'Cả tháng';
-  }
-  return document.getElementById('salaryWeekDisplayLabel')?.textContent?.trim() || 'Theo tuần';
-}
-
-function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
-  if (typeof XLSX === 'undefined') {
-    alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
-    return;
-  }
-
-  const periodLabel = getSalaryPeriodLabel();
-  const rows = [
-    ['CARMEL COFFEE - PHIẾU LƯƠNG NHÂN VIÊN', ''],
-    [`Kỳ tính lương: ${periodLabel}  •  Ngày xuất: ${getLocalDateString()}`, ''],
-    ['', ''],
-    ['HẠNG MỤC CHI TIẾT', 'GIÁ TRỊ'],
-    ['Họ và tên nhân viên', staffName],
-    ['Tổng số ca làm việc', Number(shifts) || 0],
-    ['Tổng số giờ làm việc', Number(hours) || 0],
-    ['Mức lương cơ bản / giờ (VNĐ)', Number(rate) || 0],
-    ['TỔNG THỰC LÃNH (VNĐ)', Number(salary) || 0],
-    ['', ''],
-    ['Người lập phiếu', 'Xác nhận của nhân viên']
-  ];
-
-  const ws = XLSX.utils.aoa_to_sheet(rows);
-
-  // Gộp ô tiêu đề lớn
-  ws['!merges'] = [
-    { s: { r: 0, c: 0 }, e: { r: 0, c: 1 } },
-    { s: { r: 1, c: 0 }, e: { r: 1, c: 1 } }
-  ];
-
-  // Tăng chiều rộng cột & chiều cao dòng cho thoáng đẹp
-  ws['!cols'] = [{ wch: 34 }, { wch: 32 }];
-  ws['!rows'] = [
-    { hpt: 32 }, // Dòng 1: Tên quán & Tiêu đề
-    { hpt: 22 }, // Dòng 2: Kỳ tính lương
-    { hpt: 12 }, // Dòng 3: Khoảng trắng
-    { hpt: 26 }, // Dòng 4: Header bảng
-    { hpt: 24 }, // Dòng 5
-    { hpt: 24 }, // Dòng 6
-    { hpt: 24 }, // Dòng 7
-    { hpt: 24 }, // Dòng 8
-    { hpt: 28 }, // Dòng 9: Tổng thực lãnh
-    { hpt: 16 }, // Dòng 10
-    { hpt: 22 }  // Dòng 11: Chữ ký
-  ];
-
-  const thinBorder = {
-    top: { style: 'thin', color: { rgb: 'CBD5E1' } },
-    bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
-    left: { style: 'thin', color: { rgb: 'CBD5E1' } },
-    right: { style: 'thin', color: { rgb: 'CBD5E1' } }
-  };
-
-  // Decor Banner đầu phiếu (Tông nâu cà phê - vàng kem Carmel)
-  if (ws['A1']) {
-    ws['A1'].s = {
-      font: { name: 'Arial', sz: 14, bold: true, color: { rgb: 'FDE68A' } },
-      fill: { fgColor: { rgb: '241811' } },
-      alignment: { horizontal: 'center', vertical: 'center' }
-    };
-  }
-  if (ws['A2']) {
-    ws['A2'].s = {
-      font: { name: 'Arial', sz: 10, italic: true, color: { rgb: '475569' } },
-      fill: { fgColor: { rgb: 'FFFBEB' } },
-      alignment: { horizontal: 'center', vertical: 'center' },
-      border: thinBorder
-    };
-  }
-  if (ws['B2']) ws['B2'].s = { fill: { fgColor: { rgb: 'FFFBEB' } }, border: thinBorder };
-
-  // Decor Header bảng (Dòng 4)
-  ['A4', 'B4'].forEach((ref, idx) => {
-    if (ws[ref]) {
-      ws[ref].s = {
-        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
-        fill: { fgColor: { rgb: '0F766E' } },
-        alignment: { horizontal: idx === 0 ? 'left' : 'right', vertical: 'center' },
-        border: thinBorder
-      };
-    }
-  });
-
-  // Decor các dòng nội dung (Dòng 5 -> 8)
-  for (let r = 4; r <= 7; r++) {
-    const isEven = r % 2 === 1;
-    const rowFill = isEven ? 'F8FAFC' : 'FFFFFF';
-    const cellA = ws[XLSX.utils.encode_cell({ r, c: 0 })];
-    const cellB = ws[XLSX.utils.encode_cell({ r, c: 1 })];
-
-    if (cellA) {
-      cellA.s = {
-        font: { name: 'Arial', sz: 11, color: { rgb: '334155' } },
-        fill: { fgColor: { rgb: rowFill } },
-        alignment: { horizontal: 'left', vertical: 'center' },
-        border: thinBorder
-      };
-    }
-    if (cellB) {
-      cellB.s = {
-        font: { name: 'Arial', sz: 11, bold: r === 4, color: { rgb: '0F172A' } },
-        fill: { fgColor: { rgb: rowFill } },
-        alignment: { horizontal: 'right', vertical: 'center' },
-        border: thinBorder
-      };
-      if (r === 7) cellB.z = '#,##0';
-    }
-  }
-
-  // Decor Dòng Tổng Thực Lãnh (Dòng 9 - Nổi bật nền xanh ngọc nhạt)
-  if (ws['A9']) {
-    ws['A9'].s = {
-      font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '065F46' } },
-      fill: { fgColor: { rgb: 'DCFCE7' } },
-      alignment: { horizontal: 'left', vertical: 'center' },
-      border: {
-        top: { style: 'medium', color: { rgb: '16A34A' } },
-        bottom: { style: 'double', color: { rgb: '16A34A' } },
-        left: { style: 'thin', color: { rgb: '16A34A' } },
-        right: { style: 'thin', color: { rgb: '16A34A' } }
-      }
-    };
-  }
-  if (ws['B9']) {
-    ws['B9'].z = '#,##0';
-    ws['B9'].s = {
-      font: { name: 'Arial', sz: 13, bold: true, color: { rgb: '15803D' } },
-      fill: { fgColor: { rgb: 'DCFCE7' } },
-      alignment: { horizontal: 'right', vertical: 'center' },
-      border: {
-        top: { style: 'medium', color: { rgb: '16A34A' } },
-        bottom: { style: 'double', color: { rgb: '16A34A' } },
-        left: { style: 'thin', color: { rgb: '16A34A' } },
-        right: { style: 'thin', color: { rgb: '16A34A' } }
-      }
-    };
-  }
-
-  // Decor Dòng Chữ Ký (Dòng 11)
-  ['A11', 'B11'].forEach(ref => {
-    if (ws[ref]) {
-      ws[ref].s = {
-        font: { name: 'Arial', sz: 10, italic: true, bold: true, color: { rgb: '64748B' } },
-        alignment: { horizontal: 'center', vertical: 'center' }
-      };
-    }
-  });
-
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Phieu_Luong');
-
-  const safeName = removeVietnameseTones(staffName || 'NhanVien')
-    .replace(/[^a-zA-Z0-9]/g, '_')
-    .replace(/_+/g, '_');
-  XLSX.writeFile(wb, `PhieuLuong_${safeName}_${getLocalDateString()}.xlsx`);
-}
-
-function exportAllSalaryToExcel() {
-  if (typeof XLSX === 'undefined') {
-    alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
-    return;
-  }
-
-  const tbody = document.getElementById('salaryTableBody');
-  if (!tbody) return;
-
-  const periodLabel = getSalaryPeriodLabel();
-  const rowsData = [
-    ['CARMEL COFFEE - BẢNG CHẤM CÔNG & TÍNH LƯƠNG', '', '', '', '', '', ''],
-    [`Kỳ chấm công: ${periodLabel}  •  Ngày xuất: ${getLocalDateString()}`, '', '', '', '', '', ''],
-    ['', '', '', '', '', '', ''],
-    ['STT', 'Họ và tên nhân viên', 'Số ca', 'Tổng giờ', 'Mức lương/h', 'Tổng lương (VNĐ)', 'Trạng thái']
-  ];
-
-  let sumShifts = 0, sumHours = 0, sumSalary = 0;
-
-  tbody.querySelectorAll('tr').forEach((tr) => {
-    const tds = tr.querySelectorAll('td');
-    if (tds.length < 7) return;
-
-    const stt = parseInt(tds[0].innerText.trim(), 10) || 0;
-    const name = tds[1].innerText.trim();
-    const shifts = parseFloat(tds[2].innerText.replace(/[^\d.]/g, '')) || 0;
-    const hours = parseFloat(tds[3].innerText.replace(/[^\d.]/g, '')) || 0;
-    const rate = parseInt(tds[4].innerText.replace(/[^\d]/g, ''), 10) || 0;
-    const salary = parseInt(tds[5].innerText.replace(/[^\d]/g, ''), 10) || 0;
-    const status = tds[6].innerText.trim();
-
-    sumShifts += shifts;
-    sumHours += hours;
-    sumSalary += salary;
-
-    rowsData.push([stt, name, shifts, hours, rate, salary, status]);
-  });
-
-  rowsData.push(['', 'TỔNG CỘNG TOÀN QUÁN', sumShifts, Math.round(sumHours * 10) / 10, '', sumSalary, '']);
-
-  const ws = XLSX.utils.aoa_to_sheet(rowsData);
-
-  ws['!merges'] = [
-    { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
-    { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }
-  ];
-
-  ws['!cols'] = [
-    { wch: 7 },
-    { wch: 26 },
-    { wch: 11 },
-    { wch: 12 },
-    { wch: 16 },
-    { wch: 20 },
-    { wch: 15 }
-  ];
-
-  ws['!rows'] = rowsData.map((_, idx) => {
-    if (idx === 0) return { hpt: 32 };
-    if (idx === 1) return { hpt: 22 };
-    if (idx === 2) return { hpt: 12 };
-    if (idx === 3 || idx === rowsData.length - 1) return { hpt: 26 };
-    return { hpt: 23 };
-  });
-
-  const thinBorder = {
-    top: { style: 'thin', color: { rgb: 'CBD5E1' } },
-    bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
-    left: { style: 'thin', color: { rgb: 'CBD5E1' } },
-    right: { style: 'thin', color: { rgb: 'CBD5E1' } }
-  };
-
-  // Banner tiêu đề trên cùng
-  for (let c = 0; c <= 6; c++) {
-    const r0 = ws[XLSX.utils.encode_cell({ r: 0, c })];
-    const r1 = ws[XLSX.utils.encode_cell({ r: 1, c })];
-    if (r0) {
-      r0.s = {
-        font: { name: 'Arial', sz: 14, bold: true, color: { rgb: 'FDE68A' } },
-        fill: { fgColor: { rgb: '241811' } },
-        alignment: { horizontal: 'center', vertical: 'center' }
-      };
-    }
-    if (r1) {
-      r1.s = {
-        font: { name: 'Arial', sz: 10, italic: true, color: { rgb: '475569' } },
-        fill: { fgColor: { rgb: 'FFFBEB' } },
-        alignment: { horizontal: 'center', vertical: 'center' },
-        border: thinBorder
-      };
-    }
-  }
-
-  const headerRowIdx = 3;
-  const totalRowIdx = rowsData.length - 1;
-
-  // Header bảng & Dòng tổng cộng
-  for (let c = 0; c <= 6; c++) {
-    const hAlign = c === 1 ? 'left' : (c === 4 || c === 5 ? 'right' : 'center');
-    const hCell = ws[XLSX.utils.encode_cell({ r: headerRowIdx, c })];
-    if (hCell) {
-      hCell.s = {
-        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
-        fill: { fgColor: { rgb: '0F766E' } },
-        alignment: { horizontal: hAlign, vertical: 'center' },
-        border: thinBorder
-      };
-    }
-
-    const tCell = ws[XLSX.utils.encode_cell({ r: totalRowIdx, c })];
-    if (tCell) {
-      if (c === 5) tCell.z = '#,##0';
-      tCell.s = {
-        font: { name: 'Arial', sz: 11, bold: true, color: { rgb: c === 5 ? '15803D' : '0F172A' } },
-        fill: { fgColor: { rgb: 'DCFCE7' } },
-        alignment: { horizontal: hAlign, vertical: 'center' },
-        border: {
-          top: { style: 'medium', color: { rgb: '16A34A' } },
-          bottom: { style: 'double', color: { rgb: '16A34A' } },
-          left: { style: 'thin', color: { rgb: 'CBD5E1' } },
-          right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+    function getSalaryPeriodLabel() {
+      const mode = document.getElementById('salaryViewMode')?.value || 'week';
+      if (mode === 'month') {
+        const m = document.getElementById('filterSalaryMonth')?.value || '';
+        if (m.includes('-')) {
+          const [y, mo] = m.split('-');
+          return `Tháng ${mo}/${y}`;
         }
-      };
+        return 'Cả tháng';
+      }
+      return document.getElementById('salaryWeekDisplayLabel')?.textContent?.trim() || 'Theo tuần';
     }
-  }
 
-  // Các dòng nhân viên (Zebra striping trắng - xám nhạt)
-  for (let r = 4; r < totalRowIdx; r++) {
-    const bgHex = r % 2 === 1 ? 'F8FAFC' : 'FFFFFF';
-    for (let c = 0; c <= 6; c++) {
-      const cell = ws[XLSX.utils.encode_cell({ r, c })];
-      if (!cell) continue;
+    function exportSingleStaffSalaryExcel(staffName, shifts, hours, rate, salary) {
+      if (typeof XLSX === 'undefined') {
+        alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
+        return;
+      }
 
-      const align = c === 1 ? 'left' : (c === 4 || c === 5 ? 'right' : 'center');
-      if ((c === 4 || c === 5) && typeof cell.v === 'number') cell.z = '#,##0';
+      const periodLabel = getSalaryPeriodLabel();
+      const rows = [
+        ['CARMEL COFFEE - PHIẾU LƯƠNG NHÂN VIÊN', ''],
+        [`Kỳ tính lương: ${periodLabel}  •  Ngày xuất: ${getLocalDateString()}`, ''],
+        ['', ''],
+        ['HẠNG MỤC CHI TIẾT', 'GIÁ TRỊ'],
+        ['Họ và tên nhân viên', staffName],
+        ['Tổng số ca làm việc', Number(shifts) || 0],
+        ['Tổng số giờ làm việc', Number(hours) || 0],
+        ['Mức lương cơ bản / giờ (VNĐ)', Number(rate) || 0],
+        ['TỔNG THỰC LÃNH (VNĐ)', Number(salary) || 0],
+        ['', ''],
+        ['Người lập phiếu', 'Xác nhận của nhân viên']
+      ];
 
-      cell.s = {
-        font: {
-          name: 'Arial',
-          sz: 11,
-          bold: c === 1 || c === 5,
-          color: { rgb: c === 5 ? '16A34A' : '1E293B' }
-        },
-        fill: { fgColor: { rgb: bgHex } },
-        alignment: { horizontal: align, vertical: 'center' },
-        border: thinBorder
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+
+      // Gộp ô tiêu đề lớn
+      ws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 1 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 1 } }
+      ];
+
+      // Tăng chiều rộng cột & chiều cao dòng cho thoáng đẹp
+      ws['!cols'] = [{ wch: 34 }, { wch: 32 }];
+      ws['!rows'] = [
+        { hpt: 32 }, // Dòng 1: Tên quán & Tiêu đề
+        { hpt: 22 }, // Dòng 2: Kỳ tính lương
+        { hpt: 12 }, // Dòng 3: Khoảng trắng
+        { hpt: 26 }, // Dòng 4: Header bảng
+        { hpt: 24 }, // Dòng 5
+        { hpt: 24 }, // Dòng 6
+        { hpt: 24 }, // Dòng 7
+        { hpt: 24 }, // Dòng 8
+        { hpt: 28 }, // Dòng 9: Tổng thực lãnh
+        { hpt: 16 }, // Dòng 10
+        { hpt: 22 }  // Dòng 11: Chữ ký
+      ];
+
+      const thinBorder = {
+        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
       };
-    }
-  }
 
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'Bang_Cham_Cong');
-  XLSX.writeFile(wb, `BangChamCong_Carmel_${getLocalDateString()}.xlsx`);
-} const dayNames = { t2: 'Thứ 2', t3: 'Thứ 3', t4: 'Thứ 4', t5: 'Thứ 5', t6: 'Thứ 6', t7: 'Thứ 7', cn: 'Chủ Nhật' };
+      // Decor Banner đầu phiếu (Tông nâu cà phê - vàng kem Carmel)
+      if (ws['A1']) {
+        ws['A1'].s = {
+          font: { name: 'Arial', sz: 14, bold: true, color: { rgb: 'FDE68A' } },
+          fill: { fgColor: { rgb: '241811' } },
+          alignment: { horizontal: 'center', vertical: 'center' }
+        };
+      }
+      if (ws['A2']) {
+        ws['A2'].s = {
+          font: { name: 'Arial', sz: 10, italic: true, color: { rgb: '475569' } },
+          fill: { fgColor: { rgb: 'FFFBEB' } },
+          alignment: { horizontal: 'center', vertical: 'center' },
+          border: thinBorder
+        };
+      }
+      if (ws['B2']) ws['B2'].s = { fill: { fgColor: { rgb: 'FFFBEB' } }, border: thinBorder };
+
+      // Decor Header bảng (Dòng 4)
+      ['A4', 'B4'].forEach((ref, idx) => {
+        if (ws[ref]) {
+          ws[ref].s = {
+            font: { name: 'Arial', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
+            fill: { fgColor: { rgb: '0F766E' } },
+            alignment: { horizontal: idx === 0 ? 'left' : 'right', vertical: 'center' },
+            border: thinBorder
+          };
+        }
+      });
+
+      // Decor các dòng nội dung (Dòng 5 -> 8)
+      for (let r = 4; r <= 7; r++) {
+        const isEven = r % 2 === 1;
+        const rowFill = isEven ? 'F8FAFC' : 'FFFFFF';
+        const cellA = ws[XLSX.utils.encode_cell({ r, c: 0 })];
+        const cellB = ws[XLSX.utils.encode_cell({ r, c: 1 })];
+
+        if (cellA) {
+          cellA.s = {
+            font: { name: 'Arial', sz: 11, color: { rgb: '334155' } },
+            fill: { fgColor: { rgb: rowFill } },
+            alignment: { horizontal: 'left', vertical: 'center' },
+            border: thinBorder
+          };
+        }
+        if (cellB) {
+          cellB.s = {
+            font: { name: 'Arial', sz: 11, bold: r === 4, color: { rgb: '0F172A' } },
+            fill: { fgColor: { rgb: rowFill } },
+            alignment: { horizontal: 'right', vertical: 'center' },
+            border: thinBorder
+          };
+          if (r === 7) cellB.z = '#,##0';
+        }
+      }
+
+      // Decor Dòng Tổng Thực Lãnh (Dòng 9 - Nổi bật nền xanh ngọc nhạt)
+      if (ws['A9']) {
+        ws['A9'].s = {
+          font: { name: 'Arial', sz: 11, bold: true, color: { rgb: '065F46' } },
+          fill: { fgColor: { rgb: 'DCFCE7' } },
+          alignment: { horizontal: 'left', vertical: 'center' },
+          border: {
+            top: { style: 'medium', color: { rgb: '16A34A' } },
+            bottom: { style: 'double', color: { rgb: '16A34A' } },
+            left: { style: 'thin', color: { rgb: '16A34A' } },
+            right: { style: 'thin', color: { rgb: '16A34A' } }
+          }
+        };
+      }
+      if (ws['B9']) {
+        ws['B9'].z = '#,##0';
+        ws['B9'].s = {
+          font: { name: 'Arial', sz: 13, bold: true, color: { rgb: '15803D' } },
+          fill: { fgColor: { rgb: 'DCFCE7' } },
+          alignment: { horizontal: 'right', vertical: 'center' },
+          border: {
+            top: { style: 'medium', color: { rgb: '16A34A' } },
+            bottom: { style: 'double', color: { rgb: '16A34A' } },
+            left: { style: 'thin', color: { rgb: '16A34A' } },
+            right: { style: 'thin', color: { rgb: '16A34A' } }
+          }
+        };
+      }
+
+      // Decor Dòng Chữ Ký (Dòng 11)
+      ['A11', 'B11'].forEach(ref => {
+        if (ws[ref]) {
+          ws[ref].s = {
+            font: { name: 'Arial', sz: 10, italic: true, bold: true, color: { rgb: '64748B' } },
+            alignment: { horizontal: 'center', vertical: 'center' }
+          };
+        }
+      });
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Phieu_Luong');
+
+      const safeName = removeVietnameseTones(staffName || 'NhanVien')
+        .replace(/[^a-zA-Z0-9]/g, '_')
+        .replace(/_+/g, '_');
+      XLSX.writeFile(wb, `PhieuLuong_${safeName}_${getLocalDateString()}.xlsx`);
+    }
+
+    function exportAllSalaryToExcel() {
+      if (typeof XLSX === 'undefined') {
+        alert('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây!');
+        return;
+      }
+
+      const tbody = document.getElementById('salaryTableBody');
+      if (!tbody) return;
+
+      const periodLabel = getSalaryPeriodLabel();
+      const rowsData = [
+        ['CARMEL COFFEE - BẢNG CHẤM CÔNG & TÍNH LƯƠNG', '', '', '', '', '', ''],
+        [`Kỳ chấm công: ${periodLabel}  •  Ngày xuất: ${getLocalDateString()}`, '', '', '', '', '', ''],
+        ['', '', '', '', '', '', ''],
+        ['STT', 'Họ và tên nhân viên', 'Số ca', 'Tổng giờ', 'Mức lương/h', 'Tổng lương (VNĐ)', 'Trạng thái']
+      ];
+
+      let sumShifts = 0, sumHours = 0, sumSalary = 0;
+
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        const tds = tr.querySelectorAll('td');
+        if (tds.length < 7) return;
+
+        const stt = parseInt(tds[0].innerText.trim(), 10) || 0;
+        const name = tds[1].innerText.trim();
+        const shifts = parseFloat(tds[2].innerText.replace(/[^\d.]/g, '')) || 0;
+        const hours = parseFloat(tds[3].innerText.replace(/[^\d.]/g, '')) || 0;
+        const rate = parseInt(tds[4].innerText.replace(/[^\d]/g, ''), 10) || 0;
+        const salary = parseInt(tds[5].innerText.replace(/[^\d]/g, ''), 10) || 0;
+        const status = tds[6].innerText.trim();
+
+        sumShifts += shifts;
+        sumHours += hours;
+        sumSalary += salary;
+
+        rowsData.push([stt, name, shifts, hours, rate, salary, status]);
+      });
+
+      rowsData.push(['', 'TỔNG CỘNG TOÀN QUÁN', sumShifts, Math.round(sumHours * 10) / 10, '', sumSalary, '']);
+
+      const ws = XLSX.utils.aoa_to_sheet(rowsData);
+
+      ws['!merges'] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 6 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 6 } }
+      ];
+
+      ws['!cols'] = [
+        { wch: 7 },
+        { wch: 26 },
+        { wch: 11 },
+        { wch: 12 },
+        { wch: 16 },
+        { wch: 20 },
+        { wch: 15 }
+      ];
+
+      ws['!rows'] = rowsData.map((_, idx) => {
+        if (idx === 0) return { hpt: 32 };
+        if (idx === 1) return { hpt: 22 };
+        if (idx === 2) return { hpt: 12 };
+        if (idx === 3 || idx === rowsData.length - 1) return { hpt: 26 };
+        return { hpt: 23 };
+      });
+
+      const thinBorder = {
+        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+      };
+
+      // Banner tiêu đề trên cùng
+      for (let c = 0; c <= 6; c++) {
+        const r0 = ws[XLSX.utils.encode_cell({ r: 0, c })];
+        const r1 = ws[XLSX.utils.encode_cell({ r: 1, c })];
+        if (r0) {
+          r0.s = {
+            font: { name: 'Arial', sz: 14, bold: true, color: { rgb: 'FDE68A' } },
+            fill: { fgColor: { rgb: '241811' } },
+            alignment: { horizontal: 'center', vertical: 'center' }
+          };
+        }
+        if (r1) {
+          r1.s = {
+            font: { name: 'Arial', sz: 10, italic: true, color: { rgb: '475569' } },
+            fill: { fgColor: { rgb: 'FFFBEB' } },
+            alignment: { horizontal: 'center', vertical: 'center' },
+            border: thinBorder
+          };
+        }
+      }
+
+      const headerRowIdx = 3;
+      const totalRowIdx = rowsData.length - 1;
+
+      // Header bảng & Dòng tổng cộng
+      for (let c = 0; c <= 6; c++) {
+        const hAlign = c === 1 ? 'left' : (c === 4 || c === 5 ? 'right' : 'center');
+        const hCell = ws[XLSX.utils.encode_cell({ r: headerRowIdx, c })];
+        if (hCell) {
+          hCell.s = {
+            font: { name: 'Arial', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
+            fill: { fgColor: { rgb: '0F766E' } },
+            alignment: { horizontal: hAlign, vertical: 'center' },
+            border: thinBorder
+          };
+        }
+
+        const tCell = ws[XLSX.utils.encode_cell({ r: totalRowIdx, c })];
+        if (tCell) {
+          if (c === 5) tCell.z = '#,##0';
+          tCell.s = {
+            font: { name: 'Arial', sz: 11, bold: true, color: { rgb: c === 5 ? '15803D' : '0F172A' } },
+            fill: { fgColor: { rgb: 'DCFCE7' } },
+            alignment: { horizontal: hAlign, vertical: 'center' },
+            border: {
+              top: { style: 'medium', color: { rgb: '16A34A' } },
+              bottom: { style: 'double', color: { rgb: '16A34A' } },
+              left: { style: 'thin', color: { rgb: 'CBD5E1' } },
+              right: { style: 'thin', color: { rgb: 'CBD5E1' } }
+            }
+          };
+        }
+      }
+
+      // Các dòng nhân viên (Zebra striping trắng - xám nhạt)
+      for (let r = 4; r < totalRowIdx; r++) {
+        const bgHex = r % 2 === 1 ? 'F8FAFC' : 'FFFFFF';
+        for (let c = 0; c <= 6; c++) {
+          const cell = ws[XLSX.utils.encode_cell({ r, c })];
+          if (!cell) continue;
+
+          const align = c === 1 ? 'left' : (c === 4 || c === 5 ? 'right' : 'center');
+          if ((c === 4 || c === 5) && typeof cell.v === 'number') cell.z = '#,##0';
+
+          cell.s = {
+            font: {
+              name: 'Arial',
+              sz: 11,
+              bold: c === 1 || c === 5,
+              color: { rgb: c === 5 ? '16A34A' : '1E293B' }
+            },
+            fill: { fgColor: { rgb: bgHex } },
+            alignment: { horizontal: align, vertical: 'center' },
+            border: thinBorder
+          };
+        }
+      }
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Bang_Cham_Cong');
+      XLSX.writeFile(wb, `BangChamCong_Carmel_${getLocalDateString()}.xlsx`);
+    } const dayNames = { t2: 'Thứ 2', t3: 'Thứ 3', t4: 'Thứ 4', t5: 'Thứ 5', t6: 'Thứ 6', t7: 'Thứ 7', cn: 'Chủ Nhật' };
 
     function updateCurrentWeekDates() {
       const monday = getMondayDate(currentWeekOffset);
@@ -7761,8 +7818,8 @@ function exportAllSalaryToExcel() {
 
       syncDataFromServer();
       if (document.getElementById('tab-checkin')?.style.display !== 'none' && currentUser?.role === 'manager') {
-  initCheckinMapTab();
-}
+        initCheckinMapTab();
+      }
       if (document.getElementById('tab-logs')?.style.display !== 'none') {
         loadAuditLogs();
       }
@@ -8518,6 +8575,7 @@ function exportAllSalaryToExcel() {
         staff: currentUser ? currentUser.name : 'Nhân viên',
         orderType: posOrderType,
         paymentMethod: posPaymentMethod,
+        kitchenStatus: 'pending',
         totalAmount,
         items: itemsSnapshot
       };
@@ -8666,204 +8724,358 @@ function exportAllSalaryToExcel() {
         isSavingData = false;
       }
     }
-// =========================================================================
-// =========================================================================
-// ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
-// =========================================================================
-let cachedShopGps = { lat: 10.805262, lng: 106.623887, radius: 100 };
-let cachedAttendanceLogs = [];
-let checkinClockInterval = null;
+    let kitchenFilterMode = 'pending';
+    let seenKitchenOrderIds = new Set();
+    let kitchenPollInterval = null;
 
-function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
-  const R = 6371000;
-  const toRad = deg => deg * Math.PI / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-            Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-
-function getTodayShiftLabelForStaff(staffName) {
-  const dayMap = ['cn', 't2', 't3', 't4', 't5', 't6', 't7'];
-  const todayKey = dayMap[new Date().getDay()];
-  const rostersByWeek = JSON.parse(localStorage.getItem('carmel_rosters_by_week')) || {};
-  const thisWeekKey = getWeekKey(0);
-  const roster = rostersByWeek[thisWeekKey] || JSON.parse(localStorage.getItem('carmel_master_roster')) || {};
-  const shift = roster[staffName] && roster[staffName][todayKey];
-  return (shift && shift !== 'Off') ? shift : 'Không có ca (Off)';
-}
-
-function startCheckinLiveClock() {
-  if (checkinClockInterval) clearInterval(checkinClockInterval);
-  const updateClock = () => {
-    const now = new Date();
-    const dStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-    const tStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-    const dateEl = document.getElementById('chkTodayDate');
-    const timeEl = document.getElementById('chkLiveClock');
-    if (dateEl) dateEl.textContent = dStr;
-    if (timeEl) timeEl.textContent = tStr;
-  };
-  updateClock();
-  checkinClockInterval = setInterval(updateClock, 1000);
-}
-
-async function initCheckinMapTab() {
-  const isManager = currentUser && currentUser.role === 'manager';
-  const empView = document.getElementById('employeeCheckinView');
-  const mgrView = document.getElementById('managerCheckinView');
-
-  if (empView) empView.style.display = isManager ? 'none' : 'block';
-  if (mgrView) mgrView.style.display = isManager ? 'block' : 'none';
-
-  try {
-    const res = await apiFetch('/api/attendance/today?all=1');
-    const data = await res.json();
-    if (res.ok && data.success) {
-      cachedShopGps = data.shopConfig || cachedShopGps;
-      cachedAttendanceLogs = data.logs || [];
+    function togglePosSubmenu() {
+      const sub = document.getElementById('posSubmenu');
+      if (sub) sub.style.display = sub.style.display === 'none' ? 'block' : 'none';
     }
-  } catch (e) {}
 
-  if (isManager) {
-    const dateFilter = document.getElementById('filterCheckinDate');
-    if (dateFilter && !dateFilter.value) dateFilter.value = getLocalDateString();
-    loadCheckinHistoryByDate();
-  } else {
-    document.getElementById('chkStaffName').textContent = currentUser.name;
-    document.getElementById('chkTodayShift').textContent = getTodayShiftLabelForStaff(currentUser.name);
-    startCheckinLiveClock();
-    checkSilentGpsStatus();
-  }
-}
+    function initKitchenReceiveTab() {
+      const orders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+      orders.forEach(o => seenKitchenOrderIds.add(o.id));
+      renderKitchenOrders();
+      refreshKitchenOrders(false);
 
-function checkSilentGpsStatus() {
-  const statusEl = document.getElementById('gpsStatusText');
-  if (!statusEl) return;
-
-  if (!navigator.geolocation) {
-    statusEl.textContent = 'Thiết bị không hỗ trợ định vị!';
-    statusEl.style.color = '#dc2626';
-    return;
-  }
-
-  statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
-  statusEl.style.color = '#d97706';
-
-  navigator.geolocation.getCurrentPosition(pos => {
-    const dist = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, cachedShopGps.lat, cachedShopGps.lng);
-    if (dist <= cachedShopGps.radius) {
-      statusEl.textContent = 'Đã xác nhận vị trí tại Carmel Coffee — Sẵn sàng điểm danh!';
-      statusEl.style.color = '#16a34a';
-    } else {
-      statusEl.textContent = 'Vui lòng di chuyển đến quán Carmel Coffee để điểm danh!';
-      statusEl.style.color = '#dc2626';
+      if (kitchenPollInterval) clearInterval(kitchenPollInterval);
+      kitchenPollInterval = setInterval(() => {
+        const sec = document.getElementById('tab-pos-receive');
+        if (!sec || sec.style.display === 'none') return;
+        refreshKitchenOrders(false);
+      }, 3000);
     }
-  }, () => {
-    statusEl.textContent = 'Vui lòng bật Vị trí (Location) trên điện thoại để điểm danh!';
-    statusEl.style.color = '#dc2626';
-  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
-}
 
-function submitSingleAttendance() {
-  if (!navigator.geolocation) return alert('Thiết bị không hỗ trợ định vị!');
+    function setKitchenFilter(mode) {
+      kitchenFilterMode = mode;
+      document.getElementById('btnKitchenPending')?.classList.toggle('active', mode === 'pending');
+      document.getElementById('btnKitchenDone')?.classList.toggle('active', mode === 'done');
+      document.getElementById('btnKitchenAll')?.classList.toggle('active', mode === 'all');
+      renderKitchenOrders();
+    }
 
-  const btn = document.getElementById('btnSingleAttendance');
-  const statusEl = document.getElementById('gpsStatusText');
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = 'Đang xác thực vị trí...';
-  }
-  statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
-  statusEl.style.color = '#d97706';
+    async function refreshKitchenOrders(showToast = false) {
+      try {
+        const res = await apiFetch('/api/data');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.carmel_pos_orders)) return;
 
-  navigator.geolocation.getCurrentPosition(async (pos) => {
-    try {
-      const res = await apiFetch('/api/attendance/checkin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          accuracy: pos.coords.accuracy
+        const prevOrders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+        const prevIds = new Set(prevOrders.map(o => o.id));
+        const newlyArrivedIds = data.carmel_pos_orders
+          .filter(o => !prevIds.has(o.id) && (o.kitchenStatus || 'pending') === 'pending')
+          .map(o => o.id);
+
+        localStorage.setItem('carmel_pos_orders', JSON.stringify(data.carmel_pos_orders));
+        renderKitchenOrders(new Set(newlyArrivedIds));
+
+        const statusEl = document.getElementById('kitchenSyncStatus');
+        if (statusEl) {
+          const now = new Date();
+          statusEl.textContent = `Cập nhật ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        }
+        if (showToast) alert('Đã cập nhật danh sách đơn mới nhất!');
+      } catch (e) {
+        console.warn('Lỗi tải đơn nhận về:', e);
+      }
+    }
+
+    function renderKitchenOrders(newlyArrivedSet = new Set()) {
+      const grid = document.getElementById('kitchenOrdersGrid');
+      if (!grid) return;
+
+      const allOrders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+      const pendingCount = allOrders.filter(o => (o.kitchenStatus || 'pending') === 'pending').length;
+      const doneCount = allOrders.filter(o => o.kitchenStatus === 'done').length;
+
+      const pBadge = document.getElementById('kitchenPendingCount');
+      const dBadge = document.getElementById('kitchenDoneCount');
+      if (pBadge) pBadge.textContent = pendingCount;
+      if (dBadge) dBadge.textContent = doneCount;
+
+      const filtered = allOrders
+        .filter(o => {
+          const st = o.kitchenStatus || 'pending';
+          if (kitchenFilterMode === 'all') return true;
+          return st === kitchenFilterMode;
         })
-      });
-      const result = await res.json();
-      if (!res.ok || !result.success) {
-        statusEl.textContent = result.message || 'Điểm danh không thành công';
-        statusEl.style.color = '#dc2626';
-        alert(result.message || 'Điểm danh không thành công!');
+        .slice()
+        .reverse();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; background: #fff; border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 32px; text-align: center; color: #94a3b8;">Hiện chưa có đơn nào trong mục này.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(ord => {
+        const isDone = ord.kitchenStatus === 'done';
+        const isFlash = newlyArrivedSet.has(ord.id);
+        const itemsHtml = (ord.items || []).map(it => {
+          const noteText = Array.isArray(it.notes) && it.notes.length > 0 ? it.notes.join(', ') : '';
+          return `
+        <div class="kitchen-item-row">
+          <div>
+            <div style="font-size: 14px; font-weight: 700; color: #0f172a;">${escapeHtml(it.name)}</div>
+            ${noteText ? `<div style="font-size: 12px; font-weight: 600; color: #b45309; margin-top: 2px;">Ghi chú: ${escapeHtml(noteText)}</div>` : ''}
+          </div>
+          <span style="background: #f1f5f9; color: #0f172a; font-weight: 800; padding: 3px 9px; border-radius: 8px; font-size: 13px; white-space: nowrap;">x${it.qty}</span>
+        </div>
+      `;
+        }).join('');
+
+        return `
+      <div class="kitchen-order-card ${isDone ? 'is-done' : ''} ${isFlash ? 'is-new-flash' : ''}">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <div>
+            <strong style="font-size: 15px; color: #0f172a;">${escapeHtml(ord.time || '--:--')}</strong>
+            <span style="margin-left: 6px; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: ${ord.orderType === 'Mang Đi' ? '#fef3c7' : '#dcfce7'}; color: ${ord.orderType === 'Mang Đi' ? '#b45309' : '#15803d'};">
+              ${escapeHtml(ord.orderType || 'Mang Đi')}
+            </span>
+          </div>
+          <span style="font-size: 11.5px; font-weight: 700; color: ${isDone ? '#15803d' : '#d97706'};">
+            ${isDone ? `Đã xong (${escapeHtml(ord.doneAt || '')})` : 'Chờ pha'}
+          </span>
+        </div>
+
+        <div style="font-size: 12px; color: #64748b;">
+          Order: <strong>${escapeHtml(ord.staff || '--')}</strong> • ${escapeHtml(ord.paymentMethod || '')} • <strong>${Number(ord.totalAmount || 0).toLocaleString('vi-VN')}đ</strong>
+        </div>
+
+        <div style="background: #f8fafc; border-radius: 10px; padding: 8px 10px;">
+          ${itemsHtml}
+        </div>
+
+        <button
+          type="button"
+          class="btn-action ${isDone ? 'btn-reset' : 'btn-success'}"
+          style="width: 100%; height: 38px; font-size: 13px;"
+          onclick="toggleKitchenOrderStatus(${ord.id}, '${isDone ? 'pending' : 'done'}')"
+        >
+          ${isDone ? 'Chuyển Lại Chờ Pha' : 'Xong Đơn'}
+        </button>
+      </div>
+    `;
+      }).join('');
+    }
+
+    async function toggleKitchenOrderStatus(orderId, nextStatus) {
+      isSavingData = true;
+      try {
+        const res = await apiFetch(`/api/pos/orders/${orderId}/kitchen-status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: nextStatus })
+        });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success && Array.isArray(result.orders)) {
+          localStorage.setItem('carmel_pos_orders', JSON.stringify(result.orders));
+          renderKitchenOrders();
+        }
+      } finally {
+        isSavingData = false;
+      }
+    }
+
+    // =========================================================================
+    // =========================================================================
+    // ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
+    // =========================================================================
+    let cachedShopGps = { lat: 10.805262, lng: 106.623887, radius: 100 };
+    let cachedAttendanceLogs = [];
+    let checkinClockInterval = null;
+
+    function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = deg => deg * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function getTodayShiftLabelForStaff(staffName) {
+      const dayMap = ['cn', 't2', 't3', 't4', 't5', 't6', 't7'];
+      const todayKey = dayMap[new Date().getDay()];
+      const rostersByWeek = JSON.parse(localStorage.getItem('carmel_rosters_by_week')) || {};
+      const thisWeekKey = getWeekKey(0);
+      const roster = rostersByWeek[thisWeekKey] || JSON.parse(localStorage.getItem('carmel_master_roster')) || {};
+      const shift = roster[staffName] && roster[staffName][todayKey];
+      return (shift && shift !== 'Off') ? shift : 'Không có ca (Off)';
+    }
+
+    function startCheckinLiveClock() {
+      if (checkinClockInterval) clearInterval(checkinClockInterval);
+      const updateClock = () => {
+        const now = new Date();
+        const dStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+        const tStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        const dateEl = document.getElementById('chkTodayDate');
+        const timeEl = document.getElementById('chkLiveClock');
+        if (dateEl) dateEl.textContent = dStr;
+        if (timeEl) timeEl.textContent = tStr;
+      };
+      updateClock();
+      checkinClockInterval = setInterval(updateClock, 1000);
+    }
+
+    async function initCheckinMapTab() {
+      const isManager = currentUser && currentUser.role === 'manager';
+      const empView = document.getElementById('employeeCheckinView');
+      const mgrView = document.getElementById('managerCheckinView');
+
+      if (empView) empView.style.display = isManager ? 'none' : 'block';
+      if (mgrView) mgrView.style.display = isManager ? 'block' : 'none';
+
+      try {
+        const res = await apiFetch('/api/attendance/today?all=1');
+        const data = await res.json();
+        if (res.ok && data.success) {
+          cachedShopGps = data.shopConfig || cachedShopGps;
+          cachedAttendanceLogs = data.logs || [];
+        }
+      } catch (e) { }
+
+      if (isManager) {
+        const dateFilter = document.getElementById('filterCheckinDate');
+        if (dateFilter && !dateFilter.value) dateFilter.value = getLocalDateString();
+        loadCheckinHistoryByDate();
       } else {
-        cachedAttendanceLogs.unshift(result.record);
-        const typeLabel = result.record.type === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
-        statusEl.textContent = `Điểm danh thành công lúc ${result.record.time})`;
-        statusEl.style.color = '#16a34a';
-        alert(`Điểm danh thành công lúc ${result.record.time})!`);
+        document.getElementById('chkStaffName').textContent = currentUser.name;
+        document.getElementById('chkTodayShift').textContent = getTodayShiftLabelForStaff(currentUser.name);
+        startCheckinLiveClock();
+        checkSilentGpsStatus();
       }
-    } catch (e) {
-      statusEl.textContent = 'Lỗi kết nối máy chủ!';
-      statusEl.style.color = '#dc2626';
-      alert('Lỗi kết nối máy chủ!');
-    } finally {
+    }
+
+    function checkSilentGpsStatus() {
+      const statusEl = document.getElementById('gpsStatusText');
+      if (!statusEl) return;
+
+      if (!navigator.geolocation) {
+        statusEl.textContent = 'Thiết bị không hỗ trợ định vị!';
+        statusEl.style.color = '#dc2626';
+        return;
+      }
+
+      statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
+      statusEl.style.color = '#d97706';
+
+      navigator.geolocation.getCurrentPosition(pos => {
+        const dist = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, cachedShopGps.lat, cachedShopGps.lng);
+        if (dist <= cachedShopGps.radius) {
+          statusEl.textContent = 'Đã xác nhận vị trí tại Carmel Coffee — Sẵn sàng điểm danh!';
+          statusEl.style.color = '#16a34a';
+        } else {
+          statusEl.textContent = 'Vui lòng di chuyển đến quán Carmel Coffee để điểm danh!';
+          statusEl.style.color = '#dc2626';
+        }
+      }, () => {
+        statusEl.textContent = 'Vui lòng bật Vị trí (Location) trên điện thoại để điểm danh!';
+        statusEl.style.color = '#dc2626';
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    }
+
+    function submitSingleAttendance() {
+      if (!navigator.geolocation) return alert('Thiết bị không hỗ trợ định vị!');
+
+      const btn = document.getElementById('btnSingleAttendance');
+      const statusEl = document.getElementById('gpsStatusText');
       if (btn) {
-        btn.disabled = false;
-        btn.textContent = 'Điểm Danh';
+        btn.disabled = true;
+        btn.textContent = 'Đang xác thực vị trí...';
+      }
+      statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
+      statusEl.style.color = '#d97706';
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        try {
+          const res = await apiFetch('/api/attendance/checkin', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              accuracy: pos.coords.accuracy
+            })
+          });
+          const result = await res.json();
+          if (!res.ok || !result.success) {
+            statusEl.textContent = result.message || 'Điểm danh không thành công';
+            statusEl.style.color = '#dc2626';
+            alert(result.message || 'Điểm danh không thành công!');
+          } else {
+            cachedAttendanceLogs.unshift(result.record);
+            const typeLabel = result.record.type === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
+            statusEl.textContent = `Điểm danh thành công lúc ${result.record.time})`;
+            statusEl.style.color = '#16a34a';
+            alert(`Điểm danh thành công lúc ${result.record.time})!`);
+          }
+        } catch (e) {
+          statusEl.textContent = 'Lỗi kết nối máy chủ!';
+          statusEl.style.color = '#dc2626';
+          alert('Lỗi kết nối máy chủ!');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Điểm Danh';
+          }
+        }
+      }, () => {
+        statusEl.textContent = 'Vui lòng bật Vị trí (Location) để điểm danh!';
+        statusEl.style.color = '#dc2626';
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Điểm Danh';
+        }
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    }
+
+    function loadCheckinHistoryByDate() {
+      const dateVal = document.getElementById('filterCheckinDate')?.value;
+      const filtered = dateVal
+        ? cachedAttendanceLogs.filter(item => item.date === dateVal)
+        : cachedAttendanceLogs;
+      renderCheckinHistoryTable(filtered);
+    }
+
+    function loadAllCheckinHistory() {
+      const dateInput = document.getElementById('filterCheckinDate');
+      if (dateInput) dateInput.value = '';
+      renderCheckinHistoryTable(cachedAttendanceLogs);
+    }
+
+    async function deleteCheckinLog(logId) {
+      if (!confirm('Xóa lượt điểm danh này?')) return;
+      try {
+        const res = await apiFetch(`/api/attendance/${logId}`, { method: 'DELETE' });
+        if (res.ok) {
+          cachedAttendanceLogs = cachedAttendanceLogs.filter(item => item.id !== logId);
+          loadCheckinHistoryByDate();
+        } else {
+          alert('Không thể xóa lượt điểm danh!');
+        }
+      } catch (e) {
+        alert('Lỗi kết nối máy chủ!');
       }
     }
-  }, () => {
-    statusEl.textContent = 'Vui lòng bật Vị trí (Location) để điểm danh!';
-    statusEl.style.color = '#dc2626';
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = 'Điểm Danh';
-    }
-  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
-}
 
-function loadCheckinHistoryByDate() {
-  const dateVal = document.getElementById('filterCheckinDate')?.value;
-  const filtered = dateVal
-    ? cachedAttendanceLogs.filter(item => item.date === dateVal)
-    : cachedAttendanceLogs;
-  renderCheckinHistoryTable(filtered);
-}
+    function renderCheckinHistoryTable(list = cachedAttendanceLogs) {
+      const tbody = document.getElementById('checkinHistoryBody');
+      if (!tbody) return;
 
-function loadAllCheckinHistory() {
-  const dateInput = document.getElementById('filterCheckinDate');
-  if (dateInput) dateInput.value = '';
-  renderCheckinHistoryTable(cachedAttendanceLogs);
-}
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 20px;">Chưa có dữ liệu điểm danh nào.</td></tr>`;
+        return;
+      }
 
-async function deleteCheckinLog(logId) {
-  if (!confirm('Xóa lượt điểm danh này?')) return;
-  try {
-    const res = await apiFetch(`/api/attendance/${logId}`, { method: 'DELETE' });
-    if (res.ok) {
-      cachedAttendanceLogs = cachedAttendanceLogs.filter(item => item.id !== logId);
-      loadCheckinHistoryByDate();
-    } else {
-      alert('Không thể xóa lượt điểm danh!');
-    }
-  } catch (e) {
-    alert('Lỗi kết nối máy chủ!');
-  }
-}
-
-function renderCheckinHistoryTable(list = cachedAttendanceLogs) {
-  const tbody = document.getElementById('checkinHistoryBody');
-  if (!tbody) return;
-
-  if (!list || list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 20px;">Chưa có dữ liệu điểm danh nào.</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = list.map((item, idx) => {
-    const p = (item.date || '').split('-');
-    const displayDate = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : item.date;
-    return `
+      tbody.innerHTML = list.map((item, idx) => {
+        const p = (item.date || '').split('-');
+        const displayDate = p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : item.date;
+        return `
       <tr>
         <td style="text-align: center;"><strong>${idx + 1}</strong></td>
         <td><strong>${escapeHtml(item.staff)}</strong></td>
@@ -8879,92 +9091,92 @@ function renderCheckinHistoryTable(list = cachedAttendanceLogs) {
         </td>
       </tr>
     `;
-  }).join('');
-}
-async function checkSilentGpsStatus() {
-  const statusEl = document.getElementById('gpsStatusText');
-  const guideBox = document.getElementById('gpsPermissionGuideBox');
-  if (!statusEl) return;
+      }).join('');
+    }
+    async function checkSilentGpsStatus() {
+      const statusEl = document.getElementById('gpsStatusText');
+      const guideBox = document.getElementById('gpsPermissionGuideBox');
+      if (!statusEl) return;
 
-  if (!navigator.geolocation) {
-    statusEl.textContent = 'Thiết bị không hỗ trợ định vị!';
-    statusEl.style.color = '#dc2626';
-    return;
-  }
-
-  // Kiểm tra trước trạng thái quyền của trình duyệt (nếu hỗ trợ Permissions API)
-  if (navigator.permissions && navigator.permissions.query) {
-    try {
-      const perm = await navigator.permissions.query({ name: 'geolocation' });
-      if (perm.state === 'denied') {
-        statusEl.textContent = 'Trình duyệt đang chặn quyền Vị trí — Chưa thể điểm danh!';
+      if (!navigator.geolocation) {
+        statusEl.textContent = 'Thiết bị không hỗ trợ định vị!';
         statusEl.style.color = '#dc2626';
-        if (guideBox) guideBox.style.display = 'block';
         return;
       }
-      // Tự động cập nhật ngay khi nhân viên vừa bật lại quyền ở Cài đặt
-      perm.onchange = () => checkSilentGpsStatus();
-    } catch (e) {}
-  }
 
-  statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
-  statusEl.style.color = '#d97706';
-
-  navigator.geolocation.getCurrentPosition(pos => {
-    if (guideBox) guideBox.style.display = 'none';
-    const dist = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, cachedShopGps.lat, cachedShopGps.lng);
-    if (dist <= cachedShopGps.radius) {
-      statusEl.textContent = 'Đã xác nhận vị trí tại Carmel Coffee — Sẵn sàng điểm danh!';
-      statusEl.style.color = '#16a34a';
-    } else {
-      statusEl.textContent = 'Vui lòng di chuyển đến quán Carmel Coffee để điểm danh!';
-      statusEl.style.color = '#dc2626';
-    }
-  }, (err) => {
-    if (err && err.code === 1) {
-      statusEl.textContent = 'Bạn đã từ chối quyền Vị trí. Bấm nút bên dưới để mở lại!';
-      if (guideBox) guideBox.style.display = 'block';
-    } else {
-      statusEl.textContent = 'Không bắt được sóng GPS. Hãy bật Vị trí (Location) và Wi-Fi!';
-      if (guideBox) guideBox.style.display = 'block';
-    }
-    statusEl.style.color = '#dc2626';
-  }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
-}
-
-function requestGpsPermissionGuide() {
-  // Thử kích hoạt lại popup xin quyền của trình duyệt trước
-  navigator.geolocation.getCurrentPosition(
-    () => {
-      checkSilentGpsStatus();
-      alert('Đã bật định vị thành công! Bạn có thể bấm Điểm Danh ngay.');
-    },
-    (err) => {
-      if (err && err.code === 1) {
-        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        if (isIOS) {
-          alert(
-            'CÁCH BẬT ĐỊNH VỊ TRÊN IPHONE:\n\n' +
-            '• Cách 1 (Nhanh ngay trên Safari): Chạm vào biểu tượng "AA" hoặc ổ khóa bên trái thanh địa chỉ web ➔ Cài đặt trang web ➔ Vị trí ➔ Chọn "Cho phép".\n\n' +
-            '• Cách 2 (Nếu đã lưu ra Màn hình chính): Mở Cài đặt iPhone ➔ Quyền riêng tư & Bảo mật ➔ Dịch vụ định vị ➔ Trang web Safari ➔ Chọn "Khi dùng ứng dụng".\n\n' +
-            'Sau khi bật xong, quay lại đây và bấm "Điểm Danh"!'
-          );
-        } else {
-          alert(
-            'CÁCH BẬT ĐỊNH VỊ TRÊN ANDROID (CHROME):\n\n' +
-            '1. Chạm vào biểu tượng ổ khóa (hoặc nút cài đặt) bên trái thanh địa chỉ web.\n' +
-            '2. Chọn "Quyền" (Permissions) ➔ Bật mục "Vị trí" (Location).\n' +
-            '3. Bấm tải lại trang và nhấn "Điểm Danh"!'
-          );
-        }
-      } else {
-        alert('Hãy kéo thanh điều khiển của điện thoại xuống và bật nút Vị trí (GPS) + Wi-Fi rồi bấm thử lại!');
+      // Kiểm tra trước trạng thái quyền của trình duyệt (nếu hỗ trợ Permissions API)
+      if (navigator.permissions && navigator.permissions.query) {
+        try {
+          const perm = await navigator.permissions.query({ name: 'geolocation' });
+          if (perm.state === 'denied') {
+            statusEl.textContent = 'Trình duyệt đang chặn quyền Vị trí — Chưa thể điểm danh!';
+            statusEl.style.color = '#dc2626';
+            if (guideBox) guideBox.style.display = 'block';
+            return;
+          }
+          // Tự động cập nhật ngay khi nhân viên vừa bật lại quyền ở Cài đặt
+          perm.onchange = () => checkSilentGpsStatus();
+        } catch (e) { }
       }
-    },
-    { enableHighAccuracy: true, timeout: 8000 }
-  );
-}
- // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
+
+      statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
+      statusEl.style.color = '#d97706';
+
+      navigator.geolocation.getCurrentPosition(pos => {
+        if (guideBox) guideBox.style.display = 'none';
+        const dist = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, cachedShopGps.lat, cachedShopGps.lng);
+        if (dist <= cachedShopGps.radius) {
+          statusEl.textContent = 'Đã xác nhận vị trí tại Carmel Coffee — Sẵn sàng điểm danh!';
+          statusEl.style.color = '#16a34a';
+        } else {
+          statusEl.textContent = 'Vui lòng di chuyển đến quán Carmel Coffee để điểm danh!';
+          statusEl.style.color = '#dc2626';
+        }
+      }, (err) => {
+        if (err && err.code === 1) {
+          statusEl.textContent = 'Bạn đã từ chối quyền Vị trí. Bấm nút bên dưới để mở lại!';
+          if (guideBox) guideBox.style.display = 'block';
+        } else {
+          statusEl.textContent = 'Không bắt được sóng GPS. Hãy bật Vị trí (Location) và Wi-Fi!';
+          if (guideBox) guideBox.style.display = 'block';
+        }
+        statusEl.style.color = '#dc2626';
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    }
+
+    function requestGpsPermissionGuide() {
+      // Thử kích hoạt lại popup xin quyền của trình duyệt trước
+      navigator.geolocation.getCurrentPosition(
+        () => {
+          checkSilentGpsStatus();
+          alert('Đã bật định vị thành công! Bạn có thể bấm Điểm Danh ngay.');
+        },
+        (err) => {
+          if (err && err.code === 1) {
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            if (isIOS) {
+              alert(
+                'CÁCH BẬT ĐỊNH VỊ TRÊN IPHONE:\n\n' +
+                '• Cách 1 (Nhanh ngay trên Safari): Chạm vào biểu tượng "AA" hoặc ổ khóa bên trái thanh địa chỉ web ➔ Cài đặt trang web ➔ Vị trí ➔ Chọn "Cho phép".\n\n' +
+                '• Cách 2 (Nếu đã lưu ra Màn hình chính): Mở Cài đặt iPhone ➔ Quyền riêng tư & Bảo mật ➔ Dịch vụ định vị ➔ Trang web Safari ➔ Chọn "Khi dùng ứng dụng".\n\n' +
+                'Sau khi bật xong, quay lại đây và bấm "Điểm Danh"!'
+              );
+            } else {
+              alert(
+                'CÁCH BẬT ĐỊNH VỊ TRÊN ANDROID (CHROME):\n\n' +
+                '1. Chạm vào biểu tượng ổ khóa (hoặc nút cài đặt) bên trái thanh địa chỉ web.\n' +
+                '2. Chọn "Quyền" (Permissions) ➔ Bật mục "Vị trí" (Location).\n' +
+                '3. Bấm tải lại trang và nhấn "Điểm Danh"!'
+              );
+            }
+          } else {
+            alert('Hãy kéo thanh điều khiển của điện thoại xuống và bật nút Vị trí (GPS) + Wi-Fi rồi bấm thử lại!');
+          }
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+    // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
     updateCurrentWeekDates();
     updateUserInfoUI();
     initScheduleGrid();

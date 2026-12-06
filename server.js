@@ -584,22 +584,54 @@ app.post('/api/pos/orders', requireAuth, (req, res) => {
     data.carmel_pos_orders = [];
   }
 
+const normalizedOrder = {
+    ...newOrder,
+    staff: req.auth.name,
+    kitchenStatus: newOrder.kitchenStatus || 'pending',
+    doneAt: null
+  };
+
   // Chống trùng lặp nếu mạng lag gửi 2 lần cùng 1 đơn
-  const isDuplicate = data.carmel_pos_orders.some(o => o.id === newOrder.id);
+  const isDuplicate = data.carmel_pos_orders.some(o => o.id === normalizedOrder.id);
   if (!isDuplicate) {
-    data.carmel_pos_orders.push(newOrder);
+    data.carmel_pos_orders.push(normalizedOrder);
     logActivity(
       data,
-      newOrder.staff || req.auth.name,
+      normalizedOrder.staff,
       'Bấm bill bán hàng',
-      `${newOrder.orderType} • ${(newOrder.totalAmount || 0).toLocaleString('vi-VN')}đ (${newOrder.paymentMethod})`
+      `${normalizedOrder.orderType} • ${(normalizedOrder.totalAmount || 0).toLocaleString('vi-VN')}đ (${normalizedOrder.paymentMethod})`
     );
     writeData(data);
   }
-
   res.json({ success: true, orders: data.carmel_pos_orders });
 });
+// API Nhận Đơn: Đổi trạng thái pha chế (pending <-> done)
+app.patch('/api/pos/orders/:id/kitchen-status', requireAuth, (req, res) => {
+  const orderId = Number(req.params.id);
+  const { status } = req.body || {};
+  if (!['pending', 'done'].includes(status)) {
+    return res.status(400).json({ success: false, message: 'Trạng thái pha chế không hợp lệ!' });
+  }
 
+  const data = readData();
+  if (!Array.isArray(data.carmel_pos_orders)) data.carmel_pos_orders = [];
+
+  const target = data.carmel_pos_orders.find(o => o.id === orderId);
+  if (!target) {
+    return res.status(404).json({ success: false, message: 'Không tìm thấy đơn hàng!' });
+  }
+
+  target.kitchenStatus = status;
+  target.doneAt = status === 'done'
+    ? new Date().toLocaleTimeString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit' })
+    : null;
+
+  writeData(data);
+  res.json({ success: true, order: target, orders: data.carmel_pos_orders });
+});
+```[cite: 1, 5]
+
+Sau khi dán xong ở dòng 608 thì xuống dưới sẽ tới `// API Xóa 1 đơn bấm nhầm theo ID`[cite: 1, 5]. Bạn cứ tiếp tục làm tới phần nào vướng vị trí thì chụp ảnh gửi tiếp nhé.
 // API Xóa 1 đơn bấm nhầm theo ID
 app.delete('/api/pos/orders/:id', requireAuth, (req, res) => {
   const orderId = Number(req.params.id);
