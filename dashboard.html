@@ -8994,6 +8994,29 @@
     `;
       }).join('');
     }
+    async function toggleKitchenOrderStatus(orderId, nextStatus) {
+      isSavingData = true;
+      try {
+        const res = await apiFetch(`/api/pos/orders/${orderId}/kitchen-status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: nextStatus })
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) {
+          alert(result.message || `Không thể cập nhật trạng thái đơn (lỗi ${res.status})`);
+          return;
+        }
+        if (Array.isArray(result.orders)) {
+          localStorage.setItem('carmel_pos_orders', JSON.stringify(result.orders));
+        }
+        renderKitchenOrders();
+      } catch (err) {
+        alert('Lỗi kết nối máy chủ khi cập nhật trạng thái đơn!');
+      } finally {
+        isSavingData = false;
+      }
+    }
     // =========================================================================
     // =========================================================================
     // ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
