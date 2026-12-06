@@ -3607,7 +3607,7 @@
       justify-content: center;
       margin: 0;
     }
-    /* --- DECOR MÀN HÌNH NHẬN ĐƠN CHUẨN QUẦY PHA CHẾ --- */
+/* --- DECOR MÀN HÌNH NHẬN ĐƠN CHUẨN QUẦY PHA CHẾ --- */
     #tab-pos-receive {
       max-width: 100% !important;
       overflow-x: hidden !important;
@@ -3738,7 +3738,7 @@
         border-radius: 14px;
       }
     }
-  </style>
+      </style>
   <script>
     (function () {
       var hide = function () {
@@ -8913,7 +8913,7 @@
       }
     }
 
-    function renderKitchenOrders(newlyArrivedSet = new Set()) {
+function renderKitchenOrders(newlyArrivedSet = new Set()) {
       const grid = document.getElementById('kitchenOrdersGrid');
       if (!grid) return;
 
@@ -8940,7 +8940,8 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(ord => {
+      grid.innerHTML = filtered.map((ord, idx) => {
+        const orderNum = idx + 1;
         const isDone = ord.kitchenStatus === 'done';
         const isFlash = newlyArrivedSet.has(ord.id);
         const itemsHtml = (ord.items || []).map(it => {
@@ -8959,9 +8960,10 @@
         return `
       <div class="kitchen-order-card ${isDone ? 'is-done' : ''} ${isFlash ? 'is-new-flash' : ''}">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-          <div>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <span style="background: #241811; color: #fde68a; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 8px;">#${orderNum}</span>
             <strong style="font-size: 15px; color: #0f172a;">${escapeHtml(ord.time || '--:--')}</strong>
-            <span style="margin-left: 6px; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: ${ord.orderType === 'Mang Đi' ? '#fef3c7' : '#dcfce7'}; color: ${ord.orderType === 'Mang Đi' ? '#b45309' : '#15803d'};">
+            <span style="font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: ${ord.orderType === 'Mang Đi' ? '#fef3c7' : '#dcfce7'}; color: ${ord.orderType === 'Mang Đi' ? '#b45309' : '#15803d'};">
               ${escapeHtml(ord.orderType || 'Mang Đi')}
             </span>
           </div>
@@ -8990,25 +8992,6 @@
     `;
       }).join('');
     }
-
-    async function toggleKitchenOrderStatus(orderId, nextStatus) {
-      isSavingData = true;
-      try {
-        const res = await apiFetch(`/api/pos/orders/${orderId}/kitchen-status`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: nextStatus })
-        });
-        const result = await res.json().catch(() => ({}));
-        if (res.ok && result.success && Array.isArray(result.orders)) {
-          localStorage.setItem('carmel_pos_orders', JSON.stringify(result.orders));
-          renderKitchenOrders();
-        }
-      } finally {
-        isSavingData = false;
-      }
-    }
-
     // =========================================================================
     // =========================================================================
     // ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
