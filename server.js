@@ -632,8 +632,15 @@ app.post('/api/pos/orders/reset', requireAuth, (req, res) => {
   res.json({ success: true, orders: [] });
 });
 // ====================================================
-// ĐIỂM DANH GPS KHOANH VÙNG BẢN ĐỒ (LƯU MONGODB ATLAS)
 // ====================================================
+// ĐIỂM DANH ĐỊNH VỊ NGẦM (LƯU MONGODB ATLAS)
+// ====================================================
+const CARMEL_SHOP_LOCATION = {
+  lat: 10.805262,
+  lng: 106.623887,
+  radius: 100 // Bán kính 100m bù sai số GPS trong nhà/hẻm
+};
+
 function calcDistanceMetersServer(lat1, lon1, lat2, lon2) {
   const R = 6371000;
   const toRad = deg => deg * Math.PI / 180;
@@ -645,105 +652,114 @@ function calcDistanceMetersServer(lat1, lon1, lat2, lon2) {
   return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
-// 1. Lấy tọa độ quán & lịch sử điểm danh hôm nay từ MongoDB
+// 1. Lấy lịch sử điểm danh từ MongoDB (Nhân viên chỉ thấy của mình, Quản lý thấy toàn quán)
 app.get('/api/attendance/today', requireAuth, (req, res) => {
   const data = readData();
-  const shopConfig = data.carmel_shop_gps || { lat: 10.805262, lng: 106.623887, radius: 80 };
-  const allLogs = Array.isArray(data.carmel_gps_attendance) ? data.carmel_gps_attendance : [];
+  let allLogs = Array.isArray(data.carmel_gps_attendance) ? data.carmel_gps_attendance : [];
+
+  if (req.auth.role !== 'manager') {
+    allLogs = allLogs.filter(item => item.staff === req.auth.name);
+  }
 
   if (req.query.all === '1') {
-    return res.json({ success: true, shopConfig, logs: allLogs });
+    return res.json({ success: true, shopConfig: CARMEL_SHOP_LOCATION, logs: allLogs });
   }
 
   const vnNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
   const dateStr = req.query.date || `${vnNow.getFullYear()}-${String(vnNow.getMonth() + 1).padStart(2, '0')}-${String(vnNow.getDate()).padStart(2, '0')}`;
   const todayLogs = allLogs.filter(item => item.date === dateStr);
 
-  res.json({ success: true, shopConfig, logs: todayLogs });
-});
-// 2. Lưu tọa độ & bán kính quán (Chỉ Quản lý)
-app.post('/api/attendance/shop-config', requireAuth, requireManager, (req, res) => {
-  const { lat, lng, radius } = req.body || {};
-  const data = readData();
-
-  const config = {
-    lat: Number(lat),
-    lng: Number(lng),
-    radius: Math.min(300, Math.max(15, Number(radius) || 50)),
-    updatedBy: req.auth.name,
-    updatedAt: new Date().toISOString()
-  };
-
-  data.carmel_shop_gps = config;
-  logActivity(data, req.auth.name, 'Cập nhật GPS quán', `Tọa độ (${config.lat.toFixed(5)}, ${config.lng.toFixed(5)}) • Bán kính ${config.radius}m`);
-  writeData(data);
-
-  res.json({ success: true, config });
+  res.json({ success: true, shopConfig: CARMEL_SHOP_LOCATION, logs: todayLogs });
 });
 
-// 3. Ghi nhận điểm danh Check-in / Check-out (Xác thực vị trí & giờ trên Server + Bắn thông báo Quản lý)
+// 2. Ghi nhận điểm danh (Server tự xác định Vào ca / Tan ca & chống bấm đúp 3 phút)
 app.post('/api/attendance/checkin', requireAuth, async (req, res) => {
-  const { type, lat, lng, accuracy } = req.body || {};
-  const staff = req.auth.name; // Lấy trực tiếp tên từ token đăng nhập để chống điểm danh hộ
+  const { lat, lng, accuracy } = req.body || {};
+  const staff = req.auth.name;
 
-  if (!['CHECK_IN', 'CHECK_OUT'].includes(type)) {
-    return res.status(400).json({ success: false, message: 'Loại điểm danh không hợp lệ!' });
+  if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lng))) {
+    return res.status(400).json({ success: false, message: 'Không lấy được tọa độ GPS!' });
   }
 
-  if (Number(accuracy) > 100) {
+  if (Number(accuracy) > 250) {
     return res.status(400).json({
       success: false,
-      message: `Tín hiệu GPS yếu (sai số ±${Math.round(accuracy)}m). Vui lòng bật Wi-Fi quán hoặc ra gần cửa thử lại!`
+      message: `Tín hiệu GPS yếu (sai số ±${Math.round(accuracy)}m). Vui lòng bật Wi-Fi trên điện thoại rồi thử lại!`
+    });
+  }
+
+  const distance = calcDistanceMetersServer(Number(lat), Number(lng), CARMEL_SHOP_LOCATION.lat, CARMEL_SHOP_LOCATION.lng);
+  if (distance > CARMEL_SHOP_LOCATION.radius) {
+    return res.status(403).json({
+      success: false,
+      message: 'Điểm danh không thành công (Bạn đang ở ngoài khu vực quán)'
     });
   }
 
   const data = readData();
-  const shopCfg = data.carmel_shop_gps || { lat: 10.805262, lng: 106.623887, radius: 80 };
-  const distance = calcDistanceMetersServer(Number(lat), Number(lng), shopCfg.lat, shopCfg.lng);
+  if (!Array.isArray(data.carmel_gps_attendance)) data.carmel_gps_attendance = [];
 
-  if (distance > shopCfg.radius) {
-    return res.status(403).json({
-      success: false,
-      message: `Điểm danh không thành công`
-    });
-  }
-
-  // Lấy giờ chuẩn Việt Nam trên Server
   const vnNow = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh' }));
   const dateStr = `${vnNow.getFullYear()}-${String(vnNow.getMonth() + 1).padStart(2, '0')}-${String(vnNow.getDate()).padStart(2, '0')}`;
   const timeStr = `${String(vnNow.getHours()).padStart(2, '0')}:${String(vnNow.getMinutes()).padStart(2, '0')}`;
+
+  const todayStaffLogs = data.carmel_gps_attendance.filter(item => item.staff === staff && item.date === dateStr);
+  const lastLog = todayStaffLogs[0];
+
+  if (lastLog && (Date.now() - Number(lastLog.id)) < 3 * 60 * 1000) {
+    return res.status(429).json({
+      success: false,
+      message: `Bạn vừa điểm danh lúc ${lastLog.time} rồi. Vui lòng đợi ít nhất 3 phút nếu muốn thao tác tiếp!`
+    });
+  }
+
+  const autoType = (lastLog && lastLog.type === 'CHECK_IN') ? 'CHECK_OUT' : 'CHECK_IN';
 
   const newRecord = {
     id: Date.now(),
     date: dateStr,
     staff,
-    type,
+    type: autoType,
     time: timeStr,
     distance,
     accuracy: Math.round(Number(accuracy) || 0)
   };
 
-  if (!Array.isArray(data.carmel_gps_attendance)) data.carmel_gps_attendance = [];
   data.carmel_gps_attendance.unshift(newRecord);
-
-  // Giữ tối đa 2.000 lượt điểm danh gần nhất để không phình dung lượng document MongoDB
   if (data.carmel_gps_attendance.length > 2000) {
     data.carmel_gps_attendance = data.carmel_gps_attendance.slice(0, 2000);
   }
 
-  const actionLabel = type === 'CHECK_IN' ? 'Check-in vào ca' : 'Check-out tan ca';
-  logActivity(data, staff, actionLabel, `Lúc ${timeStr} (cách quán ${distance}m)`);
+  const actionLabel = autoType === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
+  logActivity(data, staff, `Điểm danh (${actionLabel})`, `Lúc ${timeStr} (cách quán ${distance}m)`);
   writeData(data);
 
-  // Gửi thông báo đẩy về điện thoại Quản lý ngay khi nhân viên điểm danh
   await sendPushToTargets(
     s => s.role === 'manager',
     `Điểm Danh: ${staff}`,
-    `${staff} vừa ${actionLabel} lúc ${timeStr} (cách quán ${distance}m).`,
+    `${staff} vừa điểm danh ${actionLabel} lúc ${timeStr}.`,
     '/dashboard.html?tab=tab-checkin'
   );
 
   res.json({ success: true, record: newRecord });
+});
+
+// 3. API Xóa lượt điểm danh bấm nhầm (Chỉ Quản lý)
+app.delete('/api/attendance/:id', requireAuth, requireManager, (req, res) => {
+  const logId = Number(req.params.id);
+  const data = readData();
+  if (!Array.isArray(data.carmel_gps_attendance)) data.carmel_gps_attendance = [];
+
+  const target = data.carmel_gps_attendance.find(item => item.id === logId);
+  if (!target) {
+    return res.status(404).json({ success: false, message: 'Không tìm thấy lượt điểm danh!' });
+  }
+
+  data.carmel_gps_attendance = data.carmel_gps_attendance.filter(item => item.id !== logId);
+  logActivity(data, req.auth.name, 'Xóa điểm danh', `Đã xóa lượt điểm danh của ${target.staff} (${target.date} ${target.time})`);
+  writeData(data);
+
+  res.json({ success: true });
 });
 // 11. Doanh thu
 app.post('/api/revenue', requireAuth, requireManager, (req, res) => {

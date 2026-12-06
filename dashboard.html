@@ -3768,6 +3768,7 @@
               <th style="text-align: center;">Ngày</th>
               <th style="text-align: center;">Loại</th>
               <th style="text-align: center;">Giờ Ghi Nhận</th>
+              <th style="text-align: center;">Thao Tác</th>
             </tr>
           </thead>
           <tbody id="checkinHistoryBody"></tbody>
@@ -4946,7 +4947,7 @@
         <button type="button" class="btn-action btn-success" onclick="saveNewNvlItem()">Thêm Vào Kho</button>
       </div>
     </div>
-  </div>ƒ
+  </div>
   <script>
     function getLocalDateString(date = new Date()) {
       const year = date.getFullYear();
@@ -7752,6 +7753,9 @@ function exportAllSalaryToExcel() {
       if (isSavingData || isUserTypingOrSelecting || isModalOpen) return;
 
       syncDataFromServer();
+      if (document.getElementById('tab-checkin')?.style.display !== 'none' && currentUser?.role === 'manager') {
+  initCheckinMapTab();
+}
       if (document.getElementById('tab-logs')?.style.display !== 'none') {
         loadAuditLogs();
       }
@@ -8656,9 +8660,10 @@ function exportAllSalaryToExcel() {
       }
     }
 // =========================================================================
+// =========================================================================
 // ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
 // =========================================================================
-let cachedShopGps = { lat: 10.805262, lng: 106.623887, radius: 80 };
+let cachedShopGps = { lat: 10.805262, lng: 106.623887, radius: 100 };
 let cachedAttendanceLogs = [];
 let checkinClockInterval = null;
 
@@ -8680,7 +8685,7 @@ function getTodayShiftLabelForStaff(staffName) {
   const thisWeekKey = getWeekKey(0);
   const roster = rostersByWeek[thisWeekKey] || JSON.parse(localStorage.getItem('carmel_master_roster')) || {};
   const shift = roster[staffName] && roster[staffName][todayKey];
-  return (shift && shift !== 'Off') ? `Ca ${shift}` : 'Không có ca (Off)';
+  return (shift && shift !== 'Off') ? shift : 'Không có ca (Off)';
 }
 
 function startCheckinLiveClock() {
@@ -8755,37 +8760,6 @@ function checkSilentGpsStatus() {
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
 
-function setShopLocationToCurrentGps() {
-  if (!navigator.geolocation) return alert('Trình duyệt không hỗ trợ định vị!');
-  navigator.geolocation.getCurrentPosition(async (pos) => {
-    const radius = parseInt(document.getElementById('shopRadiusInput').value, 10) || 50;
-    try {
-      const res = await apiFetch('/api/attendance/shop-config', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          radius
-        })
-      });
-      const result = await res.json();
-      if (res.ok && result.success) {
-        cachedShopGps = result.config;
-        document.getElementById('mgrSavedGpsLabel').textContent =
-          `Đã lưu tọa độ quán (Bán kính ${cachedShopGps.radius}m)`;
-        alert('Đã lưu vị trí quán thành công!');
-      } else {
-        alert('❌ ' + (result.message || 'Lỗi lưu vị trí quán!'));
-      }
-    } catch (e) {
-      alert('Lỗi kết nối máy chủ!');
-    }
-  }, () => {
-    alert('Không lấy được vị trí. Hãy bật Định vị (Location) trên thiết bị!');
-  }, { enableHighAccuracy: true });
-}
-
 function submitSingleAttendance() {
   if (!navigator.geolocation) return alert('Thiết bị không hỗ trợ định vị!');
 
@@ -8798,17 +8772,12 @@ function submitSingleAttendance() {
   statusEl.textContent = 'Đang kiểm tra vị trí tại quán...';
   statusEl.style.color = '#d97706';
 
-  const todayStr = getLocalDateString();
-  const myTodayLogs = cachedAttendanceLogs.filter(item => item.staff === currentUser.name && item.date === todayStr);
-  const autoActionType = (myTodayLogs.length > 0 && myTodayLogs[0].type === 'CHECK_IN') ? 'CHECK_OUT' : 'CHECK_IN';
-
   navigator.geolocation.getCurrentPosition(async (pos) => {
     try {
       const res = await apiFetch('/api/attendance/checkin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: autoActionType,
           lat: pos.coords.latitude,
           lng: pos.coords.longitude,
           accuracy: pos.coords.accuracy
@@ -8818,13 +8787,13 @@ function submitSingleAttendance() {
       if (!res.ok || !result.success) {
         statusEl.textContent = result.message || 'Điểm danh không thành công';
         statusEl.style.color = '#dc2626';
-        alert(' ' + (result.message || 'Điểm danh không thành công!'));
+        alert(result.message || 'Điểm danh không thành công!');
       } else {
         cachedAttendanceLogs.unshift(result.record);
-        const typeLabel = autoActionType === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
+        const typeLabel = result.record.type === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
         statusEl.textContent = `Điểm danh thành công (${typeLabel} lúc ${result.record.time})`;
         statusEl.style.color = '#16a34a';
-        alert(` Điểm danh thành công (${typeLabel} lúc ${result.record.time})!`);
+        alert(`Điểm danh thành công (${typeLabel} lúc ${result.record.time})!`);
       }
     } catch (e) {
       statusEl.textContent = 'Lỗi kết nối máy chủ!';
@@ -8833,7 +8802,7 @@ function submitSingleAttendance() {
     } finally {
       if (btn) {
         btn.disabled = false;
-        btn.textContent = 'Điểm danh';
+        btn.textContent = 'Điểm Danh';
       }
     }
   }, () => {
@@ -8841,10 +8810,11 @@ function submitSingleAttendance() {
     statusEl.style.color = '#dc2626';
     if (btn) {
       btn.disabled = false;
-      btn.textContent = 'Điểm danh';
+      btn.textContent = 'Điểm Danh';
     }
   }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
+
 function loadCheckinHistoryByDate() {
   const dateVal = document.getElementById('filterCheckinDate')?.value;
   const filtered = dateVal
@@ -8859,12 +8829,27 @@ function loadAllCheckinHistory() {
   renderCheckinHistoryTable(cachedAttendanceLogs);
 }
 
+async function deleteCheckinLog(logId) {
+  if (!confirm('Xóa lượt điểm danh này?')) return;
+  try {
+    const res = await apiFetch(`/api/attendance/${logId}`, { method: 'DELETE' });
+    if (res.ok) {
+      cachedAttendanceLogs = cachedAttendanceLogs.filter(item => item.id !== logId);
+      loadCheckinHistoryByDate();
+    } else {
+      alert('Không thể xóa lượt điểm danh!');
+    }
+  } catch (e) {
+    alert('Lỗi kết nối máy chủ!');
+  }
+}
+
 function renderCheckinHistoryTable(list = cachedAttendanceLogs) {
   const tbody = document.getElementById('checkinHistoryBody');
   if (!tbody) return;
 
   if (!list || list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: #94a3b8; padding: 20px;">Chưa có dữ liệu điểm danh nào.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8; padding: 20px;">Chưa có dữ liệu điểm danh nào.</td></tr>`;
     return;
   }
 
@@ -8882,10 +8867,14 @@ function renderCheckinHistoryTable(list = cachedAttendanceLogs) {
           </span>
         </td>
         <td style="text-align: center; font-weight: 700; color: #0f172a;">${escapeHtml(item.time)}</td>
+        <td style="text-align: center;">
+          <button type="button" class="btn-action btn-reset" style="padding: 3px 8px; font-size: 11px; background: #dc2626;" onclick="deleteCheckinLog(${item.id})">Xóa</button>
+        </td>
       </tr>
     `;
   }).join('');
-}    // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
+}
+ // Chạy chuyển tab NGAY LẬP TỨC trước khi chờ tải xong dữ liệu từ server
     updateCurrentWeekDates();
     updateUserInfoUI();
     initScheduleGrid();
