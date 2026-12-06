@@ -629,9 +629,6 @@ app.patch('/api/pos/orders/:id/kitchen-status', requireAuth, (req, res) => {
   writeData(data);
   res.json({ success: true, order: target, orders: data.carmel_pos_orders });
 });
-```[cite: 1, 5]
-
-Sau khi dán xong ở dòng 608 thì xuống dưới sẽ tới `// API Xóa 1 đơn bấm nhầm theo ID`[cite: 1, 5]. Bạn cứ tiếp tục làm tới phần nào vướng vị trí thì chụp ảnh gửi tiếp nhé.
 // API Xóa 1 đơn bấm nhầm theo ID
 app.delete('/api/pos/orders/:id', requireAuth, (req, res) => {
   const orderId = Number(req.params.id);
