@@ -734,12 +734,12 @@ app.post('/api/attendance/checkin', requireAuth, async (req, res) => {
   logActivity(data, staff, `Điểm danh (${actionLabel})`, `Lúc ${timeStr} (cách quán ${distance}m)`);
   writeData(data);
 
-  await sendPushToTargets(
+  sendPushToTargets(
     s => s.role === 'manager',
     `Điểm Danh: ${staff}`,
     `${staff} vừa điểm danh ${actionLabel} lúc ${timeStr}.`,
     '/dashboard.html?tab=tab-checkin'
-  );
+  ).catch(() => {});
 
   res.json({ success: true, record: newRecord });
 });
