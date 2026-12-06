@@ -3607,7 +3607,8 @@
       justify-content: center;
       margin: 0;
     }
-/* --- DECOR MÀN HÌNH NHẬN ĐƠN CHUẨN QUẦY PHA CHẾ --- */
+
+    /* --- DECOR MÀN HÌNH NHẬN ĐƠN CHUẨN QUẦY PHA CHẾ --- */
     #tab-pos-receive {
       max-width: 100% !important;
       overflow-x: hidden !important;
@@ -3738,7 +3739,7 @@
         border-radius: 14px;
       }
     }
-      </style>
+  </style>
   <script>
     (function () {
       var hide = function () {
@@ -5501,7 +5502,7 @@
 
       const title = document.getElementById('pageTitle');
       if (tab === 'checkin') { title.innerHTML = '<strong>Điểm Danh</strong>'; initCheckinMapTab(); }
-      if (tab === 'pos') { title.innerHTML = '<strong>Order</strong>'; initPosTab(); } 
+      if (tab === 'pos') { title.innerHTML = '<strong>Order</strong>'; initPosTab(); }
       if (tab === 'pos-receive') { title.innerHTML = '<strong>Nhận Đơn</strong>'; initKitchenReceiveTab(); }
       if (tab === 'nvl') { title.innerHTML = '<strong>Thống Kê Kho Nguyên Vật Liệu</strong>'; renderTable(); }
       if (tab === 'shift') { title.innerHTML = '<strong>Cổng Đăng Ký Ca Làm Việc Hàng Tuần</strong>'; loadStaffCurrentSelection(); }
@@ -8913,7 +8914,7 @@
       }
     }
 
-function renderKitchenOrders(newlyArrivedSet = new Set()) {
+    function renderKitchenOrders(newlyArrivedSet = new Set()) {
       const grid = document.getElementById('kitchenOrdersGrid');
       if (!grid) return;
 
@@ -8940,8 +8941,9 @@ function renderKitchenOrders(newlyArrivedSet = new Set()) {
         return;
       }
 
-      grid.innerHTML = filtered.map((ord, idx) => {
-        const orderNum = idx + 1;
+      grid.innerHTML = filtered.map((ord) => {
+        const originalIndex = allOrders.findIndex(item => item.id === ord.id);
+        const orderNum = originalIndex >= 0 ? originalIndex + 1 : 1;
         const isDone = ord.kitchenStatus === 'done';
         const isFlash = newlyArrivedSet.has(ord.id);
         const itemsHtml = (ord.items || []).map(it => {
