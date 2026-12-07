@@ -440,15 +440,16 @@
             </button>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span id="kitchenSyncStatus" style="font-size: 12px; font-weight: 600; color: #0f766e;">Tự động cập nhật:
-              3s</span>
-            <button type="button" class="btn-action btn-reset"
-              style="height: 34px; padding: 0 12px; font-size: 12.5px; background: #dc2626;"
-              onclick="deleteOldDayKitchenOrders()">Xóa Ngày Cũ</button>
-            <button type="button" class="btn-action"
-              style="height: 34px; padding: 0 12px; font-size: 12.5px; background: #0284c7;"
-              onclick="refreshKitchenOrders(true)">Tải Lại</button>
+          <div class="kitchen-toolbar-actions">
+            <span id="kitchenSyncStatus">Tự động cập nhật: 3s</span>
+            <div class="kitchen-action-btns">
+              <button type="button" class="kitchen-btn-clear-old" onclick="deleteOldDayKitchenOrders()">
+                Xóa Ngày Cũ
+              </button>
+              <button type="button" class="kitchen-btn-refresh" onclick="refreshKitchenOrders(true)">
+                Tải Lại
+              </button>
+            </div>
           </div>
         </div>
 
