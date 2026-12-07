@@ -527,6 +527,43 @@
       font-size: 22px;
     }
   }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    touch-action: manipulation;
+  }
+
+  .login-container {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  @media (max-width: 768px) {
+    html,
+    body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select {
+      font-size: 16px;
+      max-width: 100%;
+    }
+  }
 </style>
   </style>
 </head>
@@ -537,6 +574,7 @@
     <div style="color:#fde68a;font-family:'Inter',sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;">CARMEL COFFEE</div>
     <div style="width:26px;height:26px;border:3px solid rgba(253,230,138,0.25);border-top-color:#fde68a;border-radius:50%;animation:carmelSpin 0.8s linear infinite;"></div>
   </div>
+   
   <style>@keyframes carmelSpin{to{transform:rotate(360deg)}}</style>
   <script>
     (function(){
