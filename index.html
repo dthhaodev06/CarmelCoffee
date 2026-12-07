@@ -252,6 +252,283 @@
       }
     }
   </style>
+  <style>
+  :root {
+    --primary: #c8a951;
+    --primary-dark: #9c7a2c;
+    --coffee-dark: #241811;
+    --coffee-mid: #3d281c;
+    --bg-canvas: #f4efe8;
+    --text-main: #1e1510;
+    --text-muted: #6b5e55;
+    --border-soft: #e4dcd1;
+    --white: #ffffff;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #b91c1c;
+    --radius-lg: 18px;
+    --radius-md: 11px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, #efe7dc 0%, var(--bg-canvas) 65%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-main);
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 980px;
+    min-height: 590px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(200, 169, 81, 0.25);
+    box-shadow: 0 24px 60px rgba(36, 24, 17, 0.12);
+    display: flex;
+    overflow: hidden;
+  }
+
+  .brand-side {
+    flex: 1.05;
+    background:
+      linear-gradient(180deg, rgba(36, 24, 17, 0.25) 0%, rgba(36, 24, 17, 0.72) 100%),
+      url('carmelcoffee.jpg') center / cover no-repeat var(--coffee-dark);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--white);
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(253, 230, 138, 0.35);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #fde68a;
+  }
+
+  .brand-content h2 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+
+  .brand-content p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .form-side {
+    flex: 1.15;
+    padding: 44px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--white);
+  }
+
+  .mobile-brand-logo {
+    display: none;
+  }
+
+  .form-header {
+    margin-bottom: 24px;
+  }
+
+  .form-header h1 {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--coffee-dark);
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+  }
+
+  .form-header p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 7px;
+  }
+
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-wrapper input,
+  .input-wrapper select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius-md);
+    font-size: 14.5px;
+    color: var(--text-main);
+    background: #fcfaf7;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .input-wrapper input:focus,
+  .input-wrapper select:focus {
+    background: var(--white);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(200, 169, 81, 0.18);
+  }
+
+  .form-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 22px;
+    font-size: 13px;
+  }
+
+  .remember-me {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .remember-me input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-dark);
+    cursor: pointer;
+  }
+
+  .forgot-pass {
+    color: var(--primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .forgot-pass:hover {
+    text-decoration: underline;
+  }
+
+  .btn-submit {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--coffee-mid) 0%, var(--coffee-dark) 100%);
+    color: #fde68a;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(36, 24, 17, 0.22);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .btn-submit:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 26px rgba(36, 24, 17, 0.28);
+  }
+
+  .btn-submit:active {
+    transform: translateY(1px);
+  }
+
+  .login-error-box {
+    margin-top: 14px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+    color: var(--danger-text);
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      background: linear-gradient(180deg, var(--coffee-dark) 0%, var(--coffee-mid) 36%, var(--bg-canvas) 36%, var(--bg-canvas) 100%);
+      padding: 18px 14px;
+    }
+
+    .login-container {
+      flex-direction: column;
+      max-width: 420px;
+      min-height: auto;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(36, 24, 17, 0.22);
+    }
+
+    .brand-side {
+      display: none;
+    }
+
+    .form-side {
+      padding: 30px 22px 26px;
+    }
+
+    .mobile-brand-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .mobile-brand-logo img {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 8px 20px rgba(36, 24, 17, 0.25);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-header h1 {
+      font-size: 22px;
+    }
+  }
+</style>
+  </style>
 </head>
 <body>
   <!-- MÀN HÌNH CHỜ LOGO CARMEL COFFEE -->
