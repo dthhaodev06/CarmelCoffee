@@ -3882,6 +3882,39 @@ async function toggleKitchenOrderStatus(orderId, nextStatus) {
         isSavingData = false;
     }
 }
+async function deleteOldDayKitchenOrders() {
+    const todayStr = getLocalDateString();
+    const allOrders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+    const oldOrders = allOrders.filter(o => o.date && o.date !== todayStr);
+
+    if (oldOrders.length === 0) {
+        alert('Không có đơn nào của ngày cũ để xóa!');
+        return;
+    }
+
+    if (!confirm(`Xóa ${oldOrders.length} đơn của ngày cũ để bắt đầu ngày mới?`)) return;
+
+    isSavingData = true;
+    try {
+        let latestOrders = allOrders;
+        for (const ord of oldOrders) {
+            const res = await apiFetch(`/api/pos/orders/${ord.id}`, { method: 'DELETE' });
+            const result = await res.json().catch(() => ({}));
+            if (res.ok && result.success && Array.isArray(result.orders)) {
+                latestOrders = result.orders;
+            } else {
+                latestOrders = latestOrders.filter(o => o.id !== ord.id);
+            }
+        }
+        localStorage.setItem('carmel_pos_orders', JSON.stringify(latestOrders));
+        renderKitchenOrders();
+        alert('Đã xoá!');
+    } catch (err) {
+        alert('Lỗi kết nối máy chủ khi xóa đơn ngày cũ!');
+    } finally {
+        isSavingData = false;
+    }
+}
 // =========================================================================
 // =========================================================================
 // ĐIỂM DANH ĐỊNH VỊ NGẦM - GIAO DIỆN THẺ NHÂN VIÊN & LỊCH SỬ QUẢN LÝ
