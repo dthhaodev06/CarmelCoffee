@@ -615,47 +615,27 @@ function quickAdjustNvl(id, mode) {
     const target = inventory.find(i => i.id === id);
     if (!target) return;
 
-    const unitLower = String(target.unit || '').trim().toLowerCase();
-    const isKg = unitLower === 'kg';
-    const isBottleOrLiter = ['chai', 'lít', 'lit', 'l'].includes(unitLower);
-
-    let subUnitLabel = target.unit;
-    let factor = 1;
-
-    if (mode === 'out' && isKg) {
-        const useGram = confirm(`"${target.name}" tính theo Kg.\nBấm OK để nhập theo GRAM (g, ví dụ 250g = 0.25 Kg)\nBấm Cancel để nhập theo ${target.unit}.`);
-        if (useGram) {
-            subUnitLabel = 'g';
-            factor = 0.001;
-        }
-    } else if (mode === 'out' && isBottleOrLiter) {
-        const useMl = confirm(`"${target.name}" tính theo ${target.unit}.\nBấm OK để nhập theo ML (ml, ví dụ 150ml = 0.15 ${target.unit})\nBấm Cancel để nhập theo ${target.unit}.`);
-        if (useMl) {
-            subUnitLabel = 'ml';
-            factor = 0.001;
-        }
-    }
-
     const actionVerb = mode === 'in' ? 'Nhập thêm' : 'Lấy ra';
-    const raw = prompt(`${actionVerb} "${target.name}" (${subUnitLabel}):`, subUnitLabel === 'g' || subUnitLabel === 'ml' ? '100' : '1');
+    const raw = prompt(`${actionVerb} "${target.name}" (${target.unit}):`, '1');
     if (raw === null || raw.trim() === '') return;
 
-    const entered = Number.parseFloat(raw.replace(',', '.'));
-    if (!Number.isFinite(entered) || entered <= 0) {
+    const delta = Number.parseFloat(raw.replace(',', '.').trim());
+    if (!Number.isFinite(delta) || delta <= 0) {
         alert('Vui lòng nhập số lượng lớn hơn 0!');
         return;
     }
 
-    const deltaInBaseUnit = Math.round(entered * factor * 1000) / 1000;
+    const roundedDelta = Math.round(delta * 1000) / 1000;
 
     if (mode === 'in') {
-        target.inQty = Math.round((Number(target.inQty) + deltaInBaseUnit) * 1000) / 1000;
-        syncInventoryToBackend('Nhập kho NVL', `+${entered} ${subUnitLabel} (${deltaInBaseUnit} ${target.unit}) ${target.name}`);
+        target.inQty = Math.round((Number(target.inQty) + roundedDelta) * 1000) / 1000;
+        syncInventoryToBackend('Nhập kho NVL', `+${roundedDelta} ${target.unit} ${target.name}`);
     } else {
-        target.outQty = Math.round((Number(target.outQty) + deltaInBaseUnit) * 1000) / 1000;
-        syncInventoryToBackend('Xuất kho NVL', `-${entered} ${subUnitLabel} (${deltaInBaseUnit} ${target.unit}) ${target.name}`);
+        target.outQty = Math.round((Number(target.outQty) + roundedDelta) * 1000) / 1000;
+        syncInventoryToBackend('Xuất kho NVL', `-${roundedDelta} ${target.unit} ${target.name}`);
     }
 }
+
 function rolloverInventoryDay() {
     if (!confirm('Chốt kiểm kho cuối ngày?\n\nToàn bộ số Tồn Kho hiện tại sẽ được chuyển thành số đầu ngày mới và đặt cột "Lấy Ra (-)" về 0.')) {
         return;
@@ -737,7 +717,6 @@ function deleteNvlItem(id) {
     const target = inventory.find(i => i.id === id);
     if (!target) return;
     if (!confirm(`Xóa nguyên vật liệu "${target.name}" khỏi danh sách kho?`)) return;
-
     inventory = inventory.filter(i => i.id !== id);
     syncInventoryToBackend('Xóa NVL khỏi kho', target.name);
 }
