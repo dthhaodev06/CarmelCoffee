@@ -535,21 +535,28 @@ function handleSearch(keyword) {
     renderTable();
 }
 
-function syncInventoryToBackend(logActionText = '', logDetailText = '') {
-    localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
-    renderTable();
-    pushDataToServer({ carmel_inventory: inventory });
-    apiFetch('/api/inventory', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items: inventory, actor: currentUser.name })
-    }).catch(e => console.error('Lỗi cập nhật kho:', e));
+async function syncInventoryToBackend(logActionText = '', logDetailText = '') {
+    isSavingData = true;
+    try {
+        localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
+        renderTable();
 
-    if (logActionText && typeof addAuditLog === 'function') {
-        addAuditLog(logActionText, logDetailText);
+        await Promise.all([
+            pushDataToServer({ carmel_inventory: inventory }),
+            apiFetch('/api/inventory', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: inventory, actor: currentUser.name })
+            }).catch(e => console.error('Lỗi cập nhật kho:', e))
+        ]);
+
+        if (logActionText && typeof addAuditLog === 'function') {
+            addAuditLog(logActionText, logDetailText);
+        }
+    } finally {
+        isSavingData = false;
     }
 }
-
 function renderTable() {
     const tbody = document.getElementById('inventoryTableBody');
     if (!tbody) return;
@@ -591,9 +598,8 @@ function renderTable() {
             </div>
           </td>
           <td><span class="badge-unit">${escapeHtml(item.unit)}</span></td>
-          <td style="text-align: center;"><input type="number" min="0" step="0.01" class="qty-input input-in" value="${item.inQty}" onchange="updateQuantity(${item.id}, 'inQty', this.value)"></td>
-          <td style="text-align: center;"><input type="number" min="0" step="0.01" class="qty-input input-out" value="${item.outQty}" onchange="updateQuantity(${item.id}, 'outQty', this.value)"></td>
-          <td style="text-align: center;"><span class="stock-badge ${isWarning ? 'stock-warning' : ''}">${stock}</span></td>
+          <td style="text-align: center;"><input type="number" min="0" step="any" inputmode="decimal" class="qty-input input-in" value="${item.inQty}" onchange="updateQuantity(${item.id}, 'inQty', this.value)"></td>
+<td style="text-align: center;"><input type="number" min="0" step="any" inputmode="decimal" class="qty-input input-out" value="${item.outQty}" onchange="updateQuantity(${item.id}, 'outQty', this.value)"></td>          <td style="text-align: center;"><span class="stock-badge ${isWarning ? 'stock-warning' : ''}">${stock}</span></td>
           <td>${isWarning ? '<span style="color:#dc2626;font-weight:700;">Sắp hết</span>' : '<span style="color:#16a34a;font-weight:600;">Ổn định</span>'}</td>
           <td style="text-align: center; white-space: nowrap;">
             <button type="button" class="btn-action btn-success" style="padding: 5px 9px; font-size: 12px; margin-right: 4px;" onclick="quickAdjustNvl(${item.id}, 'in')" title="Nhập thêm vào kho">+ Nhập</button>
@@ -609,27 +615,47 @@ function quickAdjustNvl(id, mode) {
     const target = inventory.find(i => i.id === id);
     if (!target) return;
 
-    const label = mode === 'in'
-        ? `Nhập thêm "${target.name}" (${target.unit}):`
-        : `Lấy ra "${target.name}" (${target.unit}):`;
-    const raw = prompt(label, '1');
+    const unitLower = String(target.unit || '').trim().toLowerCase();
+    const isKg = unitLower === 'kg';
+    const isBottleOrLiter = ['chai', 'lít', 'lit', 'l'].includes(unitLower);
+
+    let subUnitLabel = target.unit;
+    let factor = 1;
+
+    if (mode === 'out' && isKg) {
+        const useGram = confirm(`"${target.name}" tính theo Kg.\nBấm OK để nhập theo GRAM (g, ví dụ 250g = 0.25 Kg)\nBấm Cancel để nhập theo ${target.unit}.`);
+        if (useGram) {
+            subUnitLabel = 'g';
+            factor = 0.001;
+        }
+    } else if (mode === 'out' && isBottleOrLiter) {
+        const useMl = confirm(`"${target.name}" tính theo ${target.unit}.\nBấm OK để nhập theo ML (ml, ví dụ 150ml = 0.15 ${target.unit})\nBấm Cancel để nhập theo ${target.unit}.`);
+        if (useMl) {
+            subUnitLabel = 'ml';
+            factor = 0.001;
+        }
+    }
+
+    const actionVerb = mode === 'in' ? 'Nhập thêm' : 'Lấy ra';
+    const raw = prompt(`${actionVerb} "${target.name}" (${subUnitLabel}):`, subUnitLabel === 'g' || subUnitLabel === 'ml' ? '100' : '1');
     if (raw === null || raw.trim() === '') return;
 
-    const delta = Number.parseFloat(raw.replace(',', '.'));
-    if (!Number.isFinite(delta) || delta <= 0) {
+    const entered = Number.parseFloat(raw.replace(',', '.'));
+    if (!Number.isFinite(entered) || entered <= 0) {
         alert('Vui lòng nhập số lượng lớn hơn 0!');
         return;
     }
 
+    const deltaInBaseUnit = Math.round(entered * factor * 1000) / 1000;
+
     if (mode === 'in') {
-        target.inQty = Math.round((Number(target.inQty) + delta) * 100) / 100;
-        syncInventoryToBackend('Nhập kho NVL', `+${delta} ${target.unit} ${target.name}`);
+        target.inQty = Math.round((Number(target.inQty) + deltaInBaseUnit) * 1000) / 1000;
+        syncInventoryToBackend('Nhập kho NVL', `+${entered} ${subUnitLabel} (${deltaInBaseUnit} ${target.unit}) ${target.name}`);
     } else {
-        target.outQty = Math.round((Number(target.outQty) + delta) * 100) / 100;
-        syncInventoryToBackend('Xuất kho NVL', `-${delta} ${target.unit} ${target.name}`);
+        target.outQty = Math.round((Number(target.outQty) + deltaInBaseUnit) * 1000) / 1000;
+        syncInventoryToBackend('Xuất kho NVL', `-${entered} ${subUnitLabel} (${deltaInBaseUnit} ${target.unit}) ${target.name}`);
     }
 }
-
 function rolloverInventoryDay() {
     if (!confirm('Chốt kiểm kho cuối ngày?\n\nToàn bộ số Tồn Kho hiện tại sẽ được chuyển thành số đầu ngày mới và đặt cột "Lấy Ra (-)" về 0.')) {
         return;
@@ -717,12 +743,14 @@ function deleteNvlItem(id) {
 }
 
 async function updateQuantity(id, type, value) {
-    const num = Number.parseFloat(value);
     const target = inventory.find(i => i.id === id);
-    if (target) {
-        target[type] = isNaN(num) || num < 0 ? 0 : num;
-        syncInventoryToBackend();
-    }
+    if (!target) return;
+
+    const cleaned = String(value ?? '').replace(',', '.').trim();
+    const num = Number.parseFloat(cleaned);
+    target[type] = (!Number.isFinite(num) || num < 0) ? 0 : Math.round(num * 1000) / 1000;
+
+    await syncInventoryToBackend();
 }
 
 function resetDefaultData() {
