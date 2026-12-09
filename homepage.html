@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#241811">
+  <title>Carmel Coffee - Không Gian Cà Phê & Vận Hành</title>
+  <link rel="icon" type="image/jpeg" href="/logocarmel.jpg">
+  <link rel="apple-touch-icon" href="/logocarmel.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #1c130e;
+      --coffee-dark: #241811;
+      --coffee-mid: #3a251a;
+      --gold: #d4af37;
+      --gold-soft: #fde68a;
+      --cream: #f8f5f0;
+      --white: #ffffff;
+      --text-main: #1e1510;
+      --text-muted: #6b5e55;
+      --border-light: rgba(253, 230, 138, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-main);
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- NAVBAR TRÊN CÙNG --- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(28, 19, 14, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.4px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-ghost {
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      transition: 0.2s;
+    }
+
+    .btn-nav-ghost:hover {
+      color: var(--gold-soft);
+    }
+
+    .btn-nav-login {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #cbb269 0%, #b39344 100%);
+      color: #1c130e;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(203, 178, 105, 0.35);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-nav-login:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* --- HERO SECTION (GIỐNG BỐ CỤC ẢNH THAM KHẢO) --- */
+    .hero {
+      background:
+        radial-gradient(circle at 80% 30%, rgba(203, 178, 105, 0.16) 0%, transparent 55%),
+        linear-gradient(135deg, #1b120d 0%, #2d1d14 55%, #221610 100%);
+      color: var(--white);
+      padding: 56px 20px 64px;
+    }
+
+    .hero-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-soft);
+      margin-bottom: 16px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.8px;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .hero-title span {
+      color: var(--gold-soft);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d4af37 0%, #b58e2a 100%);
+      color: #1c130e;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.3);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-hero-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold-soft);
+    }
+
+    .hero-subnote {
+      font-size: 13px;
+      color: rgba(253, 230, 138, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-image-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid rgba(253, 230, 138, 0.28);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      background: #2b1b12;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-floating-stat {
+      position: absolute;
+      bottom: -18px;
+      right: 18px;
+      background: rgba(28, 19, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-floating-stat strong {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold-soft);
+      line-height: 1;
+    }
+
+    .hero-floating-stat span {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* --- DẢI 4 THẺ NỔI BẬT DƯỚI HERO --- */
+    .highlights-strip {
+      background: #170f0b;
+      border-top: 1px solid var(--border-light);
+      padding: 36px 20px 44px;
+      color: var(--white);
+    }
+
+    .section-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .strip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .strip-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .strip-header a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(253, 230, 138, 0.16);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(253, 230, 138, 0.45);
+    }
+
+    .feature-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-soft);
+    }
+
+    .feature-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* --- SECTION MENU ĐẶC TRƯNG --- */
+    .menu-section {
+      padding: 64px 20px;
+      background: var(--cream);
+    }
+
+    .section-title-box {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+
+    .section-title-box span {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #9c7a2c;
+      margin-bottom: 8px;
+    }
+
+    .section-title-box h2 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-title-box p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .menu-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .menu-group-card {
+      background: var(--white);
+      border: 1.5px solid #e7dfd4;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(36, 24, 17, 0.04);
+    }
+
+    .menu-group-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed #e7dfd4;
+    }
+
+    .menu-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #f5f0e8;
+    }
+
+    .menu-line:last-child {
+      border-bottom: none;
+    }
+
+    .menu-line span {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .menu-line strong {
+      color: #9c7a2c;
+      font-weight: 700;
+    }
+
+    /* --- SECTION CỔNG VẬN HÀNH NỘI BỘ & LIÊN HỆ --- */
+    .staff-portal-banner {
+      padding: 0 20px 68px;
+    }
+
+    .portal-box {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #241811 0%, #3d281c 100%);
+      border-radius: 24px;
+      padding: 38px 40px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 18px 40px rgba(36, 24, 17, 0.16);
+      border: 1px solid rgba(253, 230, 138, 0.25);
+    }
+
+    .portal-box h2 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--gold-soft);
+    }
+
+    .portal-box p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 620px;
+      line-height: 1.55;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      background: #170f0b;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 28px 20px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* --- RESPONSIVE MOBILE --- */
+    @media (max-width: 900px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-title {
+        font-size: 34px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links,
+      .btn-nav-ghost {
+        display: none;
+      }
+
+      .nav-inner {
+        padding: 12px 14px;
+      }
+
+      .hero {
+        padding: 36px 16px 52px;
+      }
+
+      .hero-title {
+        font-size: 30px;
+      }
+
+      .hero-desc {
+        font-size: 14.5px;
+      }
+
+      .btn-hero-primary,
+      .btn-hero-secondary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-floating-stat {
+        position: static;
+        margin-top: 12px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portal-box {
+        padding: 26px 20px;
+      }
+
+      .portal-box .btn-hero-primary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="/homepage.html" class="brand">
+        <img src="/logocarmel.jpg" alt="Carmel Coffee">
+        <span>CARMEL COFFEE</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#diem-noi-bat">Điểm nổi bật</a>
+        <a href="#menu">Menu quán</a>
+        <a href="#noi-bo">Cổng nhân viên</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#menu" class="btn-nav-ghost">Xem Menu</a>
+        <a href="/index.html" class="btn-nav-login">Đăng nhập →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-container">
+      <div>
+        <div class="hero-eyebrow">Không gian cà phê & Hệ thống vận hành Carmel</div>
+        <h1 class="hero-title">Thưởng thức cà phê <span>thật dễ dàng!</span></h1>
+        <p class="hero-desc">
+          Từ những ly Espresso đậm vị, trà trái cây tươi mát đến không gian ngồi làm việc thoải mái mỗi ngày. Đội ngũ nhân viên có thể đăng nhập trực tiếp để quản lý ca làm và bán hàng.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="/index.html" class="btn-hero-primary">Đăng nhập tài khoản →</a>
+          <a href="#menu" class="btn-hero-secondary">Khám phá Menu</a>
+        </div>
+
+        <div class="hero-subnote">✓ Mở cửa phục vụ mỗi ngày • Mang đi &amp; Ngồi tại quán</div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="/anhcarmelcoffee.jpg" alt="Không gian Carmel Coffee">
+        </div>
+        <div class="hero-floating-stat">
+          <strong>30+</strong>
+          <span>Thức uống &amp; topping<br>pha chế tươi mới mỗi ngày</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DẢI 4 THẺ NỔI BẬT -->
+  <section class="highlights-strip" id="diem-noi-bat">
+    <div class="section-inner">
+      <div class="strip-header">
+        <h2>Carmel Coffee có gì đặc biệt?</h2>
+        <a href="/index.html">Vào cổng nhân viên →</a>
+      </div>
+
+      <div class="cards-grid">
+        <div class="feature-card">
+          <span class="feature-tag">Cà phê tuyển chọn</span>
+          <h3>Hạt Robusta, Cầu Đất &amp; Núi Min rang mới</h3>
+          <p>Chiết xuất chuẩn vị cho cả gu cà phê truyền thống lẫn dòng máy hiện đại.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-tag">Trà &amp; Matcha</span>
+          <h3>Trà trái cây tươi &amp; Matcha hoa nhài</h3>
+          <p>Thanh mát, cân bằng vị ngọt, kết hợp cùng trân châu trắng, đào, vải và đác.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-tag">Phục vụ linh hoạt</span>
+          <h3>Mang đi nhanh gọn, ngồi tại quán êm ái</h3>
+          <p>Mức giá hợp lý cho khách mua mang đi mỗi sáng và không gian thoải mái để trò chuyện.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-tag">Vận hành nội bộ</span>
+          <h3>Bấm bill, xếp ca &amp; chấm công đồng bộ</h3>
+          <p>Nhân viên và quản lý theo dõi lịch làm, kho nguyên vật liệu và doanh thu theo thời gian thực.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU NỔI BẬT -->
+  <section class="menu-section" id="menu">
+    <div class="section-inner">
+      <div class="section-title-box">
+        <span>Menu tiêu biểu</span>
+        <h2>Hương vị được yêu thích tại Carmel</h2>
+        <p>Giá tham khảo cho hình thức Mang đi / Ngồi tại quán — bạn có thể tùy chỉnh ít đá, ít ngọt hoặc để đá riêng.</p>
+      </div>
+
+      <div class="menu-showcase-grid">
+        <div class="menu-group-card">
+          <h3>Cà Phê Đặc Trưng</h3>
+          <div class="menu-line"><span>Espresso Đen đá</span><strong>18k / 32k</strong></div>
+          <div class="menu-line"><span>Espresso Sữa đá</span><strong>22k / 37k</strong></div>
+          <div class="menu-line"><span>Espresso Bạc xỉu</span><strong>25k / 42k</strong></div>
+          <div class="menu-line"><span>Cà phê muối Quy Nhơn</span><strong>25k / 42k</strong></div>
+          <div class="menu-line"><span>Cầu Đất Sữa đá</span><strong>29k / 42k</strong></div>
+        </div>
+
+        <div class="menu-group-card">
+          <h3>Trà Trái Cây Thanh Mát</h3>
+          <div class="menu-line"><span>Trà Đào</span><strong>25k / 42k</strong></div>
+          <div class="menu-line"><span>Trà Vải</span><strong>25k / 42k</strong></div>
+          <div class="menu-line"><span>Trà Nhài Dâu Tằm</span><strong>25k / 42k</strong></div>
+          <div class="menu-line"><span>Trà Sơri</span><strong>30k / 42k</strong></div>
+          <div class="menu-line"><span>Trà Nhài Macchiato</span><strong>25k / 40k</strong></div>
+        </div>
+
+        <div class="menu-group-card">
+          <h3>Matcha, Trà Sữa &amp; Yogurt</h3>
+          <div class="menu-line"><span>Matcha Hoa Nhài</span><strong>25k / 42k</strong></div>
+          <div class="menu-line"><span>Chocolate Sữa Tươi</span><strong>25k / 42k</strong></div>
+          <div class="menu-line"><span>Trà sữa gạo rang</span><strong>25k / 45k</strong></div>
+          <div class="menu-line"><span>Trà sữa Ôlong</span><strong>25k / 45k</strong></div>
+          <div class="menu-line"><span>Yogurt Đác Thơm / Dâu Tằm</span><strong>25k / 40k</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHỐI CHUYỂN SANG TRANG ĐĂNG NHẬP -->
+  <section class="staff-portal-banner" id="noi-bo">
+    <div class="portal-box">
+      <div>
+        <h2>Dành cho Nhân viên &amp; Quản lý Carmel Coffee</h2>
+        <p>
+          Đăng nhập vào hệ thống nội bộ để bấm bill bán hàng, nhận đơn pha chế, đăng ký ca làm việc, kiểm kho nguyên vật liệu và xem thống kê công làm.
+        </p>
+      </div>
+      <a href="/index.html" class="btn-hero-primary">Đi tới trang Đăng nhập →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2026 <strong>Carmel Coffee</strong>. All rights reserved.</div>
+      <div><a href="/index.html" style="color: var(--gold-soft); font-weight: 600;">Đăng nhập hệ thống quản lý →</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
