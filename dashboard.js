@@ -107,9 +107,14 @@ function getRostersForMonthCalculation() {
 }
 
 let isSavingData = false;
+let lastMutationTimestamp = 0;
 
+function markLocalMutation() {
+    lastMutationTimestamp = Date.now();
+}
 async function saveCurrentRoster(roster) {
     isSavingData = true;
+    markLocalMutation();
     try {
         const weekKey = getWeekKey(currentWeekOffset);
         const rostersByWeek = JSON.parse(localStorage.getItem('carmel_rosters_by_week')) || {};
@@ -118,6 +123,7 @@ async function saveCurrentRoster(roster) {
         if (currentWeekOffset === 0) localStorage.setItem('carmel_master_roster', JSON.stringify(roster));
         await pushDataToServer({ carmel_rosters_by_week: rostersByWeek, carmel_master_roster: roster });
     } finally {
+        markLocalMutation();
         isSavingData = false;
     }
 }
@@ -128,15 +134,21 @@ function getCurrentRegistrations() {
     return regsByWeek[weekKey] || {};
 }
 
-function saveCurrentRegistrations(allReg) {
-    const weekKey = getWeekKey(currentWeekOffset);
-    const regsByWeek = JSON.parse(localStorage.getItem('carmel_registrations_by_week')) || {};
-    regsByWeek[weekKey] = allReg;
-    localStorage.setItem('carmel_registrations_by_week', JSON.stringify(regsByWeek));
-    if (currentWeekOffset === 0) localStorage.setItem('all_staff_registrations', JSON.stringify(allReg));
-    pushDataToServer({ carmel_registrations_by_week: regsByWeek, all_staff_registrations: allReg });
+async function saveCurrentRegistrations(allReg) {
+    isSavingData = true;
+    markLocalMutation();
+    try {
+        const weekKey = getWeekKey(currentWeekOffset);
+        const regsByWeek = JSON.parse(localStorage.getItem('carmel_registrations_by_week')) || {};
+        regsByWeek[weekKey] = allReg;
+        localStorage.setItem('carmel_registrations_by_week', JSON.stringify(regsByWeek));
+        if (currentWeekOffset === 0) localStorage.setItem('all_staff_registrations', JSON.stringify(allReg));
+        await pushDataToServer({ carmel_registrations_by_week: regsByWeek, all_staff_registrations: allReg });
+    } finally {
+        markLocalMutation();
+        isSavingData = false;
+    }
 }
-
 function changeWeek(delta, resetToZero = false) {
     currentWeekOffset = resetToZero ? 1 : currentWeekOffset + delta;
     updateCurrentWeekDates();
@@ -253,11 +265,14 @@ let inventory = normalizeInventoryItems(JSON.parse(localStorage.getItem('carmel_
 let currentKeyword = "";
 
 async function syncDataFromServer() {
+    if (isSavingData || (Date.now() - lastMutationTimestamp < 5000)) return;
+    const syncStartedAt = Date.now();
     try {
         const res = await apiFetch('/api/data');
         if (!res.ok) return;
         const data = await res.json();
 
+        if (isSavingData || lastMutationTimestamp > syncStartedAt) return;
         if (data.users) {
             const userAccounts = {};
             Object.keys(data.users).forEach(u => userAccounts[u] = data.users[u].role);
@@ -953,51 +968,70 @@ async function saveShiftSchedule() {
     const btn = document.getElementById('btnSubmitShift');
     if (btn) btn.disabled = true;
 
-    const mySchedule = {};
-    daysOfWeek.forEach(day => {
-        const checked = Array.from(document.querySelectorAll(`input[name="${day.key}"]:checked`));
-        if (checked.length === 0) {
-            mySchedule[day.key] = [];
-        } else {
-            mySchedule[day.key] = checked.map(cb => {
-                const shift = cb.value;
-                const timeInput = document.getElementById(`time-${day.key}-${shift}`);
-                const timeVal = timeInput ? timeInput.value.trim() : '';
-                return timeVal ? `${shift}(${timeVal})` : shift;
-            });
-        }
-    });
-
-    let allReg = getCurrentRegistrations();
-    allReg[currentUser.name] = mySchedule;
-    saveCurrentRegistrations(allReg);
-    const now = new Date();
-    const submittedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} - ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-    const weekKey = getWeekKey(currentWeekOffset);
-
-    let regMetaByWeek = JSON.parse(localStorage.getItem('carmel_reg_meta_by_week')) || {};
-    if (!regMetaByWeek[weekKey]) regMetaByWeek[weekKey] = {};
-    regMetaByWeek[weekKey][currentUser.name] = submittedAt;
-    localStorage.setItem('carmel_reg_meta_by_week', JSON.stringify(regMetaByWeek));
-    pushDataToServer({ carmel_reg_meta_by_week: regMetaByWeek });
+    isSavingData = true;
+    markLocalMutation();
 
     try {
+        const mySchedule = {};
+        daysOfWeek.forEach(day => {
+            const checked = Array.from(document.querySelectorAll(`input[name="${day.key}"]:checked`));
+            if (checked.length === 0) {
+                mySchedule[day.key] = [];
+            } else {
+                mySchedule[day.key] = checked.map(cb => {
+                    const shift = cb.value;
+                    const timeInput = document.getElementById(`time-${day.key}-${shift}`);
+                    const timeVal = timeInput ? timeInput.value.trim() : '';
+                    return timeVal ? `${shift}(${timeVal})` : shift;
+                });
+            }
+        });
+
+        let allReg = getCurrentRegistrations();
+        allReg[currentUser.name] = mySchedule;
+
+        const weekKey = getWeekKey(currentWeekOffset);
+        const regsByWeek = JSON.parse(localStorage.getItem('carmel_registrations_by_week')) || {};
+        regsByWeek[weekKey] = allReg;
+        localStorage.setItem('carmel_registrations_by_week', JSON.stringify(regsByWeek));
+        if (currentWeekOffset === 0) localStorage.setItem('all_staff_registrations', JSON.stringify(allReg));
+
+        const now = new Date();
+        const submittedAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} - ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+
+        let regMetaByWeek = JSON.parse(localStorage.getItem('carmel_reg_meta_by_week')) || {};
+        if (!regMetaByWeek[weekKey]) regMetaByWeek[weekKey] = {};
+        regMetaByWeek[weekKey][currentUser.name] = submittedAt;
+        localStorage.setItem('carmel_reg_meta_by_week', JSON.stringify(regMetaByWeek));
+
+        await pushDataToServer({
+            carmel_registrations_by_week: regsByWeek,
+            all_staff_registrations: allReg,
+            carmel_reg_meta_by_week: regMetaByWeek
+        });
+
         await apiFetch('/api/shifts/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 staffName: currentUser.name,
                 schedule: mySchedule,
-                weekKey: getWeekKey(currentWeekOffset)
+                weekKey
             })
         });
+
+        addAuditLog('Đăng ký ca làm', `Tuần ${weekKey}`);
+        alert('Đã nộp phiếu đăng ký ca thành công!');
+        loadStaffCurrentSelection();
+        renderMyShiftRegHistory();
     } catch (e) {
         console.error("Lỗi gửi đăng ký ca:", e);
+        alert('Lỗi gửi đăng ký ca lên máy chủ!');
+    } finally {
+        markLocalMutation();
+        isSavingData = false;
+        if (btn) btn.disabled = false;
     }
-    addAuditLog('Đăng ký ca làm', `Tuần ${getWeekKey(currentWeekOffset)}`);
-    alert('Đã nộp phiếu đăng ký ca thành công!');
-    loadStaffCurrentSelection();
-    if (btn) btn.disabled = false;
 }
 // =========================================================================
 // 1. TỪ ĐIỂN MÃ CA TÙY CHỈNH & NHÂN VIÊN CỐ ĐỊNH
@@ -2286,6 +2320,7 @@ async function approveRequest(reqId) {
     }
 
     isSavingData = true;
+    markLocalMutation(); 
     try {
         req.status = 'APPROVED';
         localStorage.setItem('carmel_shift_requests', JSON.stringify(requests));
@@ -2321,19 +2356,23 @@ async function approveRequest(reqId) {
     } catch (e) {
         console.error('Lỗi gửi duyệt ca lên server:', e);
     } finally {
+        markLocalMutation();
         isSavingData = false;
     }
-} async function rejectRequest(reqId) {
+}
+async function rejectRequest(reqId) {
     if (currentUser.role !== 'manager') return;
     let requests = JSON.parse(localStorage.getItem('carmel_shift_requests')) || [];
     const req = requests.find(r => r.id === reqId);
     if (!req) return;
 
-    req.status = 'REJECTED';
-    localStorage.setItem('carmel_shift_requests', JSON.stringify(requests));
-    renderShiftRequests();
-
+    isSavingData = true;
+    markLocalMutation();
     try {
+        req.status = 'REJECTED';
+        localStorage.setItem('carmel_shift_requests', JSON.stringify(requests));
+        renderShiftRequests();
+
         await apiFetch('/api/shifts/handle-request', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2346,9 +2385,12 @@ async function approveRequest(reqId) {
         });
     } catch (e) {
         console.error('Lỗi gửi từ chối ca lên server:', e);
+    } finally {
+        markLocalMutation();
+        isSavingData = false;
     }
 
-    alert('❌ Đã từ chối yêu cầu và gửi thông báo cho nhân viên!');
+    alert(' Đã từ chối yêu cầu và gửi thông báo cho nhân viên!');
 }
 function initRevenueTab() {
     const today = new Date();
@@ -2818,7 +2860,7 @@ setInterval(() => {
     const isUserTypingOrSelecting = ['INPUT', 'SELECT', 'TEXTAREA'].includes(activeTag);
     const isModalOpen = document.querySelector('.custom-modal.active') !== null;
 
-    if (isSavingData || isUserTypingOrSelecting || isModalOpen) return;
+    if (isSavingData || isUserTypingOrSelecting || isModalOpen || (Date.now() - lastMutationTimestamp < 5000)) return;
 
     syncDataFromServer();
     if (document.getElementById('tab-checkin')?.style.display !== 'none' && currentUser?.role === 'manager') {
