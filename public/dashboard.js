@@ -4213,7 +4213,7 @@ async function checkSilentGpsStatus() {
         if (guideBox) guideBox.style.display = 'none';
         const dist = calculateDistanceMeters(pos.coords.latitude, pos.coords.longitude, cachedShopGps.lat, cachedShopGps.lng);
         if (dist <= cachedShopGps.radius) {
-            statusEl.textContent = 'Đã xác nhận vị trí tại Carmel Coffee — Sẵn sàng điểm danh!';
+            statusEl.textContent = '';
             statusEl.style.color = '#16a34a';
         } else {
             statusEl.textContent = 'Vui lòng di chuyển đến quán Carmel Coffee để điểm danh!';
