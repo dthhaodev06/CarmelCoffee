@@ -14,10 +14,9 @@ const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toSt
 app.use(cors());
 app.use(express.json());
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'homepage.html'));
+  res.sendFile(path.join(__dirname, 'public', 'homepage.html'));
 });
-app.use(express.static(__dirname));
-
+app.use(express.static(path.join(__dirname, 'public')));
 // ====================================================
 // 1. KẾT NỐI CLOUD DATABASE (MONGODB ATLAS)
 // ====================================================

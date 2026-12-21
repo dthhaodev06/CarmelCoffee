@@ -20,14 +20,17 @@ function escapeHtml(text) {
 
 let currentUser = JSON.parse(localStorage.getItem('currentUser'));
 
+const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const API_BASE = isLocalDev ? '' : 'https://carmelcoffee.onrender.com';
+
 async function apiFetch(url, options = {}) {
     const headers = new Headers(options.headers || {});
     if (currentUser && currentUser.token) {
         headers.set('Authorization', `Bearer ${currentUser.token}`);
     }
-    return fetch(url, { ...options, headers });
-}
-if (!currentUser || !currentUser.name) {
+    const fullUrl = url.startsWith('http') ? url : `${API_BASE}${url}`;
+    return fetch(fullUrl, { ...options, headers });
+}if (!currentUser || !currentUser.name) {
     alert('Phiên làm việc đã hết hạn. Vui lòng đăng nhập!');
     window.location.href = 'index.html';
 }
@@ -2780,13 +2783,12 @@ async function loadAuditLogs() {
 let PUBLIC_VAPID_KEY = '';
 
 async function loadPublicVapidKey() {
-    const res = await fetch('/api/vapid-public-key');
+    const res = await fetch(`${API_BASE}/api/vapid-public-key`);
     if (!res.ok) throw new Error('Không thể tải khóa thông báo');
     const result = await res.json();
     if (!result.publicKey) throw new Error('Máy chủ chưa cấu hình khóa thông báo');
     PUBLIC_VAPID_KEY = result.publicKey;
 }
-
 function urlBase64ToUint8Array(base64String) {
     const padding = '='.repeat((4 - base64String.length % 4) % 4);
     const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
@@ -2866,10 +2868,10 @@ setInterval(() => {
     if (document.getElementById('tab-checkin')?.style.display !== 'none' && currentUser?.role === 'manager') {
         initCheckinMapTab();
     }
-    if (document.getElementById('tab-logs')?.style.display !== 'none') {
+if (document.getElementById('tab-logs')?.style.display !== 'none') {
         loadAuditLogs();
     }
-}, 10000);
+}, 30000);
 // Chuyển tab dựa trên URL (?tab=...) hoặc #hash từ thông báo đẩy
 function switchTabByUrl(rawUrl) {
     if (!rawUrl) return;
@@ -3789,10 +3791,9 @@ function initKitchenReceiveTab() {
     kitchenPollInterval = setInterval(() => {
         const sec = document.getElementById('tab-pos-receive');
         if (!sec || sec.style.display === 'none') return;
-        refreshKitchenOrders(false);
-    }, 3000);
+refreshKitchenOrders(false);
+    }, 8000);
 }
-
 function setKitchenFilter(mode) {
     kitchenFilterMode = mode;
     document.getElementById('btnKitchenPending')?.classList.toggle('active', mode === 'pending');
