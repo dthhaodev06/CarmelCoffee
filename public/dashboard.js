@@ -4097,7 +4097,7 @@ function submitSingleAttendance() {
             } else {
                 cachedAttendanceLogs.unshift(result.record);
                 const typeLabel = result.record.type === 'CHECK_IN' ? 'Vào ca' : 'Tan ca';
-                statusEl.textContent = `Điểm danh thành công lúc ${result.record.time})`;
+                statusEl.textContent = `Điểm danh thành công lúc ${result.record.time}`;
                 statusEl.style.color = '#16a34a';
                 alert(`Điểm danh thành công lúc ${result.record.time})!`);
             }
