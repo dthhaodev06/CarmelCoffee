@@ -602,6 +602,27 @@ function renderTable() {
         return;
     }
 
+if (currentInventoryFilter === 'low') {
+        cardList.innerHTML = `
+          <div class="nvl-low-alert-list">
+            ${filteredList.map(item => {
+                const stock = Math.round(Math.max(0, Number(item.inQty) - Number(item.outQty)) * 100) / 100;
+                const minStock = Number.isFinite(Number(item.minStock)) ? Number(item.minStock) : 3;
+                return `
+                  <div class="nvl-low-alert-row">
+                    <div>
+                      <div class="nvl-low-alert-name">${escapeHtml(item.name)}</div>
+                      <div class="nvl-low-alert-sub">Định mức tối thiểu: ${minStock} ${escapeHtml(item.unit)}</div>
+                    </div>
+                    <span class="nvl-low-alert-badge">Còn ${stock} ${escapeHtml(item.unit)}</span>
+                  </div>
+                `;
+            }).join('')}
+          </div>
+        `;
+        return;
+    }
+
     cardList.innerHTML = filteredList.map(item => {
         const stock = Math.round(Math.max(0, Number(item.inQty) - Number(item.outQty)) * 100) / 100;
         const minStock = Number.isFinite(Number(item.minStock)) ? Number(item.minStock) : 3;
@@ -631,8 +652,7 @@ function renderTable() {
             </div>
           </div>
         `;
-    }).join('');
-}
+    }).join('');}
 
 function quickAdjustNvl(id, mode) {
     const target = inventory.find(i => i.id === id);

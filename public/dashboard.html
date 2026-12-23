@@ -481,8 +481,6 @@
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end;">
             <button type="button" class="btn-action btn-success" id="btnAddNewNvl" onclick="openAddNvlModal()">+ Thêm
               NVL</button>
-            <button type="button" class="btn-action" id="btnRolloverInventory" style="background: #0f766e;"
-              onclick="rolloverInventoryDay()">Chốt Tồn Đầu Ngày</button>
             <button type="button" class="btn-action btn-reset" id="btnResetInventory" style="display: none;"
               onclick="resetDefaultData()">Đặt Lại Mặc Định</button>
           </div>
@@ -513,6 +511,11 @@
             <div id="inventoryCardList" class="nvl-card-grid"></div>
           </div>
         </div>
+      </section>
+      <button type="button" id="btnAddNewNvlFab" class="nvl-fab-btn" onclick="openAddNvlModal()"
+        title="Thêm nguyên vật liệu mới" aria-label="Thêm nguyên vật liệu mới">+</button>
+      </section>
+
       </section>
       <!-- TAB 2: ĐĂNG KÝ CA -->
       <section id="tab-shift" style="display: none;">
