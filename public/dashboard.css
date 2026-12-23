@@ -3981,7 +3981,7 @@
   background: #f8fafc;
   font-weight: 700;
   font-size: 13px;
-  color: #0f172a;
+  color: #0f172a; 
   cursor: pointer;
 }
 
@@ -4003,7 +4003,7 @@
   font-size: 28px !important;
   font-weight: 400 !important;
   line-height: 1 !important;
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center !important;
   justify-content: center !important;
   box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35) !important;

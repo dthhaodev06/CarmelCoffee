@@ -1409,14 +1409,16 @@
         <label>Tên nguyên vật liệu:</label>
         <input type="text" id="newNvlNameInput" placeholder="Vd: Syrup Bạc Hà, Ly 500ml...">
       </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
-        <div class="filter-group">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;">
+        <div class="filter-group" style="min-width: 0;">
           <label>Đơn vị tính:</label>
-          <input type="text" id="newNvlUnitInput" placeholder="Kg, chai, bịch, lốc...">
+          <input type="text" id="newNvlUnitInput" placeholder="Kg, chai, bịch, lốc..."
+            style="width: 100%; box-sizing: border-box;">
         </div>
-        <div class="filter-group">
+        <div class="filter-group" style="min-width: 0;">
           <label>Mức báo sắp hết:</label>
-          <input type="number" id="newNvlMinStockInput" step="0.1" min="0" value="2">
+          <input type="number" id="newNvlMinStockInput" step="0.1" min="0" value="2"
+            style="width: 100%; box-sizing: border-box;">
         </div>
       </div>
       <div class="filter-group" style="margin-bottom: 16px;">
@@ -1456,7 +1458,8 @@
       </div>
     </div>
   </div>
-<button type="button" id="btnAddNewNvlFab" class="nvl-fab-btn" onclick="openAddNvlModal()" title="Thêm nguyên vật liệu mới" aria-label="Thêm nguyên vật liệu mới">+</button>
+  <button type="button" id="btnAddNewNvlFab" class="nvl-fab-btn" onclick="openAddNvlModal()"
+    title="Thêm nguyên vật liệu mới" aria-label="Thêm nguyên vật liệu mới">+</button>
   <script src="/dashboard.js"></script>
 </body>
 
