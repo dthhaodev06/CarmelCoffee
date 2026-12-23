@@ -3880,3 +3880,112 @@
     justify-content: center !important;
   }
 }
+/* --- GIAO DIỆN THẺ NVL DỄ THAO TÁC (DESKTOP & MOBILE) --- */
+#tab-nvl .data-card table.custom-table {
+  display: none !important;
+}
+
+.nvl-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.nvl-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.nvl-card.is-low {
+  border-color: #fca5a5;
+  background: #fffafa;
+}
+
+.nvl-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.nvl-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.nvl-card-meta {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.nvl-card-stock {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.nvl-stock-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0284c7;
+  line-height: 1.1;
+}
+
+.nvl-card.is-low .nvl-stock-num {
+  color: #dc2626;
+}
+
+.nvl-stock-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.nvl-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.nvl-btn-in,
+.nvl-btn-out {
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nvl-btn-in {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.nvl-btn-out {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.nvl-chip-btn {
+  height: 36px;
+  border-radius: 9px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 13px;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.nvl-chip-btn:active {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}

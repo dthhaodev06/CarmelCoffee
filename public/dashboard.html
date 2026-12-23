@@ -510,6 +510,7 @@
               </thead>
               <tbody id="inventoryTableBody"></tbody>
             </table>
+            <div id="inventoryCardList" class="nvl-card-grid"></div>
           </div>
         </div>
       </section>
@@ -1429,6 +1430,33 @@
       <div style="display: flex; justify-content: flex-end; gap: 8px;">
         <button type="button" class="btn-action btn-reset" onclick="closeAddNvlModal()">Hủy</button>
         <button type="button" class="btn-action btn-success" onclick="saveNewNvlItem()">Thêm Vào Kho</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL NHẬP / XUẤT NVL NHANH -->
+  <div class="custom-modal" id="quickNvlModal">
+    <div class="modal-box" style="max-width: 360px;">
+      <h3 id="quickNvlTitle" style="font-size: 16.5px; color: #0f172a; margin-bottom: 4px;">Nhập thêm NVL</h3>
+      <p id="quickNvlSub" style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;"></p>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;">
+        <button type="button" class="nvl-chip-btn" onclick="setQuickNvlValue(0.5)">0.5</button>
+        <button type="button" class="nvl-chip-btn" onclick="setQuickNvlValue(1)">1</button>
+        <button type="button" class="nvl-chip-btn" onclick="setQuickNvlValue(2)">2</button>
+        <button type="button" class="nvl-chip-btn" onclick="setQuickNvlValue(5)">5</button>
+      </div>
+
+      <div class="filter-group" style="margin-bottom: 16px;">
+        <label id="quickNvlLabel">Số lượng:</label>
+        <input type="number" id="quickNvlInput" step="any" min="0" inputmode="decimal" placeholder="Nhập số lượng..."
+          style="width: 100%; height: 42px; font-size: 16px; font-weight: 700; text-align: center;">
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn-action btn-reset" style="flex: 1; height: 42px;"
+          onclick="closeQuickNvlModal()">Hủy</button>
+        <button type="button" class="btn-action btn-success" id="btnConfirmQuickNvl" style="flex: 1; height: 42px;"
+          onclick="confirmQuickNvl()">Xác nhận</button>
       </div>
     </div>
   </div>
