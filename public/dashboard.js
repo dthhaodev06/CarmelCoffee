@@ -383,6 +383,9 @@ function showTab(tab) {
     const menuTradeParent = document.getElementById('menu-trade-parent');
     if (menuTradeParent) menuTradeParent.classList.toggle('active', tab === 'pass-shift' || tab === 'swap-shift');
 
+    const fabBtn = document.getElementById('btnAddNewNvlFab');
+    if (fabBtn) fabBtn.style.display = (tab === 'nvl') ? 'inline-flex' : 'none';
+
     const title = document.getElementById('pageTitle');
     if (tab === 'checkin') { title.innerHTML = '<strong>Điểm Danh</strong>'; initCheckinMapTab(); }
     if (tab === 'pos') { title.innerHTML = '<strong>Order</strong>'; initPosTab(); }
@@ -602,13 +605,13 @@ function renderTable() {
         return;
     }
 
-if (currentInventoryFilter === 'low') {
+    if (currentInventoryFilter === 'low') {
         cardList.innerHTML = `
           <div class="nvl-low-alert-list">
             ${filteredList.map(item => {
-                const stock = Math.round(Math.max(0, Number(item.inQty) - Number(item.outQty)) * 100) / 100;
-                const minStock = Number.isFinite(Number(item.minStock)) ? Number(item.minStock) : 3;
-                return `
+            const stock = Math.round(Math.max(0, Number(item.inQty) - Number(item.outQty)) * 100) / 100;
+            const minStock = Number.isFinite(Number(item.minStock)) ? Number(item.minStock) : 3;
+            return `
                   <div class="nvl-low-alert-row">
                     <div>
                       <div class="nvl-low-alert-name">${escapeHtml(item.name)}</div>
@@ -617,7 +620,7 @@ if (currentInventoryFilter === 'low') {
                     <span class="nvl-low-alert-badge">Còn ${stock} ${escapeHtml(item.unit)}</span>
                   </div>
                 `;
-            }).join('')}
+        }).join('')}
           </div>
         `;
         return;
@@ -652,7 +655,8 @@ if (currentInventoryFilter === 'low') {
             </div>
           </div>
         `;
-    }).join('');}
+    }).join('');
+}
 
 function quickAdjustNvl(id, mode) {
     const target = inventory.find(i => i.id === id);
