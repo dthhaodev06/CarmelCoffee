@@ -751,6 +751,24 @@
       background-color: #bae6fd;
       color: #0369a1 !important;
     }
+    .cell-shift-ab {
+  background-color: #dbeafe;
+  color: #1d4ed8 !important;
+}
+
+.cell-shift-ac {
+  background-color: #f3e8ff;
+  color: #ba22ce !important;
+}
+
+.cell-shift-bc {
+  background-color: #ffedd5;
+  color: #c2410c !important;
+}
+.cell-shift-abc {
+  background-color: #e0e7ff;
+  color: #4338ca !important;
+}
 
     .cell-shift-off {
       background-color: #ffe4e6;

@@ -1325,11 +1325,17 @@
           <option value="C">Ca C (16h - 22h)</option>
         </select>
       </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
-        <div class="filter-group"><label>Giờ vào:</label><input type="text" id="modalStartTime"
-            placeholder="Vd: 7h hoặc 7:30"></div>
-        <div class="filter-group"><label>Giờ về:</label><input type="text" id="modalEndTime"
-            placeholder="Vd: 12h hoặc 17h"></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;">
+        <div class="filter-group" style="min-width: 0;">
+          <label>Giờ vào:</label>
+          <input type="text" id="modalStartTime" placeholder="Vd: 7h hoặc 7:30"
+            style="width: 100%; box-sizing: border-box;">
+        </div>
+        <div class="filter-group" style="min-width: 0;">
+          <label>Giờ về:</label>
+          <input type="text" id="modalEndTime" placeholder="Vd: 12h hoặc 17h"
+            style="width: 100%; box-sizing: border-box;">
+        </div>
       </div>
       <div style="display: flex; justify-content: flex-end; gap: 8px;">
         <button class="btn-action btn-reset" onclick="closeCustomShiftModal()">Hủy</button>

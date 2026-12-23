@@ -30,7 +30,7 @@ async function apiFetch(url, options = {}) {
     }
     const fullUrl = url.startsWith('http') ? url : `${API_BASE}${url}`;
     return fetch(fullUrl, { ...options, headers });
-}if (!currentUser || !currentUser.name) {
+} if (!currentUser || !currentUser.name) {
     alert('Phiên làm việc đã hết hạn. Vui lòng đăng nhập!');
     window.location.href = 'index.html';
 }
@@ -1394,13 +1394,28 @@ function renderRosterGridTable() {
 
         daysOfWeek.forEach(day => {
             let currentShift = staffShifts[day.key] || 'Off';
+            const shiftBase = currentShift.replace(/\([^)]*\)/g, '').toUpperCase().trim();
             let cellClass = 'cell-shift-off';
-            if (currentShift.startsWith('A')) cellClass = 'cell-shift-a';
-            else if (currentShift.startsWith('B')) cellClass = 'cell-shift-b';
-            else if (currentShift.startsWith('C')) cellClass = 'cell-shift-c';
-            else if (currentShift !== 'Off') cellClass = 'cell-shift-combo';
-            if (currentShift.length >= 3 && !currentShift.includes('(') && currentShift !== 'Off') cellClass = 'cell-shift-combo';
 
+            if (shiftBase === 'OFF' || shiftBase === '-') {
+                cellClass = 'cell-shift-off';
+            } else if (shiftBase === 'ABC') {
+                cellClass = 'cell-shift-abc';
+            } else if (shiftBase === 'AB') {
+                cellClass = 'cell-shift-ab';
+            } else if (shiftBase === 'AC') {
+                cellClass = 'cell-shift-ac';
+            } else if (shiftBase === 'BC') {
+                cellClass = 'cell-shift-bc';
+            } else if (shiftBase === 'A') {
+                cellClass = 'cell-shift-a';
+            } else if (shiftBase === 'B') {
+                cellClass = 'cell-shift-b';
+            } else if (shiftBase === 'C') {
+                cellClass = 'cell-shift-c';
+            } else {
+                cellClass = 'cell-shift-combo';
+            }
             const standard = ['Off', 'A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC', ...customCodes];
             let isCustom = !standard.includes(currentShift);
 
@@ -2323,7 +2338,7 @@ async function approveRequest(reqId) {
     }
 
     isSavingData = true;
-    markLocalMutation(); 
+    markLocalMutation();
     try {
         req.status = 'APPROVED';
         localStorage.setItem('carmel_shift_requests', JSON.stringify(requests));
@@ -2868,7 +2883,7 @@ setInterval(() => {
     if (document.getElementById('tab-checkin')?.style.display !== 'none' && currentUser?.role === 'manager') {
         initCheckinMapTab();
     }
-if (document.getElementById('tab-logs')?.style.display !== 'none') {
+    if (document.getElementById('tab-logs')?.style.display !== 'none') {
         loadAuditLogs();
     }
 }, 30000);
@@ -3791,7 +3806,7 @@ function initKitchenReceiveTab() {
     kitchenPollInterval = setInterval(() => {
         const sec = document.getElementById('tab-pos-receive');
         if (!sec || sec.style.display === 'none') return;
-refreshKitchenOrders(false);
+        refreshKitchenOrders(false);
     }, 8000);
 }
 function setKitchenFilter(mode) {
