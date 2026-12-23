@@ -1,0 +1,63 @@
+
+/* Carmel theme: nạp SAU dashboard.css. Muốn quay lại giao diện cũ thì bỏ dòng <link>. */
+:root {
+  --cm-espresso: #241811;
+  --cm-brown: #4b3724;
+  --cm-brown-dark: #38281a;
+  --cm-cream: #fdf5d6;
+  --cm-paper: #f7f4ee;
+  --cm-line: #e7dfd2;
+}
+
+html, body { background: var(--cm-paper); color: #2e2118; }
+
+/* Sidebar */
+body .sidebar { background: var(--cm-brown); color: var(--cm-cream); }
+body .sidebar-header { background: var(--cm-brown-dark); border-color: rgba(253,245,214,.14); }
+body .brand-title, body .menu-group-title { color: var(--cm-cream); }
+body .menu-group-title { opacity: .65; }
+body .sidebar.collapsed .menu-group-title { opacity: 0; }
+body .menu-item > a { margin: 2px 8px; padding: 11px 12px; border-radius: 10px; color: #efe5cc; }
+body .menu-item > a:hover { background: rgba(253,245,214,.1); color: #fff; }
+body .menu-item.active > a { background: var(--cm-cream); color: var(--cm-brown); }
+body .submenu-item a { color: #dccfb4 !important; border-radius: 10px; margin: 2px 8px; padding-left: 30px !important; }
+body .submenu-item a:hover { background: rgba(253,245,214,.1) !important; }
+body .submenu-item.active a { background: var(--cm-cream) !important; color: var(--cm-brown) !important; }
+
+/* Thẻ nội dung */
+body .data-card { border-color: var(--cm-line); border-radius: 14px; box-shadow: none; }
+body .data-card-header h3 { color: var(--cm-brown) !important; }
+
+/* Nút chính (giữ nguyên màu xanh lá / xám đỏ theo ý nghĩa) */
+body .btn-action { border-radius: 10px; }
+body .btn-action:not(.btn-success):not(.btn-reset) { background: var(--cm-brown); color: var(--cm-cream); }
+body .btn-action:not(.btn-success):not(.btn-reset):hover:not(:disabled) { background: var(--cm-brown-dark); }
+body .btn-action:active:not(:disabled) { transform: translateY(1px); }
+body .salary-mode-btn.active { background: var(--cm-brown); color: var(--cm-cream); }
+
+/* Ô nhập */
+body .filter-group input, body .filter-group select {
+  border-color: var(--cm-line); border-radius: 10px; background: #fff;
+}
+body input:focus-visible, body select:focus-visible, body textarea:focus-visible,
+body button:focus-visible, body a:focus-visible {
+  outline: 2px solid #b7791f; outline-offset: 2px;
+}
+
+/* Bảng */
+body .custom-table th {
+  background: #f3ede1 !important;
+  color: var(--cm-brown) !important;
+  border-bottom-color: #d9cdb8 !important;
+}
+body .custom-table td { border-bottom-color: var(--cm-line); }
+body .custom-table tbody tr:hover td { background-color: #fcf8ea; }
+
+/* Hộp thoại, chuyển tuần, huy hiệu */
+body .modal-box { border-radius: 18px; box-shadow: 0 20px 50px rgba(36,24,17,.28); }
+body .week-nav-btn { border-color: var(--cm-line); color: var(--cm-brown); }
+body .user-badge { background: var(--cm-cream); color: var(--cm-brown); }
+
+@media (prefers-reduced-motion: reduce) {
+  body .sidebar, body .btn-action, body .menu-item a { transition: none; }
+}
