@@ -1,63 +1,204 @@
+/* Theme "Ban công": lấy màu từ mặt tiền quán (tường trắng kem, chữ mận bóng, cây xanh, hoa cam).
+   Nạp SAU dashboard.css. Bỏ dòng <link> là về giao diện cũ. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap');
 
-/* Carmel theme: nạp SAU dashboard.css. Muốn quay lại giao diện cũ thì bỏ dòng <link>. */
 :root {
-  --cm-espresso: #241811;
-  --cm-brown: #4b3724;
-  --cm-brown-dark: #38281a;
-  --cm-cream: #fdf5d6;
-  --cm-paper: #f7f4ee;
-  --cm-line: #e7dfd2;
+    --bc-wall: #efede4;
+    --bc-paper: #fffefa;
+    --bc-plum: #3b1f2a;
+    --bc-leaf: #4a6332;
+    --bc-flower: #d98a1f;
+    --bc-line: #ddd8ca;
 }
 
-html, body { background: var(--cm-paper); color: #2e2118; }
-
-/* Sidebar */
-body .sidebar { background: var(--cm-brown); color: var(--cm-cream); }
-body .sidebar-header { background: var(--cm-brown-dark); border-color: rgba(253,245,214,.14); }
-body .brand-title, body .menu-group-title { color: var(--cm-cream); }
-body .menu-group-title { opacity: .65; }
-body .sidebar.collapsed .menu-group-title { opacity: 0; }
-body .menu-item > a { margin: 2px 8px; padding: 11px 12px; border-radius: 10px; color: #efe5cc; }
-body .menu-item > a:hover { background: rgba(253,245,214,.1); color: #fff; }
-body .menu-item.active > a { background: var(--cm-cream); color: var(--cm-brown); }
-body .submenu-item a { color: #dccfb4 !important; border-radius: 10px; margin: 2px 8px; padding-left: 30px !important; }
-body .submenu-item a:hover { background: rgba(253,245,214,.1) !important; }
-body .submenu-item.active a { background: var(--cm-cream) !important; color: var(--cm-brown) !important; }
-
-/* Thẻ nội dung */
-body .data-card { border-color: var(--cm-line); border-radius: 14px; box-shadow: none; }
-body .data-card-header h3 { color: var(--cm-brown) !important; }
-
-/* Nút chính (giữ nguyên màu xanh lá / xám đỏ theo ý nghĩa) */
-body .btn-action { border-radius: 10px; }
-body .btn-action:not(.btn-success):not(.btn-reset) { background: var(--cm-brown); color: var(--cm-cream); }
-body .btn-action:not(.btn-success):not(.btn-reset):hover:not(:disabled) { background: var(--cm-brown-dark); }
-body .btn-action:active:not(:disabled) { transform: translateY(1px); }
-body .salary-mode-btn.active { background: var(--cm-brown); color: var(--cm-cream); }
-
-/* Ô nhập */
-body .filter-group input, body .filter-group select {
-  border-color: var(--cm-line); border-radius: 10px; background: #fff;
-}
-body input:focus-visible, body select:focus-visible, body textarea:focus-visible,
-body button:focus-visible, body a:focus-visible {
-  outline: 2px solid #b7791f; outline-offset: 2px;
+html,
+body {
+    background: var(--bc-wall);
+    color: #2c2226;
 }
 
-/* Bảng */
+body .sidebar {
+    background: var(--bc-paper);
+    color: var(--bc-plum);
+    border-right: 1px solid var(--bc-line);
+}
+
+body .sidebar-header {
+    background: var(--bc-plum);
+    border-color: transparent;
+}
+
+body .brand-title {
+    color: #fdf5d6;
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+body .menu-group-title {
+    color: var(--bc-leaf);
+}
+
+body .sidebar.collapsed .menu-group-title {
+    opacity: 0;
+}
+
+body .menu-item>a {
+    color: var(--bc-plum);
+    margin: 2px 8px;
+    padding: 10px 12px;
+    border-radius: 22px 6px 22px 6px;
+}
+
+body .menu-item>a:hover {
+    background: #eeeadd;
+    color: var(--bc-plum);
+}
+
+body .menu-item.active>a {
+    background: var(--bc-plum);
+    color: #fdf5d6;
+}
+
+body .submenu-item a {
+    color: #5d4650 !important;
+}
+
+body .submenu-item a:hover {
+    background: #eeeadd !important;
+}
+
+body .submenu-item.active a {
+    background: var(--bc-plum) !important;
+    color: #fdf5d6 !important;
+}
+
+body .toggle-sidebar-btn {
+    background: var(--bc-flower);
+    color: #2c1a0a;
+}
+
+body .data-card-header h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    color: var(--bc-plum) !important;
+}
+
+body .user-badge {
+    background: var(--bc-leaf);
+    color: #fff;
+}
+
+body .data-card,
+body .filter-card {
+    background: var(--bc-paper);
+    border: 1px solid var(--bc-line);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+body .btn-action {
+    border-radius: 999px;
+}
+
+body .btn-action:not(.btn-success):not(.btn-reset) {
+    background: var(--bc-plum);
+    color: #fdf5d6;
+}
+
+body .btn-action.btn-success {
+    background: var(--bc-leaf);
+    color: #fff;
+}
+
+/* nút lọc trong kho đang dùng màu viết thẳng trong HTML/JS */
+body #btnFilterInvAll[style*="#2563eb"],
+body #btnFilterInvLow[style*="#2563eb"],
+body #btnFilterInvAll[style*="rgb(37, 99, 235)"],
+body #btnFilterInvLow[style*="rgb(37, 99, 235)"] {
+    background: var(--bc-plum) !important;
+    color: #fdf5d6 !important;
+}
+
+body .filter-group input,
+body .filter-group select {
+    border-color: var(--bc-line);
+    border-radius: 8px;
+    background: #fff;
+}
+
+body input:focus-visible,
+body select:focus-visible,
+body button:focus-visible,
+body a:focus-visible {
+    outline: 2px solid var(--bc-flower);
+    outline-offset: 2px;
+}
+
 body .custom-table th {
-  background: #f3ede1 !important;
-  color: var(--cm-brown) !important;
-  border-bottom-color: #d9cdb8 !important;
+    background: #e9e8da !important;
+    color: var(--bc-plum) !important;
+    border-bottom: 2px solid var(--bc-leaf) !important;
 }
-body .custom-table td { border-bottom-color: var(--cm-line); }
-body .custom-table tbody tr:hover td { background-color: #fcf8ea; }
 
-/* Hộp thoại, chuyển tuần, huy hiệu */
-body .modal-box { border-radius: 18px; box-shadow: 0 20px 50px rgba(36,24,17,.28); }
-body .week-nav-btn { border-color: var(--cm-line); color: var(--cm-brown); }
-body .user-badge { background: var(--cm-cream); color: var(--cm-brown); }
+body .custom-table td {
+    border-bottom-color: #ebe7da;
+}
 
-@media (prefers-reduced-motion: reduce) {
-  body .sidebar, body .btn-action, body .menu-item a { transition: none; }
+body .custom-table tbody tr:hover td {
+    background: #f7f4e8;
+}
+
+body .modal-box {
+    border-radius: 14px;
+    background: var(--bc-paper);
+}
+
+body .submenu-list {
+    background: #f4f2e8;
+}
+
+body .filter-card {
+    border-radius: 8px !important;
+    border-color: var(--bc-line) !important;
+    box-shadow: none !important;
+}
+
+body #btnResetInventory {
+    background: transparent;
+    border: 1px solid var(--bc-plum);
+    color: var(--bc-plum);
+}
+
+body .nvl-card {
+    background: #fff;
+    border-color: var(--bc-line);
+    border-radius: 22px 6px 22px 6px;
+    box-shadow: none;
+}
+
+body .nvl-card.is-low {
+    border-color: #e3a08f;
+    background: #fff7f3;
+}
+
+body .nvl-stock-num {
+    color: var(--bc-plum);
+}
+
+body .nvl-card.is-low .nvl-stock-num {
+    color: #b42318;
+}
+
+body .nvl-btn-in {
+    background: var(--bc-leaf);
+    color: #fff;
+}
+
+body .nvl-btn-out {
+    background: #fbe9cd;
+    color: #7a4a0c;
+}
+
+body .nvl-fab-btn {
+    background: var(--bc-plum) !important;
+    color: #fdf5d6 !important;
 }
