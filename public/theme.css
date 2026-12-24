@@ -45,7 +45,7 @@ body .nvl-btn-in { background:var(--bc-leaf); color:#fff; }
 body .nvl-btn-out { background:#fbe9cd; color:#7a4a0c; }
 body .nvl-fab-btn { background:var(--bc-plum) !important; color:#fdf5d6 !important; }
 /* Nâng cấp Bảng Lịch Làm + Đăng Ký Ca. Nạp SAU theme.css. Tự ăn theo màu của theme. */
-#tab-schedule, #tab-shift { --lk-main:var(--bc-plum,#4b3724); --lk-line:var(--bc-line,#e7dfd2); }
+#tab-schedule, #tab-shift { --lk-main:#8a6446; --lk-line:var(--bc-line,#e7dfd2); }
 
 /* ===== BẢNG LỊCH LÀM ===== */
 #tab-schedule .excel-legend-table { border:0 !important; background:none !important; border-collapse:separate !important; border-spacing:6px 0; }
@@ -124,3 +124,12 @@ body .shift-legend { background:var(--bc-paper) !important; border-color:var(--b
 body #currentStaffNameDisplay, body #tab-my-stats h3 span { color:var(--bc-leaf) !important; }
 body .excel-header-box h3 { color:var(--bc-plum) !important; }
 body .create-account-card, body .salary-period-box { border-color:var(--bc-line) !important; }
+
+/* ===== Màu Cacao sữa cho Bảng Lịch Làm + Đăng Ký Ca ===== */
+body #tab-schedule .roster-grid-table th, body #tab-schedule .roster-grid-table th:nth-child(2) { background:#d9c0a5 !important; color:#3d2a1c !important; }
+body #tab-schedule .th-date-sub { color:#3d2a1c !important; background:rgba(75,55,36,.08) !important; }
+body #tab-schedule .cell-shift-abc>* { background:#d9c0a5 !important; color:#3d2a1c !important; box-shadow:inset 0 0 0 1.5px #a98563; }
+body #tab-shift .shift-checkboxes>div:has(input[type="checkbox"]:checked) { background:#d9c0a5 !important; border-color:#a98563 !important; }
+body #tab-shift .shift-checkboxes>div:has(input[type="checkbox"]:checked) label { color:#3d2a1c !important; }
+body #tab-shift .day-box:has(input[type="checkbox"]:checked) { border-color:#a98563 !important; }
+body #tab-shift .shift-checkboxes input[type=checkbox]:checked { accent-color:#8b6240; }
