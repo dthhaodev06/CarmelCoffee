@@ -1,4 +1,5 @@
 
+
 (function () {
     var hide = function () {
         var el = document.getElementById('carmelSplash');
@@ -3542,15 +3543,12 @@ function updatePosCartQty(cartId, delta) {
     renderPosCart();
 }
 
-function togglePosItemNote(cartId, noteText) {
+// Lưu chú thích người order gõ (không vẽ lại bill để không mất con trỏ khi đang gõ)
+function setPosItemNote(cartId, text) {
     const item = posCart.find(c => c.cartId === cartId);
     if (!item) return;
-    if (item.notes.includes(noteText)) {
-        item.notes = item.notes.filter(n => n !== noteText);
-    } else {
-        item.notes.push(noteText);
-    }
-    renderPosCart();
+    const note = text.trim();
+    item.notes = note ? [note] : [];
 }
 
 function clearPosCart() {
@@ -3568,7 +3566,6 @@ function renderPosCart() {
     if (posCart.length === 0) {
         listEl.innerHTML = `<div style="text-align: center; color: #94a3b8; padding: 36px 12px; font-size: 13px;">Chạm vào món bên trái để thêm vào bill</div>`;
     } else {
-        const quickTags = ['Ít đá', 'Ít ngọt', 'Đá riêng'];
         listEl.innerHTML = posCart.map(entry => {
             const menuObj = posMenuItems.find(m => m.id === entry.id);
             if (!menuObj) return '';
@@ -3577,9 +3574,6 @@ function renderPosCart() {
             totalQty += entry.qty;
             totalAmount += subTotal;
 
-            const tagsHtml = quickTags.map(tag => `
-            <button type="button" class="pos-tag-chip ${entry.notes.includes(tag) ? 'active' : ''}" onclick="togglePosItemNote(${entry.cartId}, '${tag}')">${tag}</button>
-          `).join('');
 
             return `
 <div class="pos-cart-swipe">
@@ -3610,7 +3604,21 @@ function renderPosCart() {
       <span style="font-size: 11.5px; color: #64748b;">${unitPrice.toLocaleString('vi-VN')}đ/ly</span>
     </div>
 
-    <div class="pos-quick-tags">${tagsHtml}</div>
+    <input
+      type="text"
+      class="pos-note-input"
+      placeholder="Ghi chú món (vd: ít đá, ít ngọt...)"
+      aria-label="Ghi chú cho ${escapeHtml(menuObj.name)}"
+      maxlength="100"
+      enterkeyhint="done"
+      value="${escapeHtml(entry.notes.join(', '))}"
+      oninput="setPosItemNote(${entry.cartId}, this.value)"
+      onkeydown="if (event.key === 'Enter') this.blur()"
+      ontouchstart="event.stopPropagation()"
+      ontouchmove="event.stopPropagation()"
+      ontouchend="event.stopPropagation()"
+      style="width: 100%; box-sizing: border-box; height: 38px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; background: #fff; color: #0f172a; -webkit-user-select: text; user-select: text;"
+    >
   </div>
 </div>          `;
         }).join('');
