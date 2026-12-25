@@ -38,7 +38,7 @@ async function apiFetch(url, options = {}) {
         if (!sessionExpiredShown) {
             sessionExpiredShown = true;
             localStorage.removeItem('currentUser');
-            alert('Phiên đăng nhập đã hết hạn. Thao tác vừa rồi CHƯA được gửi, vui lòng đăng nhập lại.');
+            alert('Phiên đăng nhập đã hết hạn');
             window.location.href = 'index.html';
         }
         return new Promise(() => { });
