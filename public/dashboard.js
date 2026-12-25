@@ -1,3 +1,4 @@
+
 (function () {
     var hide = function () {
         var el = document.getElementById('carmelSplash');
@@ -23,13 +24,26 @@ let currentUser = JSON.parse(localStorage.getItem('currentUser'));
 const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const API_BASE = isLocalDev ? '' : 'https://carmelcoffee.onrender.com';
 
+let sessionExpiredShown = false;
+
 async function apiFetch(url, options = {}) {
     const headers = new Headers(options.headers || {});
     if (currentUser && currentUser.token) {
         headers.set('Authorization', `Bearer ${currentUser.token}`);
     }
     const fullUrl = url.startsWith('http') ? url : `${API_BASE}${url}`;
-    return fetch(fullUrl, { ...options, headers });
+    const res = await fetch(fullUrl, { ...options, headers });
+    // Phiên hết hạn: báo rõ và dừng lại, không để app hiện "đã gửi" trong khi server từ chối
+    if (res.status === 401 && !url.includes('/api/unsubscribe')) {
+        if (!sessionExpiredShown) {
+            sessionExpiredShown = true;
+            localStorage.removeItem('currentUser');
+            alert('Phiên đăng nhập đã hết hạn. Thao tác vừa rồi CHƯA được gửi, vui lòng đăng nhập lại.');
+            window.location.href = 'index.html';
+        }
+        return new Promise(() => { });
+    }
+    return res;
 } if (!currentUser || !currentUser.name) {
     alert('Phiên làm việc đã hết hạn. Vui lòng đăng nhập!');
     window.location.href = 'index.html';
@@ -2999,7 +3013,15 @@ async function autoSyncPushSubscription() {
             const reg = await navigator.serviceWorker.register('/ServiceWorker.js');
             await reg.update();
             const registration = await navigator.serviceWorker.ready;
-            const sub = await registration.pushManager.getSubscription();
+            let sub = await registration.pushManager.getSubscription();
+            if (!sub) {
+                // Đã cấp quyền nhưng máy mất đăng ký: tự đăng ký lại
+                await loadPublicVapidKey();
+                sub = await registration.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: urlBase64ToUint8Array(PUBLIC_VAPID_KEY)
+                });
+            }
             if (sub) {
                 const subscribeRes = await apiFetch('/api/subscribe', {
                     method: 'POST',

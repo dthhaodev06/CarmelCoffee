@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const express = require('express');
@@ -9,7 +10,10 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+// Khóa ký phiên đăng nhập: phải cố định, để server khởi động lại không đăng xuất mọi người.
+const SESSION_SECRET = process.env.SESSION_SECRET
+  || crypto.createHash('sha256').update('session:' + (process.env.VAPID_PRIVATE_KEY || crypto.randomBytes(32).toString('hex'))).digest('hex');
+const SESSION_DAYS = 30;
 
 app.use(cors());
 app.use(express.json());
@@ -45,27 +49,34 @@ const StoreSchema = new mongoose.Schema({
 const StoreModel = mongoose.model('Store', StoreSchema);
 
 let memoryCache = null;
-const activeSessions = new Map();
+// Phiên nằm ngay trong token (có chữ ký), server không cần nhớ trong RAM.
+function sign(text) {
+  return crypto.createHmac('sha256', SESSION_SECRET).update(text).digest('base64url');
+}
 
 function createSession(user) {
-  const token = crypto.randomBytes(32).toString('hex');
-  activeSessions.set(token, {
+  const account = readData().users[user.name];
+  const body = Buffer.from(JSON.stringify({
     name: user.name,
-    role: user.role,
-    expiresAt: Date.now() + 12 * 60 * 60 * 1000
-  });
-  return token;
+    pw: sign(String(account.pass)).slice(0, 16), // đổi mật khẩu là token cũ hết hiệu lực
+    exp: Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000
+  })).toString('base64url');
+  return `${body}.${sign(body)}`;
 }
 
 function getSession(req) {
   const auth = req.headers.authorization || '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
-  const session = token ? activeSessions.get(token) : null;
-  if (!session || session.expiresAt < Date.now()) {
-    if (token) activeSessions.delete(token);
-    return null;
-  }
-  return session;
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const [body, mac] = token.split('.');
+  if (!body || !mac) return null;
+  const expected = Buffer.from(sign(body));
+  const received = Buffer.from(mac);
+  if (expected.length !== received.length || !crypto.timingSafeEqual(expected, received)) return null;
+
+  const session = JSON.parse(Buffer.from(body, 'base64url').toString());
+  const account = readData().users[session.name];
+  if (!account || session.exp < Date.now() || session.pw !== sign(String(account.pass)).slice(0, 16)) return null;
+  return { name: session.name, role: account.role };
 }
 
 function requireAuth(req, res, next) {
@@ -869,7 +880,8 @@ async function sendPushToTargets(filterFn, title, message, targetUrl = '/dashboa
 
   const results = await Promise.allSettled(matchedSubs.map(async subObj => {
     const subTarget = subObj.subscription ? subObj.subscription : subObj;
-    await webpush.sendNotification(subTarget, payload);
+    // urgency high: điện thoại đang khóa màn hình vẫn được đánh thức; TTL: giữ tối đa 1 ngày nếu máy mất mạng
+    await webpush.sendNotification(subTarget, payload, { TTL: 86400, urgency: 'high' });
     console.log(`✅ Đã gửi Push [${title}] tới ${subObj.actor} (${subObj.role})`);
   }));
 
