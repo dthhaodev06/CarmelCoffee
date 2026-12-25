@@ -138,7 +138,10 @@ async function saveCurrentRoster(roster) {
         rostersByWeek[weekKey] = roster;
         localStorage.setItem('carmel_rosters_by_week', JSON.stringify(rostersByWeek));
         if (currentWeekOffset === 0) localStorage.setItem('carmel_master_roster', JSON.stringify(roster));
-        await pushDataToServer({ carmel_rosters_by_week: rostersByWeek, carmel_master_roster: roster });
+        await pushDataToServer({
+            carmel_rosters_by_week: { [weekKey]: roster },
+            ...(currentWeekOffset === 0 ? { carmel_master_roster: roster } : {})
+        });
     } finally {
         markLocalMutation();
         isSavingData = false;
@@ -570,27 +573,48 @@ function handleSearch(keyword) {
     renderTable();
 }
 
-async function syncInventoryToBackend(logActionText = '', logDetailText = '') {
-    isSavingData = true;
-    try {
-        localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
-        renderTable();
+let inventoryQueue = Promise.resolve();
+let inventoryPending = 0;
 
-        await Promise.all([
-            pushDataToServer({ carmel_inventory: inventory }),
-            apiFetch('/api/inventory', {
+// Chỉ gửi thay đổi vừa làm; server áp vào kho mới nhất rồi trả lại cả danh sách
+function syncInventoryToBackend(ops, logActionText = '', logDetailText = '') {
+    isSavingData = true;
+    inventoryPending++;
+    markLocalMutation();
+    localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
+    renderTable();
+    const body = JSON.stringify({ ops, fallback: inventory });
+
+    inventoryQueue = inventoryQueue.then(async () => {
+        let saved = false;
+        try {
+            const res = await apiFetch('/api/inventory', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ items: inventory, actor: currentUser.name })
-            }).catch(e => console.error('Lỗi cập nhật kho:', e))
-        ]);
-
-        if (logActionText && typeof addAuditLog === 'function') {
-            addAuditLog(logActionText, logDetailText);
+                body
+            });
+            const result = await res.json();
+            if (!res.ok || !result.success) throw new Error(result.message || res.status);
+            saved = true;
+            if (inventoryPending === 1) {
+                inventory = normalizeInventoryItems(result.items);
+                localStorage.setItem('carmel_inventory', JSON.stringify(inventory));
+                renderTable();
+            }
+            if (logActionText && typeof addAuditLog === 'function') addAuditLog(logActionText, logDetailText);
+        } catch (e) {
+            console.error('Lỗi cập nhật kho:', e);
+            alert('❌ Chưa lưu được kho. Kiểm tra mạng rồi thao tác lại.');
+        } finally {
+            inventoryPending--;
+            if (inventoryPending === 0) {
+                isSavingData = false;
+                lastMutationTimestamp = 0;
+                if (!saved) syncDataFromServer();
+            }
         }
-    } finally {
-        isSavingData = false;
-    }
+    });
+    return inventoryQueue;
 }
 let quickNvlState = { id: null, mode: 'in' };
 
@@ -710,10 +734,10 @@ function confirmQuickNvl() {
     const roundedDelta = Math.round(delta * 1000) / 1000;
     if (quickNvlState.mode === 'in') {
         target.inQty = Math.round((Number(target.inQty) + roundedDelta) * 1000) / 1000;
-        syncInventoryToBackend('Nhập kho NVL', `+${roundedDelta} ${target.unit} ${target.name}`);
+        syncInventoryToBackend([{ type: 'add', id: target.id, field: 'inQty', amount: roundedDelta }], 'Nhập kho NVL', `+${roundedDelta} ${target.unit} ${target.name}`);
     } else {
         target.outQty = Math.round((Number(target.outQty) + roundedDelta) * 1000) / 1000;
-        syncInventoryToBackend('Xuất kho NVL', `-${roundedDelta} ${target.unit} ${target.name}`);
+        syncInventoryToBackend([{ type: 'add', id: target.id, field: 'outQty', amount: roundedDelta }], 'Xuất kho NVL', `-${roundedDelta} ${target.unit} ${target.name}`);
     }
     closeQuickNvlModal();
 }
@@ -729,7 +753,7 @@ function rolloverInventoryDay() {
             outQty: 0
         };
     });
-    syncInventoryToBackend('Chốt kiểm kho cuối ngày', 'Đã kết chuyển tồn kho sang ngày làm việc mới');
+    syncInventoryToBackend([{ type: 'rollover' }], 'Chốt kiểm kho cuối ngày', 'Đã kết chuyển tồn kho sang ngày làm việc mới');
     alert('Đã chốt tồn kho sang ngày mới thành công!');
 }
 
@@ -772,7 +796,7 @@ function saveNewNvlItem() {
     });
 
     closeAddNvlModal();
-    syncInventoryToBackend('Thêm NVL mới', `${name} (${unit}) • Định mức báo: ${minStock}`);
+    syncInventoryToBackend([{ type: 'create', item: inventory[inventory.length - 1] }], 'Thêm NVL mới', `${name} (${unit}) • Định mức báo: ${minStock}`);
     alert(`Đã thêm "${name}" vào kho!`);
 }
 
@@ -791,7 +815,7 @@ function editNvlMinStock(id) {
 
     target.minStock = val;
     target.customRule = true;
-    syncInventoryToBackend('Sửa định mức NVL', `${target.name}: báo sắp hết dưới ${val} ${target.unit}`);
+    syncInventoryToBackend([{ type: 'set', id: target.id, field: 'minStock', value: val }], 'Sửa định mức NVL', `${target.name}: báo sắp hết dưới ${val} ${target.unit}`);
 }
 
 function deleteNvlItem(id) {
@@ -799,7 +823,7 @@ function deleteNvlItem(id) {
     if (!target) return;
     if (!confirm(`Xóa nguyên vật liệu "${target.name}" khỏi danh sách kho?`)) return;
     inventory = inventory.filter(i => i.id !== id);
-    syncInventoryToBackend('Xóa NVL khỏi kho', target.name);
+    syncInventoryToBackend([{ type: 'delete', id }], 'Xóa NVL khỏi kho', target.name);
 }
 
 async function updateQuantity(id, type, value) {
@@ -810,14 +834,14 @@ async function updateQuantity(id, type, value) {
     const num = Number.parseFloat(cleaned);
     target[type] = (!Number.isFinite(num) || num < 0) ? 0 : Math.round(num * 1000) / 1000;
 
-    await syncInventoryToBackend();
+    await syncInventoryToBackend([{ type: 'set', id, field: type, value: target[type] }]);
 }
 
 function resetDefaultData() {
     if (currentUser.role !== 'manager') return;
     if (confirm('Khôi phục toàn bộ 23 nguyên vật liệu chuẩn của quán về số lượng ban đầu?')) {
         inventory = JSON.parse(JSON.stringify(defaultItems));
-        syncInventoryToBackend('Đặt lại kho mặc định', 'Khôi phục 23 NVL chuẩn');
+        syncInventoryToBackend([{ type: 'reset', items: inventory }], 'Đặt lại kho mặc định', 'Khôi phục 23 NVL chuẩn');
     }
 }
 function initScheduleGrid() {
@@ -1070,13 +1094,7 @@ async function saveShiftSchedule() {
         regMetaByWeek[weekKey][currentUser.name] = submittedAt;
         localStorage.setItem('carmel_reg_meta_by_week', JSON.stringify(regMetaByWeek));
 
-        await pushDataToServer({
-            carmel_registrations_by_week: regsByWeek,
-            all_staff_registrations: allReg,
-            carmel_reg_meta_by_week: regMetaByWeek
-        });
-
-        await apiFetch('/api/shifts/register', {
+        const res = await apiFetch('/api/shifts/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1085,6 +1103,8 @@ async function saveShiftSchedule() {
                 weekKey
             })
         });
+
+        if (!res.ok) throw new Error('Server từ chối: ' + res.status);
 
         addAuditLog('Đăng ký ca làm', `Tuần ${weekKey}`);
         alert('Đã nộp phiếu đăng ký ca thành công!');
@@ -2417,7 +2437,7 @@ async function approveRequest(reqId) {
         renderShiftRequests();
 
         await pushDataToServer({
-            carmel_rosters_by_week: rostersByWeek,
+            carmel_rosters_by_week: { [requestWeekKey]: masterRoster },
             ...(requestWeekKey === getWeekKey(0) ? { carmel_master_roster: masterRoster } : {})
         });
 

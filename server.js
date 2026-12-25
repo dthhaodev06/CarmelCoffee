@@ -140,16 +140,18 @@ function readData() {
   return memoryCache || ensureDataStructure({});
 }
 
+let saveQueue = Promise.resolve();
+
 function writeData(data) {
   if (Array.isArray(data.auditLogs) && data.auditLogs.length > 500) {
     data.auditLogs = data.auditLogs.slice(0, 500);
   }
   memoryCache = data;
-  StoreModel.findOneAndUpdate(
+  saveQueue = saveQueue.then(() => StoreModel.findOneAndUpdate(
     { key: 'main_store' },
     { payload: data },
     { upsert: true }
-  ).catch(err => console.error('❌ Lỗi đồng bộ dữ liệu lên Cloud:', err));
+  )).catch(err => console.error('❌ Lỗi đồng bộ dữ liệu lên Cloud:', err));
 }
 
 function logActivity(data, actor, action, detail) {
@@ -193,6 +195,21 @@ app.post('/api/save-data', requireAuth, (req, res) => {
     const attemptedManagerWrite = managerOnlyKeys.some(key => Object.prototype.hasOwnProperty.call(incomingData, key));
     if (attemptedManagerWrite) return res.status(403).json({ success: false, message: 'Chỉ Quản lý mới được cập nhật dữ liệu này!' });
   }
+  // Kho chỉ đổi qua /api/inventory
+  delete incomingData.carmel_inventory;
+  delete incomingData.inventory;
+  // Đăng ký ca của nhân viên chỉ đi qua /api/shifts/register
+  const regKeys = ['all_staff_registrations', 'registrations', 'carmel_registrations_by_week', 'carmel_reg_meta_by_week'];
+  if (req.auth.role !== 'manager') regKeys.forEach(key => delete incomingData[key]);
+  // Gộp theo tuần / theo người, phần máy này không gửi thì giữ nguyên
+  ['carmel_registrations_by_week', 'carmel_reg_meta_by_week'].forEach(key => {
+    Object.keys(incomingData[key] || {}).forEach(week => {
+      incomingData[key][week] = { ...((data[key] || {})[week] || {}), ...incomingData[key][week] };
+    });
+  });
+  ['all_staff_registrations', 'carmel_registrations_by_week', 'carmel_reg_meta_by_week', 'carmel_rosters_by_week'].forEach(key => {
+    if (incomingData[key]) incomingData[key] = { ...(data[key] || {}), ...incomingData[key] };
+  });
   Object.assign(data, incomingData);
   if (incomingData.carmel_pos_qr_config !== undefined) data.carmel_pos_qr_config = incomingData.carmel_pos_qr_config;
   if (incomingData.carmel_pos_orders !== undefined) data.carmel_pos_orders = incomingData.carmel_pos_orders;
@@ -435,17 +452,40 @@ app.post('/api/inventory', requireAuth, async (req, res) => {
     "Trà Gạo Rang": { unit: "Kg", minStock: 0.2 },
     "Bột Béo": { unit: "Kg", minStock: 0.3 }
   };
-  const { items, actor } = req.body;
-  if (Array.isArray(items)) {
-    items.forEach(item => {
-      const rule = inventoryRules[item.name];
-      if (rule) {
-        item.unit = rule.unit;
-        item.minStock = rule.minStock;
-      }
-    });
+  const { ops, fallback } = req.body;
+  const actor = req.auth.name;
+  if (!Array.isArray(ops)) {
+    return res.status(409).json({ success: false, message: 'Ứng dụng đã cập nhật, vui lòng tải lại trang!' });
   }
   const data = readData();
+  let items = Array.isArray(data.inventory) ? data.inventory : [];
+  if (items.length === 0) {
+    items = Array.isArray(fallback) ? fallback : []; // lần đầu server chưa có kho
+  } else {
+    const round = n => Math.max(0, Math.round((Number(n) || 0) * 1000) / 1000);
+    ops.forEach(op => {
+      const item = items.find(i => String(i.id) === String(op.id));
+      const validField = ['inQty', 'outQty', 'minStock'].includes(op.field);
+      if (op.type === 'add' && item && validField) item[op.field] = round(Number(item[op.field]) + Number(op.amount));
+      if (op.type === 'set' && item && validField) {
+        item[op.field] = round(op.value);
+        if (op.field === 'minStock') item.customRule = true;
+      }
+      if (op.type === 'create' && op.item && !items.some(i => i.name.toLowerCase() === String(op.item.name).toLowerCase())) {
+        items.push({ ...op.item, id: items.reduce((max, i) => Math.max(max, Number(i.id) || 0), 0) + 1 });
+      }
+      if (op.type === 'delete') items = items.filter(i => String(i.id) !== String(op.id));
+      if (op.type === 'rollover') items = items.map(i => ({ ...i, inQty: round(Number(i.inQty) - Number(i.outQty)), outQty: 0 }));
+      if (op.type === 'reset' && req.auth.role === 'manager' && Array.isArray(op.items)) items = op.items;
+    });
+  }
+  items.forEach(item => {
+    const rule = inventoryRules[item.name];
+    if (rule && item.customRule !== true) {
+      item.unit = rule.unit;
+      item.minStock = rule.minStock;
+    }
+  });
   data.inventory = items;
   data.carmel_inventory = items;
   logActivity(data, actor, 'Cập nhật kho', 'Đã lưu lại tồn kho mới');
@@ -471,7 +511,7 @@ app.post('/api/inventory', requireAuth, async (req, res) => {
     }
   }
 
-  res.json({ success: true });
+  res.json({ success: true, items: readData().inventory });
 });
 
 // 8. Đăng ký ca làm -> Báo Quản lý (khi bấm mở thẳng tab-shift)
@@ -484,6 +524,12 @@ app.post('/api/shifts/register', requireAuth, async (req, res) => {
   if (weekKey) {
     if (!data.carmel_registrations_by_week[weekKey]) data.carmel_registrations_by_week[weekKey] = {};
     data.carmel_registrations_by_week[weekKey][staffName] = schedule;
+    if (!data.carmel_reg_meta_by_week) data.carmel_reg_meta_by_week = {};
+    if (!data.carmel_reg_meta_by_week[weekKey]) data.carmel_reg_meta_by_week[weekKey] = {};
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    data.carmel_reg_meta_by_week[weekKey][staffName] = `${p.hour}:${p.minute} - ${p.day}/${p.month}/${p.year}`;
   }
   logActivity(data, staffName, 'Đăng ký ca làm', 'Nộp phiếu đăng ký tuần');
   writeData(data);
