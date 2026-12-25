@@ -3905,8 +3905,9 @@ function initKitchenReceiveTab() {
     kitchenPollInterval = setInterval(() => {
         const sec = document.getElementById('tab-pos-receive');
         if (!sec || sec.style.display === 'none') return;
+        if (document.hidden) return;
         refreshKitchenOrders(false);
-    }, 8000);
+    }, 1500);
 }
 function setKitchenFilter(mode) {
     kitchenFilterMode = mode;
@@ -3916,21 +3917,32 @@ function setKitchenFilter(mode) {
     renderKitchenOrders();
 }
 
+let isLoadingKitchenOrders = false;
 async function refreshKitchenOrders(showToast = false) {
+    // Không gửi chồng yêu cầu khi mạng chậm, và không tải khi đang lưu
+    if (isLoadingKitchenOrders || isSavingData) return;
+    isLoadingKitchenOrders = true;
+    const before = localStorage.getItem('carmel_pos_orders');
     try {
-        const res = await apiFetch('/api/data');
+        // Chỉ tải danh sách đơn cho nhẹ; server cũ chưa có API này thì dùng /api/data
+        let res = await apiFetch('/api/pos/orders');
+        if (res.status === 404) res = await apiFetch('/api/data');
         if (!res.ok) return;
         const data = await res.json();
         if (!Array.isArray(data.carmel_pos_orders)) return;
 
-        const prevOrders = JSON.parse(localStorage.getItem('carmel_pos_orders')) || [];
+        // Dữ liệu trên máy vừa đổi trong lúc đang tải: bỏ kết quả cũ, lần sau lấy lại
+        if (localStorage.getItem('carmel_pos_orders') !== before) return;
+
+        const prevOrders = JSON.parse(before) || [];
         const prevIds = new Set(prevOrders.map(o => o.id));
         const newlyArrivedIds = data.carmel_pos_orders
             .filter(o => !prevIds.has(o.id) && (o.kitchenStatus || 'pending') === 'pending')
             .map(o => o.id);
 
         localStorage.setItem('carmel_pos_orders', JSON.stringify(data.carmel_pos_orders));
-        renderKitchenOrders(new Set(newlyArrivedIds));
+        // Chỉ vẽ lại khi có thay đổi để nút không bị giật lúc đang bấm
+        if (JSON.stringify(data.carmel_pos_orders) !== before) renderKitchenOrders(new Set(newlyArrivedIds));
 
         const statusEl = document.getElementById('kitchenSyncStatus');
         if (statusEl) {
@@ -3940,6 +3952,8 @@ async function refreshKitchenOrders(showToast = false) {
         if (showToast) alert('Đã cập nhật danh sách đơn mới nhất!');
     } catch (e) {
         console.warn('Lỗi tải đơn nhận về:', e);
+    } finally {
+        isLoadingKitchenOrders = false;
     }
 }
 
@@ -4004,7 +4018,7 @@ function renderKitchenOrders(newlyArrivedSet = new Set()) {
         </div>
 
         <div style="font-size: 12px; color: #64748b;">
-          Order: <strong>${escapeHtml(ord.staff || '--')}</strong> • ${escapeHtml(ord.paymentMethod || '')} • <strong>${Number(ord.totalAmount || 0).toLocaleString('vi-VN')}đ</strong>
+          Order: <strong>${escapeHtml(ord.staff || '--')}</strong>
         </div>
 
         <div style="background: #f8fafc; border-radius: 10px; padding: 8px 10px;">

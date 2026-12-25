@@ -1,4 +1,5 @@
 
+
 require('dotenv').config();
 
 const express = require('express');
@@ -632,6 +633,11 @@ app.post('/api/shifts/publish-roster', requireAuth, requireManager, async (req, 
   res.json({ success: true });
 });
 // API Bấm Bill: Thêm 1 đơn mới vào danh sách (chống ghi đè khi nhiều máy cùng bán)
+// API Nhận Đơn: chỉ trả về danh sách đơn (nhẹ, dùng để cập nhật nhanh)
+app.get('/api/pos/orders', requireAuth, (req, res) => {
+  res.json({ success: true, carmel_pos_orders: readData().carmel_pos_orders || [] });
+});
+
 app.post('/api/pos/orders', requireAuth, (req, res) => {
   const newOrder = req.body.order;
   if (!newOrder || !newOrder.id) {
