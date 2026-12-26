@@ -4407,3 +4407,203 @@ syncDataFromServer().then(() => {
     handleNotificationDeepLink();
     autoSyncPushSubscription();
 });
+
+
+/* ===== ĐĂNG KÝ CA – GIAO DIỆN MỚI (dán vào CUỐI dashboard.js) ===== */
+(function () {
+    const tab = document.getElementById('tab-shift');
+    if (!tab || tab.querySelector('#dkRoot')) return;
+    const HOURS = { A: '06-12h', B: '11-17h', C: '16-22h' };
+    const SHORT = { t2: 'T2', t3: 'T3', t4: 'T4', t5: 'T5', t6: 'T6', t7: 'T7', cn: 'CN' };
+    let editing = false;
+
+    const pad = n => String(n).padStart(2, '0');
+    const dm = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const rangeText = mon => `${dm(mon)} – ${dm(addDays(mon, 6))}`;
+    const cbOf = (day, s) => tab.querySelector(`input[name="${day}"][value="${s}"]`);
+    const timeOf = (day, s) => document.getElementById(`time-${day}-${s}`);
+    const myRegs = () => {
+        const all = JSON.parse(localStorage.getItem('carmel_registrations_by_week')) || {};
+        const out = {};
+        Object.keys(all).forEach(k => { if (all[k] && all[k][currentUser.name]) out[k] = all[k][currentUser.name]; });
+        return out;
+    };
+    const countShifts = sched => daysOfWeek.reduce((n, d) => n + ((sched[d.key] || []).length), 0);
+    const chips = list => list.length
+        ? list.map(v => {
+            const s = String(v).charAt(0);
+            const time = (String(v).match(/\(([^)]*)\)/) || [])[1];
+            return `<span class="dk-tag dk-${s.toLowerCase()}">${escapeHtml(s + (time ? ' ' + time : ''))}</span>`;
+        }).join('')
+        : '<span class="dk-off">Nghỉ</span>';
+
+    // Dựng khung mới, tận dụng lại lưới và nút Gửi cũ
+    const grid = document.getElementById('scheduleGrid');
+    const submit = document.getElementById('btnSubmitShift');
+    const root = document.createElement('div');
+    root.id = 'dkRoot';
+    root.innerHTML = `
+      <div class="dk-head">
+        <h3 id="dkTitle">Đăng Ký Ca</h3>
+        <div class="dk-week" id="dkWeekNav">
+          <button type="button" data-week="-1" aria-label="Tuần trước">◀</button>
+          <strong id="dkWeek"></strong>
+          <button type="button" data-week="1" aria-label="Tuần sau">▶</button>
+        </div>
+        <div id="dkSentWeek"></div>
+      </div>
+      <div id="dkEdit">
+        <div class="dk-tools">
+          <button type="button" id="dkCopy">Giống tuần trước</button>
+          <button type="button" id="dkClear">Xóa hết</button>
+        </div>
+        <div id="dkGridSlot"></div>
+        <p class="dk-hint">Đi trễ? Nhấn giữ ô ca đã chọn để ghi giờ.</p>
+        <div class="dk-foot"><div><strong id="dkCount"></strong><small id="dkOff"></small></div></div>
+      </div>
+      <div id="dkSent">
+        <div class="dk-list" id="dkSentList"></div>
+        <button type="button" id="dkFix">Sửa phiếu</button>
+      </div>
+      <div id="dkHistory"></div>`;
+    tab.appendChild(root);
+    tab.classList.add('dk-on');
+    const $ = id => root.querySelector('#' + id);
+    $('dkGridSlot').appendChild(grid);
+    root.querySelector('.dk-foot').appendChild(submit);
+    submit.textContent = 'Gửi Đăng Ký';
+
+    function paint() {
+        let total = 0, off = 0;
+        daysOfWeek.forEach(day => {
+            let n = 0;
+            ['A', 'B', 'C'].forEach(s => {
+                const cb = cbOf(day.key, s);
+                if (!cb) return;
+                const chip = cb.parentElement;
+                const time = timeOf(day.key, s).value.trim();
+                chip.classList.toggle('on', cb.checked);
+                chip.querySelector('small').textContent = (cb.checked && time) || HOURS[s];
+                if (cb.checked) n++;
+            });
+            total += n;
+            if (!n) off++;
+        });
+        $('dkCount').textContent = `${total} ca`;
+        $('dkOff').textContent = `nghỉ ${off} ngày`;
+    }
+
+    function askTime(day, s) {
+        const input = timeOf(day, s);
+        const value = prompt(`Giờ làm ca ${s} (vd 12h30-17h). Để trống nếu đi đúng giờ.`, input.value);
+        if (value === null) return;
+        input.value = value.replace(/[()]/g, '').trim();
+        paint();
+    }
+
+    window.initScheduleGrid = function () {
+        const monday = getMondayDate(currentWeekOffset);
+        grid.className = 'dk-grid';
+        grid.innerHTML = daysOfWeek.map((day, i) => `
+          <div class="dk-row">
+            <div class="dk-day"><strong>${SHORT[day.key]}</strong><small id="dk-date-${day.key}">${dm(addDays(monday, i))}</small></div>
+            ${['A', 'B', 'C'].map(s => `
+              <label class="dk-chip dk-${s.toLowerCase()}" data-day="${day.key}" data-shift="${s}">
+                <input type="checkbox" name="${day.key}" value="${s}">
+                <input type="hidden" id="time-${day.key}-${s}">
+                <b>Ca ${s}</b><small>${HOURS[s]}</small>
+              </label>`).join('')}
+          </div>`).join('');
+    };
+
+    window.validateShift = function (dayKey) {
+        ['A', 'B', 'C'].forEach(s => { if (!cbOf(dayKey, s).checked) timeOf(dayKey, s).value = ''; });
+        paint();
+    };
+
+    window.resetShiftForm = function () {
+        daysOfWeek.forEach(day => ['A', 'B', 'C'].forEach(s => {
+            cbOf(day.key, s).checked = false;
+            timeOf(day.key, s).value = '';
+        }));
+        paint();
+    };
+
+    function showView() {
+        const monday = getMondayDate(currentWeekOffset);
+        const saved = myRegs()[getWeekKey(currentWeekOffset)] || getCurrentRegistrations()[currentUser.name];
+        const sent = !!saved && !editing;
+        $('dkTitle').textContent = sent ? 'Đã gửi phiếu ✓' : 'Đăng Ký Ca';
+        $('dkWeek').textContent = `Tuần ${rangeText(monday)}`;
+        $('dkSentWeek').textContent = '';
+        $('dkEdit').hidden = sent;
+        $('dkSent').hidden = !sent;
+        daysOfWeek.forEach((d, i) => { document.getElementById(`dk-date-${d.key}`).textContent = dm(addDays(monday, i)); });
+        if (sent) {
+            $('dkSentList').innerHTML = daysOfWeek.map((d, i) => `
+              <div><strong>${SHORT[d.key]} ${dm(addDays(monday, i))}</strong><span>${chips(saved[d.key] || [])}</span></div>`).join('');
+        }
+        paint();
+    }
+
+    window.renderMyShiftRegHistory = function () {
+        if (!currentUser) return;
+        const box = $('dkHistory');
+        const opened = Array.from(box.querySelectorAll('details[open]')).map(x => x.dataset.week);
+        const regs = myRegs();
+        const current = getWeekKey(currentWeekOffset);
+        const weeks = Object.keys(regs).filter(k => k < current).sort().reverse();
+        box.innerHTML = weeks.length ? '<h4>Các tuần trước</h4>' + weeks.map(k => {
+            const [y, m, d] = k.split('-').map(Number);
+            const monday = new Date(y, m - 1, d);
+            return `<details data-week="${k}" ${opened.includes(k) ? 'open' : ''}>
+              <summary><span>${rangeText(monday)}</span><b>${countShifts(regs[k])} ca ›</b></summary>
+              <div class="dk-list">${daysOfWeek.map((day, i) => `
+                <div><strong>${SHORT[day.key]} ${dm(addDays(monday, i))}</strong><span>${chips(regs[k][day.key] || [])}</span></div>`).join('')}</div>
+            </details>`;
+        }).join('') : '';
+    };
+
+    const loadOld = window.loadStaffCurrentSelection;
+    window.loadStaffCurrentSelection = function () {
+        editing = false;
+        loadOld();
+        showView();
+        renderMyShiftRegHistory();
+    };
+
+    let timer = null, held = false;
+    grid.addEventListener('pointerdown', e => {
+        const chip = e.target.closest('.dk-chip');
+        held = false;
+        if (!chip || !chip.classList.contains('on')) return;
+        timer = setTimeout(() => { held = true; askTime(chip.dataset.day, chip.dataset.shift); }, 550);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => grid.addEventListener(n, () => clearTimeout(timer)));
+    grid.addEventListener('click', e => { if (held) { e.preventDefault(); held = false; } });
+    grid.addEventListener('change', e => validateShift(e.target.name));
+    grid.addEventListener('contextmenu', e => e.preventDefault());
+
+    root.querySelectorAll('[data-week]').forEach(b => {
+        if (b.tagName === 'BUTTON') b.addEventListener('click', () => changeWeek(Number(b.dataset.week)));
+    });
+    $('dkClear').addEventListener('click', () => resetShiftForm());
+    $('dkFix').addEventListener('click', () => { editing = true; showView(); });
+    $('dkCopy').addEventListener('click', () => {
+        const prev = myRegs()[getWeekKey(currentWeekOffset - 1)];
+        if (!prev) { alert('Tuần trước bạn chưa gửi phiếu nào.'); return; }
+        resetShiftForm();
+        daysOfWeek.forEach(day => (prev[day.key] || []).forEach(v => {
+            const s = String(v).charAt(0);
+            const time = (String(v).match(/\(([^)]*)\)/) || [])[1];
+            if (!cbOf(day.key, s)) return;
+            cbOf(day.key, s).checked = true;
+            timeOf(day.key, s).value = time || '';
+        }));
+        paint();
+    });
+
+    initScheduleGrid();
+    loadStaffCurrentSelection();
+})();

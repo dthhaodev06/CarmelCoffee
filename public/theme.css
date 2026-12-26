@@ -140,3 +140,47 @@ body #tab-schedule .roster-grid-table { overflow:visible; }
 @media (max-width:768px) {
   body #tab-schedule .roster-grid-table td:nth-child(2), body #tab-schedule .roster-grid-table th:nth-child(2) { width:112px; min-width:112px; max-width:112px; white-space:normal !important; }
 }
+
+
+/* ===== ĐĂNG KÝ CA – GIAO DIỆN MỚI (dán vào CUỐI theme.css) ===== */
+#tab-shift.dk-on > :not(#dkRoot) { display:none !important; }
+#dkRoot { max-width:460px; margin:0 auto; color:#2c2226; }
+#dkRoot [hidden] { display:none !important; }
+#dkRoot button { font-family:inherit; cursor:pointer; }
+#dkRoot .dk-head { background:#3b1f2a; color:#fdf5d6; border-radius:22px 22px 0 0; padding:18px 16px 14px; }
+#dkRoot .dk-head h3 { margin:0 0 10px; font:600 22px 'Fraunces',Georgia,serif; color:#fdf5d6; }
+#dkRoot .dk-week { display:flex; align-items:center; justify-content:space-between; background:#fffefa; color:#3b1f2a; border-radius:999px; }
+#dkRoot .dk-week button { border:0; background:none; color:#3b1f2a; padding:10px 18px; }
+#dkEdit, #dkSent { background:#efede4; padding:12px 10px; }
+#dkRoot .dk-tools { display:flex; gap:8px; margin-bottom:10px; }
+#dkRoot .dk-tools button, #dkFix { border:1px solid #3b1f2a; background:#fffefa; color:#3b1f2a; border-radius:999px; padding:8px 14px; font-weight:700; }
+#dkFix { width:100%; margin-top:10px; padding:12px; }
+#dkRoot .dk-grid { display:flex !important; flex-direction:column; gap:8px; }
+#dkRoot .dk-row { display:grid; grid-template-columns:52px repeat(3,minmax(0,1fr)); gap:8px; align-items:center; background:#fffefa; border:1px solid #ddd8ca; border-radius:14px; padding:8px; }
+#dkRoot .dk-day strong, #dkRoot .dk-day small { display:block; }
+#dkRoot .dk-chip { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:52px; border:1.5px dashed #cfcabd; border-radius:12px; color:#8a847c; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:manipulation; }
+#dkRoot .dk-chip input { position:absolute; opacity:0; pointer-events:none; }
+#dkRoot .dk-chip small { font-size:11px; text-align:center; }
+#dkRoot .dk-chip:focus-within { outline:2px solid #d98a1f; }
+#dkRoot .dk-chip.on { border-style:solid; }
+#dkRoot .dk-chip.on.dk-a, #dkRoot .dk-tag.dk-a { background:#d9f2e0; border-color:#4a6332; color:#17603a; }
+#dkRoot .dk-chip.on.dk-b, #dkRoot .dk-tag.dk-b { background:#ffedb8; border-color:#a8741a; color:#8a5200; }
+#dkRoot .dk-chip.on.dk-c, #dkRoot .dk-tag.dk-c { background:#dde6f2; border-color:#2f4466; color:#2f4466; }
+#dkRoot .dk-hint { font-size:12px; color:#6f675f; margin:10px 4px; }
+#dkRoot .dk-foot { z-index:6; margin-top:8px; display:flex; justify-content:space-between; align-items:center; background:#fffefa; border:1px solid #ddd8ca; border-radius:14px; padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); }
+#dkRoot .dk-foot strong { display:block; font-size:19px; }
+#dkRoot .dk-foot #btnSubmitShift { padding:12px 24px; }
+#dkRoot .dk-list { background:#fffefa; border:1px solid #ddd8ca; border-radius:14px; padding:4px 14px; }
+#dkRoot .dk-list > div { display:flex; justify-content:space-between; align-items:center; min-height:40px; }
+#dkRoot .dk-list > div > span { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+#dkRoot .dk-tag { border:1px solid; border-radius:8px; padding:3px 10px; font-size:12px; font-weight:700; }
+#dkRoot .dk-off { color:#8a847c; font-size:13px; }
+#dkHistory h4 { margin:16px 4px 8px; }
+#dkHistory details { margin-bottom:8px; }
+#dkHistory summary { display:flex; justify-content:space-between; list-style:none; background:#fffefa; border:1px solid #ddd8ca; border-radius:14px; padding:14px; cursor:pointer; }
+#dkHistory summary::-webkit-details-marker { display:none; }
+@media (max-width:768px) {
+  #dkEdit { padding-bottom:96px; }
+  #dkRoot .dk-foot { position:fixed; left:10px; right:10px; bottom:10px; box-shadow:0 4px 18px rgba(0,0,0,.18); }
+}
+#dkRoot .dk-foot #btnSubmitShift { background:#4a6332 !important; color:#fff !important; border-radius:999px; box-shadow:none !important; }
