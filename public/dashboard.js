@@ -4459,7 +4459,6 @@ syncDataFromServer().then(() => {
           <button type="button" id="dkClear">Xóa hết</button>
         </div>
         <div id="dkGridSlot"></div>
-        <p class="dk-hint">Đi trễ? Nhấn giữ ô ca đã chọn để ghi giờ.</p>
         <div class="dk-foot"><div><strong id="dkCount"></strong><small id="dkOff"></small></div></div>
       </div>
       <div id="dkSent">
@@ -4496,7 +4495,7 @@ syncDataFromServer().then(() => {
 
     function askTime(day, s) {
         const input = timeOf(day, s);
-        const value = prompt(`Giờ làm ca ${s} (vd 12h30-17h). Để trống nếu đi đúng giờ.`, input.value);
+        const value = prompt(`Ghi chú`, input.value);
         if (value === null) return;
         input.value = value.replace(/[()]/g, '').trim();
         paint();
