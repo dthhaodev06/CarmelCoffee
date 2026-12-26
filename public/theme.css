@@ -184,3 +184,19 @@ body #tab-schedule .roster-grid-table { overflow:visible; }
   #dkRoot .dk-foot { position:fixed; left:10px; right:10px; bottom:10px; box-shadow:0 4px 18px rgba(0,0,0,.18); }
 }
 #dkRoot .dk-foot #btnSubmitShift { background:#4a6332 !important; color:#fff !important; border-radius:999px; box-shadow:none !important; }
+
+
+/* ===== THANH TUẦN MỚI (dán vào CUỐI theme.css) ===== */
+body #dkRoot { max-width:none; }
+body #dkRoot .dk-head { display:block; background:none; padding:0; border-radius:0; }
+body #dkRoot .dk-head h3 { display:none; }
+/* sau khi gửi vẫn báo trạng thái bằng một dòng nhỏ */
+body #dkRoot:has(#dkEdit[hidden]) .dk-head h3 { display:block; margin:10px 0 0; padding:9px; text-align:center; font:700 14px inherit; font-family:inherit; color:#3f5a2a; background:#e3eed9; border-radius:12px; }
+body #dkRoot .dk-week { width:100%; box-sizing:border-box; padding:7px; background:#fffefa; border:1px solid #ddd8ca; border-radius:18px; box-shadow:0 3px 12px rgba(59,31,42,.07); }
+body #dkRoot .dk-week strong { flex:1; text-align:center; font:600 18px 'Fraunces',Georgia,serif; color:#3b1f2a; line-height:1.2; }
+body #dkRoot .dk-week strong::before { content:"LỊCH ĐĂNG KÝ"; display:block; margin-bottom:2px; font:700 10px Inter,system-ui,sans-serif; letter-spacing:.12em; color:#4a6332; }
+body #dkRoot .dk-week button { flex:none; width:42px; height:42px; border-radius:13px; background:#3b1f2a; color:#fdf5d6; display:flex; align-items:center; justify-content:center; }
+body #dkRoot .dk-week button:active { transform:scale(.94); }
+/* các phần bên dưới thẳng mép với thanh tuần */
+body #dkEdit, body #dkSent { background:none; padding:10px 0 0 !important; border-radius:0; }
+body #dkHistory h4 { margin-left:0; }
